@@ -1,7 +1,7 @@
 # Using an Automated Teller Machine (ATM)
 
 # Table of Contents
-# 1. [What is an ATM?](#Title-of-my-Document)
+1. [What is an ATM?](#Title-of-my-Document)
 2. [Prerequisites](#Title-of-my-Document)
 3. [How to Withdraw Money](#Title-of-my-Document)
 2. [My Topic Subtitle](#Subtitle-of-my-Document)
