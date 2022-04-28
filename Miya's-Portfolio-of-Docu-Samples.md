@@ -26,13 +26,14 @@ You will need a credit or debit card to use an ATM.
 3. If you have entered the correct PIN number, you will be rerouted to a screen with a list of services available. 
 4. To withdraw money, select the 'withdraw cash' option.  Different ATMs may word this service slightly differently. 
 5. Enter the amount of cash you would like to withdraw.
-6. Once emitted, remove the card and then retrieve the cash from the ATM's cash dispenser.
-7. Retrieve the receipt if provided.
+6. Once emitted, remove the card and only then retrieve the cash from the ATM's cash dispenser.
+
+![Removing cash](https://user-images.githubusercontent.com/101467531/165716817-9cc8b371-189c-4d64-a390-0f301f42b8d5.JPG)
+
+7. Retrieve the receipt, if provided.
 
 
-|col1|col2|col3|
----|---|---
-|col1 text|col2 text|col3|
+
 
 
 [miyaleekeren@gmail.com](mailto:miyaleekeren@gmail.com)
