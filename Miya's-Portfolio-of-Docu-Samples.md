@@ -20,6 +20,9 @@ You will need a credit or debit card to use an ATM.
 ![Inserting cardbest](https://user-images.githubusercontent.com/101467531/165711629-533eac4d-22f0-4e16-916a-5bb6e9321508.jpg)
 
 2. Using the keyboard, enter the four-digit PIN number associated with the card. When entering your PIN number, keep this information secure.
+
+![image](https://user-images.githubusercontent.com/101467531/165712792-01591804-7bbe-4258-8b74-2da6d9764b95.png)
+
 3. If you have entered the correct PIN number, you will be rerouted to a screen with a list of services available. 
 4. To withdraw money, select the 'withdraw cash' option.  Different ATMs may word this service slightly differently. 
 5. Enter the amount of cash you would like to withdraw.
