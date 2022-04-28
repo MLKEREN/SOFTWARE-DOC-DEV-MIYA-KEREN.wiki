@@ -16,7 +16,8 @@ An automated teller machine, or ATM, is a specialized computer that makes it con
 You will need a credit or debit card to use an ATM.
 
 # How to Withdraw Money
-1. Insert your credit or debit card into the slot.
+1. Insert your credit or debit card, facing up, into the slot.
+![](C:\Users\A237614\Desktop)
 2. Using the keyboard, enter the four-digit PIN number associated with the card. When entering your PIN number, keep this information secure.
 3. If you have entered the correct PIN number, you will be rerouted to a screen with a list of services available. 
 4. To withdraw money, select the 'withdraw cash' option.  Different ATMs may word this service slightly differently. 
