@@ -5,7 +5,7 @@
 1. [What is an ATM?](#What-is-an-ATM?)
 2. [Prerequisites](#Prerequisites)
 3. [How to Withdraw Money](#How-to-Withdraw-Money)
-4. Infographic (#Infographic)
+4. [Infographic](#Infographic)
 
 <!-- toc -->
 
@@ -34,9 +34,9 @@ You will need a credit or debit card to use an ATM.
 
 8. Retrieve the receipt, if provided.
 
-#Infographic
+# Infographic
 
-
+![Yellow Green and Blue Futuristic Organization Process Timeline Infographic](https://user-images.githubusercontent.com/101467531/165737846-48304628-1b8d-442d-a008-84ab2dbc51c4.jpg)
 
 
 
