@@ -10,12 +10,12 @@
 <!-- toc -->
 
 # What is an ATM?
-An automated teller machine, or ATM, is a specialized computer that makes it convenient to manage a bank account holder's funds. It allows a person to check account balances, withdraw or deposit money, and print a statement of account activities or transactions, among other things.  Depending on the location of an ATM, you may be charged for withdrawing money.
+An automated teller machine, or ATM, is a specialized computer that makes it convenient to manage your funds as a bank account holder.  Using an ATM, you can check your account balances, withdraw or deposit money and print a statement of account activities or transactions.  Depending on the location of an ATM, you may be charged for withdrawing money.
 
-# Prerequisites
+# Before you start!
 You will need a credit or debit card to use an ATM.
 
-# How to Withdraw Money
+# How to Withdraw Money?
 1. Insert your credit or debit card, facing up, into the slot.
 
 ![Inserting cardbest](https://user-images.githubusercontent.com/101467531/165711629-533eac4d-22f0-4e16-916a-5bb6e9321508.jpg)
