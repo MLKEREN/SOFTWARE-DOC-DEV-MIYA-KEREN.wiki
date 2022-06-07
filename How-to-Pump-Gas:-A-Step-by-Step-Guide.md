@@ -16,35 +16,21 @@ A gas station, also known as petrol station or filling station, is a facility th
 
 ### ## 3.1 [Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card]
 1. Locate the gas tank on your car.
-2. Pull up the car so that the gas pump is on the same side as the gas tank and close enough so that the nozzle will reach your car.
-3. Turn off your car. 
-4. Insert your credit or debit card.
-5. Enter your license plate information.
-6. Enter your identification or passport number.
-7. Choose the gas grade: premium, mid-grade, and regular. Unless your car has a high-powered engine (such as a sports car or a large SUV), fill your car with regular gas.
-8. Once your details are approved, remove gas cap and put the gas nozzle into the gas tank. 
-9. Pull the nozzle’s trigger and lock it into place. It will automatically shut off when the tank is full.  If you would like less than a full tank, unlock and remove nozzle at any time. 
-10. Carefully remove the nozzle when the machine stops pumping gas, to avoid spilling.
-11. Return the gas nozzle and screw the gas cap back on.
-12. You will asked if you want a receipt.  If you choose yes, take it.
-13. Turn on your car and drive off.
+2. Pull up to any available self-service pump, ensuring that the gas pump is on the same side as your gas tank and within reach of your car. 
+3. Turn off the ignition. 
+4. Put out any cigarettes that might cause a fire hazard around the gas and leave your cellphone in the car. Cell static has been linked to several gas station flare-ups.
+5. Step out of your car.
+6. Swipe your credit or debit card and provide a PIN number or zip code if requested. Some machines will prompt you to enter an amount. If you enter 100 ILS, the pump will cut off the gas when you've pumped 100 ILS worth. If you want to fill your tank, just press enter to skip this step.
+7. Enter your identifying details - license plate number, identification or passport number - as instructed. 
+8. Choose the gas grade: premium, mid-grade or regular. Unless your car has a high-powered engine (such as a sports car or a large SUV), fill your car with regular gas.
+9. Once your details have been approved, access your gas tank either manually or using a button inside your car to do so.  
+10. Once the gas cap is exposed, unscrew it. 
+11. Remove the gas nozzle and insert it securely into the gas tank opening. 
+12. Select an appropriate grade of gasoline. On most gas pumps, you'll be able to select between three grades of gasoline, based on their octane rating: premium, mid-grade or regular. To determine the most-appropriate octane for your vehicle, consult the owner's manual of your vehicle. Unless your car has a high-powered engine (such as a sports car or a large SUV), fill your car with regular gas.
+13. Once the pump is activated, pull the nozzle’s trigger, allowing the gas to flow out of the hose and into your fuel tank. On most pumps, you can lock the trigger to let the gas flow continuously. The pump will automatically shut off when the tank is full or when you have been charged the amount for which you pre-paid, whichever happens first. You'll hear a click when the tank is full or when the machine cuts it off.
+14. Carefully remove the nozzle when the machine stops pumping gas, to avoid spilling.
+15. Return the gas nozzle and screw the gas cap back on.
+16. You will asked if you want a receipt.  If you choose yes, take it.
+17. Turn on your car and drive off.
 
-How to Pump Gas Step by Step:
-1. Locate the gas tank.
-Before you pull up to a gas pump, ask your teenager to locate the gas tank cap. This might seem obvious, but they may not know it is not always on the driver’s side.
-
-
-
-2. Pay for the gas.
-Cash or credit? You can use a credit or debit card to pay outside, but cash will require a trip inside to the clerk. Does your teen know they can put in just a few dollars at a time? It’s a good thing to know for those times when they don’t have enough money to fill up the car.
-
-3. Choose the grade.
-Explain the difference between the different types of gas: premium, mid-grade, and regular. And that you probably don’t want to ever go to that diesel pump, which has a differently-shaped nozzle to keep you from accidentally using it. You can likely stick to filling your car with regular gas unless you’re [driving a vehicle](https://yourteenmag.com/teenager-school/teens-high-school/parents-teen-driving/car-care-tips-teens) with a high-powered engine (such as a sports car or a large SUV), in which case it’ll be better to fill up with either mid-grade or premium gas to keep the engine running smoothly.
-
-4. Put the gas nozzle into the gas tank.
-Pull it down slightly until it’s secure. Pull up on the nozzle’s trigger, and lock it into place. It will automatically shut off when the tank is full. Carefully remove the nozzle when the machine stops pumping gas, to avoid spilling.
-
-
-5. Screw the gas cap back on.
-It’s easy to forget. But if the gas cap is left off, gas can escape from the system. When this happens, many vehicles run a self-test of the performance system and will detect this leak in the evaporative emissions system. The check engine light will then come on
 
