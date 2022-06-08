@@ -13,7 +13,7 @@
 
 <!-- toc -->
 
-## What-is-a-Gas-Station?
+## What is a Gas Station?
 A gas station, also known as petrol station or filling station, is a facility that sells fuel and engine lubricants - most commonly gasoline and diesel fuel - for motor vehicles.
 
 ### ## 3.1 [Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card]
