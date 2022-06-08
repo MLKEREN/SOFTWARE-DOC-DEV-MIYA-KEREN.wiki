@@ -2,16 +2,18 @@
 # Pumping Gas at a Gas or Petrol Station: A Step-by-Step Guide
 
 # Table of Contents
-## 1. [Gas Station](#Gas-Station)
+## 1. [What is a Gas Station?](#What-is-a-Gas-Station?)
 ## 2. [Before you Start](#Before-you-Start)
 ## 3. [Pumping Gas with Self Service](#Pumping-Gas?)
-### ## 3.1 [Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card]
-### ## 3.2 [Pumping Gas with Cash](##How-to-Pump-Gas-using-a-Card?]
+### 3.1 [Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card)
+### 3.2 [Pumping Gas with Cash](##How-to-Pump-Gas-using-a-Card?)
 ## 4. [Pumping Gas with Full Service](#Pumping-Gas?)
+
+
 
 <!-- toc -->
 
-# What is a Gas Station?
+## What-is-a-Gas-Station?
 A gas station, also known as petrol station or filling station, is a facility that sells fuel and engine lubricants - most commonly gasoline and diesel fuel - for motor vehicles.
 
 ### ## 3.1 [Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card]
