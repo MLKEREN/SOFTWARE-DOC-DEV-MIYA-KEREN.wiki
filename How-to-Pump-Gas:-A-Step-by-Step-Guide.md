@@ -1,22 +1,45 @@
+# Table of contents
+1. [Introduction](#introduction)
+2. [Some paragraph](#paragraph1)
+    1. [Sub paragraph](#subparagraph1)
+3. [Another paragraph](#paragraph2)
+
+## This is the introduction <a name="introduction"></a>
+Some introduction text, formatted in heading 2 style
+
+## Some paragraph <a name="paragraph1"></a>
+The first paragraph text
+
+### Sub paragraph <a name="subparagraph1"></a>
+This is a sub paragraph, formatted in heading 3 style
+
+## Another paragraph <a name="paragraph2"></a>
+The second paragraph text
 
 # Pumping Gas at a Gas or Petrol Station: A Step-by-Step Guide
 
 # Table of Contents
-## 1. [What is a Gas Station?](#What-is-a-Gas-Station?)
-## 2. [Before you Start](#Before-you-Start)
-## 3. [Pumping Gas with Self Service](#Pumping-Gas?)
-### 3.1 [Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card)
-### 3.2 [Pumping Gas with Cash](##How-to-Pump-Gas-using-a-Card?)
-## 4. [Pumping Gas with Full Service](#Pumping-Gas?)
+[What is a Gas Station?](#What-is-a-Gas-Station?)
+[Before you Start](#Before-you-Start)
+[Pumping Gas with Self Service](#Pumping-Gas?)
+[Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card)
+[Pumping Gas with Cash](##How-to-Pump-Gas-using-a-Card?)
 
 
+# Table of Contents
+1. [What is a Gas Station?](#What-is-a-Gas-Station?)
+2. [Self Service: Pumping Gas on Your Own](#Self-Service:-Pumping-Gas-on-Your-Own)
+    1. [Pumping Gas with a Bank Card](#Pumping-Gas-with-a-Bank-Card)
+    2. [Pumping Gas with Cash](#Pumping-Gas-with-Cash)
+3. [Reference](#Reference)
 
 <!-- toc -->
 
-## What is a Gas Station?
+# What is a Gas Station?
 A gas station, also known as petrol station or filling station, is a facility that sells fuel and engine lubricants - most commonly gasoline and diesel fuel - for motor vehicles.
 
-### ## 3.1 [Pumping Gas with a Bank Card](##Pumping-Gas-with-a-Bank-Card]
+# Self Service: Pumping Gas on Your Own
+## Pumping Gas with a Bank Card
 1. Locate the gas tank on your car.
 2. Pull up to any available self-service pump, ensuring that the gas pump is on the same side as your gas tank and within reach of your car. 
 3. Turn off the ignition. 
