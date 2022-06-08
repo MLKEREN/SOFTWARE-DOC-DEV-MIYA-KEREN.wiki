@@ -1,5 +1,5 @@
 # Table of Contents
-1. [What is a Gas Station?](#What-is-a-Gas-Station?)
+1. [What is a Gas Station?](#What-is-a-Gas-Station)
 2. [Self Service: Pumping Gas on Your Own](#Self-Service:-Pumping-Gas-on-Your-Own)
     1. [Pumping Gas with a Bank Card](#Pumping-Gas-with-a-Bank-Card)
     2. [Pumping Gas with Cash](#Pumping-Gas-with-Cash)
