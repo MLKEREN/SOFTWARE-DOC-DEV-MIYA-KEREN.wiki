@@ -21,7 +21,12 @@ As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencie
 With Amazon Kinesis Firehose, you only pay for the amount of data you transmit through the service. There is no minimum fee or setup cost.
 
 # Requirements
-A Private Key – You can find your key in your Coralogix account under ‘Data Flow’ -> ‘API Keys’ -> ‘Send your logs’.
+In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), you will need your Coralogix Private Key:
+1. Access your Coralogix account.
+2. 
+
+In order to access 
+For ‘Private key’ enter your Coralogix Private Key. A Private Key – You can find your key in your Coralogix account under ‘Data Flow’ -> ‘API Keys’ -> ‘Send your logs’.
 data flow > api keys
 [api access](https://coralogix.com/wp-content/uploads/2022/04/image6-1024x351.png)
 [picture](https://coralogix.com/wp-content/uploads/2022/04/image4-1024x792.png)
