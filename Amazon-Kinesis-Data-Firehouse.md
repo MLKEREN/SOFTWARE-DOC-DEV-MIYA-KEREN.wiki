@@ -22,26 +22,29 @@ With Amazon Kinesis Firehose, you only pay for the amount of data you transmit t
 
 # Requirements
 In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), you will need your Coralogix Private Key:
-1. Access your Coralogix account.
-2. ‘Data Flow’ -> ‘API Keys’ -> ‘Send Your Data’.
 
-![image](https://user-images.githubusercontent.com/101467531/178467710-2e67c261-619d-4f30-b9f4-49e0bae3f5f0.png)
+Access your Coralogix account at https://dashboard.coralogix.com/#/login/user.
 
+1. Choose **Data Flow** in your toolbar, then **API Keys** in the dropdown menu. 
+![image](https://user-images.githubusercontent.com/101467531/178486693-754fcc44-7f61-4293-a662-08f403470c12.png)
+
+2. On the API Keys page, copy the information in the **Send Your Data** field. 
 ![image](https://user-images.githubusercontent.com/101467531/178467597-17f06e51-0e2d-4c18-b065-5628e1d4e4f8.png)
 
 # Configuration
-This section shows how to create a Kinesis Data Firehose delivery stream using the Kinesis Data Firehose console.
-
-**To create a delivery stream from Kinesis Data Firehose to Coralogix**
+This section shows how to create a Kinesis Data Firehose delivery stream using the Kinesis Data Firehose console, with Coralogix as your destination.
 
 Sign in to the AWS Management Console and open the Kinesis Data Firehose console at https://console.aws.amazon.com/firehose/.
 
 1. Choose **Create Delivery Stream**.
 2. On the **Destination** page, choose the following options.
 
-1. Destination – Choose Amazon S3.
-
-1. Delivery stream name – Type a name for the delivery stream.
+* Source - Choose **Direct PUT**
+* Destination – Choose **Coralogix**.
+* Delivery stream name – Type a name for the delivery stream.
+* HTTP endpoint name – Type a name for the endpoint.
+* HTTP endpoint URL – Choose the URL based on your region.
+* Private Key – Enter your **Coralogix Private Key**.
 
 1. S3 bucket – Choose an existing bucket, or choose New S3 Bucket. If you create a new bucket, type a name for the bucket and choose the region your console is currently using.
 
