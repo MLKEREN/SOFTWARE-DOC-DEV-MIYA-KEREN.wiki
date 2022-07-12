@@ -38,33 +38,28 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 
 1. Choose **Create Delivery Stream**.
 2. On the **Destination** page, choose the following initial options.
-* Source – Choose **Direct PUT**.
-* Destination – Choose **Coralogix**.
-* Delivery stream name – Type a name for the delivery stream.
+>* Source – Choose **Direct PUT**.
+>* Destination – Choose **Coralogix**.
+>* Delivery stream name – Type a name for the delivery stream.
 
 3. Scroll down to **Destination settings** and choose the following initial options.
-* HTTP endpoint name – Type a name for the endpoint.
-* HTTP endpoint URL – Choose the URL based on your region.
-* Private Key – Enter your **Coralogix Private Key**.
-* Content encoding – Select **Disabled**.
-* Retry duration – Select **30** seconds.
+>* HTTP endpoint name – Type a name for the endpoint.
+>* HTTP endpoint URL – Choose the URL based on your region.
+>* Private Key – Enter your **Coralogix Private Key**.
+>* Content encoding – Select **Disabled**.
+>* Retry duration – Select **30** seconds.
 
 4. Parameters - _optional_. Click on the **Add Parameters** button to input optional and mandatory information. You will enter the parameter you want to change as the key and choose a new value. 
-* applicationName / subsystemName – In order to override the associated applicationName or subsystemName, enter the parameter you want to change as the key and choose a new value. The default is **firehose**.
-* integrationType
-* * To send CloudWatch Metrics natively to Coralogix, set the value to **CloudWatch_Metrics_OpenTelemetry070**. 
-* * To send CloudWatch Logs natively to Coralogix, set the value to **CloudWatch_JSON**.
-* * To send CloudTrail Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
-* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
+>* applicationName / subsystemName – In order to override the associated applicationName or subsystemName, enter the parameter you want to change as the key and choose a new value. The default is **firehose**.
+>* integrationType
+>>* To send CloudWatch Metrics natively to Coralogix, set the value to **CloudWatch_Metrics_OpenTelemetry070**. 
+>>* To send CloudWatch Logs natively to Coralogix, set the value to **CloudWatch_JSON**.
+>>* To send CloudTrail Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
+>* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
 
 5. Scroll down to **Backup settings**.
-
-
-Scroll down to ‘Backup settings’ and fill it to your liking.
-
-Ideally for ‘Source record backup in Amazon S3’ select ‘Failed data only’.
-
-For ‘S3 backup bucket’ either choose an existing bucket or create a new one.
+>* Source record backup in Amazon S3 – We suggest selecting **Failed data only**.
+>* S3 backup bucket – Choose an existing bucket or create a new one.
 You can keep ‘Buffer hints, compression and encryption’ as is.
 
 
