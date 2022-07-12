@@ -30,7 +30,45 @@ In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kine
 ![image](https://user-images.githubusercontent.com/101467531/178467597-17f06e51-0e2d-4c18-b065-5628e1d4e4f8.png)
 
 # Configuration
-Go to the Kinesis Data Firehose console and choose ‘Create delivery stream’.
+This section shows how to create a Kinesis Data Firehose delivery stream using the Kinesis Data Firehose console.
+
+**To create a delivery stream from Kinesis Data Firehose to Coralogix**
+
+Sign in to the AWS Management Console and open the Kinesis Data Firehose console at https://console.aws.amazon.com/firehose/.
+
+1. Choose **Create Delivery Stream**.
+2. On the **Destination** page, choose the following options.
+
+1. Destination – Choose Amazon S3.
+
+1. Delivery stream name – Type a name for the delivery stream.
+
+1. S3 bucket – Choose an existing bucket, or choose New S3 Bucket. If you create a new bucket, type a name for the bucket and choose the region your console is currently using.
+
+1. S3 prefix – Leave this field empty.
+
+1. Choose Next.
+
+1. On the Configuration page, leave the fields at the default settings. The only required step is to select an IAM role that enables Kinesis Data Firehose to access your resources, as follows:
+
+1. For IAM Role, choose Select an IAM role.
+
+1. In the drop-down menu, under Create/Update existing IAM role, choose Firehose delivery IAM role.
+
+1. You are taken to the IAM console.
+
+In the IAM console, leave the fields at their default settings, and then choose Allow.
+
+
+
+You return to the Kinesis Data Firehose delivery stream set-up steps in the Kinesis Data Firehose console.
+
+Choose Next.
+
+On the Review page, review your settings, and then choose Create Delivery Stream.
+
+Next Step
+[Step 2: Set up a Configuration Set](https://docs.aws.amazon.com/ses/latest/dg/event-publishing-kinesis-analytics-configuration-set.html)Go to the Kinesis Data Firehose console and choose ‘Create delivery stream’.
 
 Under ‘Choose source and destination’ choose these:
 
