@@ -24,6 +24,13 @@ With Amazon Kinesis Firehose, you only pay for the amount of data you transmit t
 A Private Key – You can find your key in your Coralogix account under ‘Data Flow’ -> ‘API Keys’ -> ‘Send your logs’.
 data flow > api keys
 [api access](https://coralogix.com/wp-content/uploads/2022/04/image6-1024x351.png)
+[picture](https://coralogix.com/wp-content/uploads/2022/04/image4-1024x792.png)
+
+![image](https://user-images.githubusercontent.com/101467531/178467710-2e67c261-619d-4f30-b9f4-49e0bae3f5f0.png)
+
+![image](https://user-images.githubusercontent.com/101467531/178467597-17f06e51-0e2d-4c18-b065-5628e1d4e4f8.png)
+
+
 
 # Configuration
 1. Insert your credit or debit card, facing up, into the slot.
