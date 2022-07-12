@@ -2,7 +2,7 @@
 _Use Amazon Kinesis Data Firehouse to easily capture, transform, and deliver streaming data to Coralogix_
 
 # Table of Contents
-1. [About](#About?)
+1. [About](#About)
 2. [Requirements](#Requirements)
 3. [Configuration](#Configuration)
 4. [XXX](#XXX)
@@ -21,7 +21,9 @@ As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencie
 With Amazon Kinesis Firehose, you only pay for the amount of data you transmit through the service. There is no minimum fee or setup cost.
 
 # Requirements
-You will need a credit or debit card to use an ATM.
+A Private Key – You can find your key in your Coralogix account under ‘Data Flow’ -> ‘API Keys’ -> ‘Send your logs’.
+data flow > api keys
+api access
 
 # Configuration
 1. Insert your credit or debit card, facing up, into the slot.
