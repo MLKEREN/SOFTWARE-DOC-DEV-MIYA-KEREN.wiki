@@ -23,35 +23,57 @@ With Amazon Kinesis Firehose, you only pay for the amount of data you transmit t
 # Requirements
 In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), you will need your Coralogix Private Key:
 1. Access your Coralogix account.
-2. 
-
-In order to access 
-For ‘Private key’ enter your Coralogix Private Key. A Private Key – You can find your key in your Coralogix account under ‘Data Flow’ -> ‘API Keys’ -> ‘Send your logs’.
-data flow > api keys
-[api access](https://coralogix.com/wp-content/uploads/2022/04/image6-1024x351.png)
-[picture](https://coralogix.com/wp-content/uploads/2022/04/image4-1024x792.png)
+2. ‘Data Flow’ -> ‘API Keys’ -> ‘Send Your Data’.
 
 ![image](https://user-images.githubusercontent.com/101467531/178467710-2e67c261-619d-4f30-b9f4-49e0bae3f5f0.png)
 
 ![image](https://user-images.githubusercontent.com/101467531/178467597-17f06e51-0e2d-4c18-b065-5628e1d4e4f8.png)
 
-
-
 # Configuration
-1. Insert your credit or debit card, facing up, into the slot.
+Go to the Kinesis Data Firehose console and choose ‘Create delivery stream’.
 
-![Inserting cardbest](https://user-images.githubusercontent.com/101467531/165711629-533eac4d-22f0-4e16-916a-5bb6e9321508.jpg)
+Under ‘Choose source and destination’ choose these:
 
-2. Using the keyboard, enter the four-digit PIN number associated with the card. When entering your PIN number, keep this information secure.
+For ‘Source’ choose ‘Direct PUT’
+For ‘Destination’ choose Coralogix 
+Under ‘Delivery stream name’ fill desired stream name:
 
-![Covering PIN2](https://user-images.githubusercontent.com/101467531/165714186-5c9f0ba8-0334-4d0b-b7c7-9618de94fa04.jpg)
+create delivery stream
+Scroll down to ‘Destination settings’ to select your ‘HTTP endpoint URL’ based on your Region and Coralogix account configuration:
 
-3. If you have entered the correct PIN number, you will be rerouted to a screen with a list of services available. 
-4. To withdraw money, select the 'withdraw cash' option.  Different ATMs may word this service slightly differently. 
-5. Enter the amount of cash you would like to withdraw.
-6. Confirm that you’re willing to pay the fee, if necessary. 
-7. Remove your card. Only then retrieve the cash from the ATM's cash dispenser.
+firehose destination settings
+For ‘Private key’ enter your Coralogix Private Key.
+For ‘Content encoding’ select DISABLED.
+For ‘Retry duration’ select 30 seconds.
 
-![Removing cash](https://user-images.githubusercontent.com/101467531/165716817-9cc8b371-189c-4d64-a390-0f301f42b8d5.JPG)
+In order to override the associated ‘applicationName’ or ‘subsystemName’, under the Parameters section, enter the parameter you want to change as the key and choose a new value.
 
-8. Retrieve the receipt, if provided.
+It will then be overridden as a different value, the default is ‘firehose’.
+
+app and subsystem name firehose
+In order to use Firehose to send CloudWatch Metrics natively to Coralogix, set the value for ‘integrationType’ to ‘CloudWatch_Metrics_OpenTelemetry070’.
+This is mandatory.
+
+
+In order to use Firehose to send CloudWatch Logs and CloudTrail logs natively to Coralogix, set the value for ‘integrationType’ accordingly.
+
+For CloudWatch logs use ‘CloudWatch_JSON’.
+
+
+For CloudTrail logs use ‘CloudWatch_CloudTrail’.
+
+
+If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs change the content encoding to GZIP.
+
+
+Scroll down to ‘Backup settings’ and fill it to your liking.
+
+Ideally for ‘Source record backup in Amazon S3’ select ‘Failed data only’.
+
+For ‘S3 backup bucket’ either choose an existing bucket or create a new one.
+You can keep ‘Buffer hints, compression and encryption’ as is.
+
+
+You can keep ‘Advanced settings’ as is.
+Review your settings and choose ‘Create delivery stream’.
+Logs subscribed to your delivery stream will be immediately sent and available for analysis within Coralogix.
