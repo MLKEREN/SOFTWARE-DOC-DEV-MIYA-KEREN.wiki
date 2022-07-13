@@ -6,8 +6,7 @@ _Use Amazon Kinesis Data Firehouse to easily capture, transform and deliver stre
 2. [Benefits](#Benefits)
 3. [Pricing](#Pricing)
 4. [Prerequisites](#Prerequisites)
-5. [Step 1: Configuration](#Step-1:-Configuration)
-6. [Step 2: ](#XXX)
+5. [Configuration](#Configuration)
 
 <!-- toc -->
 
@@ -64,7 +63,7 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 >>* To send [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
 >* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
 
-5.  Configure **CloudWatch Logs** to monitor your trail logs. 
+5.  [Configuring CloudWatch Logs](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Configure-**CloudWatch-Logs**-to-monitor-your-trail-logs) to monitor your trail logs
 
 6. Scroll down to **Backup settings**.
 >* Source record backup in Amazon S3 – We suggest selecting **Failed data only**.
