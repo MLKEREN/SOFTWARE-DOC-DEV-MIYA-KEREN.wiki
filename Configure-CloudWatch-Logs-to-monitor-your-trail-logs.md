@@ -12,7 +12,7 @@ This section shows how to configure CloudWatch Logs when [creating a Kinesis Dat
 
 a. After selecting **Create Role** in the IAM console, select **Custom trust policy**.
 
-b. In *Custom trust policy** copy, paste and edit:
+b. In **Custom trust policy** copy, paste and edit:
 
 ![image](https://user-images.githubusercontent.com/101467531/178715064-57a821db-dd6f-4c4c-acf1-b4a6eb55de69.png)
 <![image](https://user-images.githubusercontent.com/101467531/178712734-00626657-36a4-4e79-9a7d-686c3c541e7a.png)
