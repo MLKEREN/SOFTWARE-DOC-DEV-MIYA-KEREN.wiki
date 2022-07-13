@@ -1,3 +1,7 @@
+This section shows how to configure CloudWatch Logs when creating a Kinesis Data Firehouse Delivery Stream.
+
+**To configure CloudWatch Logs**
+
 1. Enable CloudWatch Logs in the trail settings to a designated log group.
 2. Inside the log group, in the “Subscription filters” create a new filter for Kinesis Firehose.
 3. In Kinesis Firehose delivery stream - Choose the stream we just created
