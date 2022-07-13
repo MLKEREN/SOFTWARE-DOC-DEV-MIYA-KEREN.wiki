@@ -4,14 +4,17 @@ _Use Amazon Kinesis Data Firehouse to easily capture, transform and deliver stre
 # Table of Contents
 1. [About](#About)
 2. [Benefits](#Benefits)
-3. [Requirements](#Requirements)
-4. [Step 1: Configuration](#Step-1:-Configuration)
-5. [Step 2: ](#XXX)
+3. [Pricing](#Pricing)
+4. [Prerequisites](#Prerequisites)
+5. [Step 1: Configuration](#Step-1:-Configuration)
+6. [Step 2: ](#XXX)
 
 <!-- toc -->
 
 # About
 As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencies in DevOps, we recommend that you use our services with the support of [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/). Amazon Kinesis Data Firehose is a fully managed service for delivering real-time [streaming data](http://aws.amazon.com/streaming-data/) to multiple data destinations, including Coralogix. You can also configure Kinesis Data Firehose to transform your data before delivering it.
+
+In particular, you can use this service to transform logs and metrics to Coralogix 
 
 # Benefits
 Enjoy the benefits of Amazon Kinesis Data Firehouse:
@@ -21,9 +24,10 @@ Enjoy the benefits of Amazon Kinesis Data Firehouse:
 * Automatically provision and scale compute, memory, and network resources without ongoing administration.
 * Save time with minimum maintenance and flawless integration.
 
+# Pricing
 With Amazon Kinesis Firehose, [pricing](https://aws.amazon.com/kinesis/data-firehose/pricing/?nc=sn&loc=3) is determined by the volume of data you ingest into the service. There are no set up fees or upfront commitments. There are four types of on demand usage with Kinesis Data Firehose: ingestion, format conversion, VPC delivery, and Dynamic Partitioning. Additional data transfer charges can apply. 
 
-# Requirements
+# Prerequisites
 In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), you will need your Coralogix Private Key:
 
 Access your Coralogix account at https://dashboard.coralogix.com/#/login/user.
@@ -60,14 +64,16 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 >>* To send [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
 >* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
 
-5. Scroll down to **Backup settings**.
+5.  Configure **CloudWatch Logs** to monitor your trail logs. 
+
+6. Scroll down to **Backup settings**.
 >* Source record backup in Amazon S3 – We suggest selecting **Failed data only**.
 >* S3 backup bucket – Choose an existing bucket or create a new one.
 >* Buffer hints, compression, encryption – Leave these fields as is.
 
-6. Scroll down to **Advanced settings**.  Leave the fields in this section as is.
+7. Scroll down to **Advanced settings**.  Leave the fields in this section as is.
 
-7. On the **Review** page, review your settings and then choose **Create Delivery Stream**.
+8. On the **Review** page, review your settings and then choose **Create Delivery Stream**.
 
 Logs subscribed to your delivery stream will be immediately sent and available for analysis within Coralogix.
 
