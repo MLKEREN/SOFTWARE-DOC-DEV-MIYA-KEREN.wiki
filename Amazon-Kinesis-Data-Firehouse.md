@@ -26,7 +26,7 @@ Enjoy the benefits of Amazon Kinesis Data Firehouse:
 With Amazon Kinesis Firehose, [pricing](https://aws.amazon.com/kinesis/data-firehose/pricing/?nc=sn&loc=3) is determined by the volume of data you ingest into the service. There are no set up fees or upfront commitments. There are four types of on demand usage with Kinesis Data Firehose: ingestion, format conversion, VPC delivery, and Dynamic Partitioning. Additional data transfer charges can apply. 
 
 # Prerequisites
-In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), you will need your Coralogix Private Key.
+In order to configure Amazon Kinesis Data Firehose, you will need your Coralogix Private Key.
 
 **Accessing your Coralogix Private Key**
 
