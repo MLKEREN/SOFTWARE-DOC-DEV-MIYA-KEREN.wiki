@@ -64,16 +64,16 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 >>* To send [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
 >* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
 
-5.  [Configuring CloudWatch Logs](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Configure-**CloudWatch-Logs**-to-monitor-your-trail-logs) to monitor your trail logs
+Find more information about configuring CloudWatch Logs on our [Configuring CloudWatch Logs](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Configure-**CloudWatch-Logs**-to-monitor-your-trail-logs) page.
 
-6. Scroll down to **Backup settings**.
+5. Scroll down to **Backup settings**.
 >* Source record backup in Amazon S3 – We suggest selecting **Failed data only**.
 >* S3 backup bucket – Choose an existing bucket or create a new one.
 >* Buffer hints, compression, encryption – Leave these fields as is.
 
-7. Scroll down to **Advanced settings**.  Leave the fields in this section as is.
+6. Scroll down to **Advanced settings**.  Leave the fields in this section as is.
 
-8. On the **Review** page, review your settings and then choose **Create Delivery Stream**.
+7. On the **Review** page, review your settings and then choose **Create Delivery Stream**.
 
 # Log Formatting
 This section shows how logs should be structured when sent directly to Coralogix through your Kinesis Data Firehouse delivery stream. Logs sent through [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) or [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) do not need any structure.
