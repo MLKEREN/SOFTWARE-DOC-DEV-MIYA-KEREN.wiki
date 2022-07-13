@@ -2,10 +2,13 @@ This section shows how to configure CloudWatch Logs when [creating a Kinesis Dat
 
 **To configure CloudWatch Logs**
 
-1. Enable CloudWatch Logs in the trail settings to a designated log group.
-2. Inside the log group, in the “Subscription filters” create a new filter for Kinesis Firehose.
-3. In Kinesis Firehose delivery stream - Choose the stream we just created
-4. In the “Grant Permission”, create a new IAM role in the following manner:
+1. Enable **CloudWatch Logs** in the trail settings to a designated log group.
+![image](https://user-images.githubusercontent.com/101467531/178716473-a5a20e13-11f1-4614-bf9c-9e40ab9443df.png)
+
+2. In Kinesis Firehose delivery stream - Choose the stream we just created
+![image](https://user-images.githubusercontent.com/101467531/178716685-5c64f4b0-9b20-4a78-9e50-acf03c9fb9a3.png)
+
+3. In the “Grant Permission”, create a new IAM role in the following manner:
 
 a. After selecting “Create Role” in the IAM console, select “Custom trust policy”
 
