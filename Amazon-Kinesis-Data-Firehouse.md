@@ -7,6 +7,7 @@ _Use Amazon Kinesis Data Firehouse to easily capture, transform and deliver stre
 3. [Pricing](#Pricing)
 4. [Prerequisites](#Prerequisites)
 5. [Configuration](#Configuration)
+6. [Log Formatting](#Log-Formatting)
 
 <!-- toc -->
 
@@ -74,5 +75,13 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 
 8. On the **Review** page, review your settings and then choose **Create Delivery Stream**.
 
-Logs subscribed to your delivery stream will be immediately sent and available for analysis within Coralogix.
+# Log Formatting
+This section shows how logs should be structured when sent directly to Coralogix through your Kinesis Data Firehouse delivery stream. Logs sent through [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) or [CloudTrail] do not need any structure.
+
+**Structuring a log sent directly to Coralogix through your Kinesis Data Firehouse delivery stream**
+
+![image](https://user-images.githubusercontent.com/101467531/178719661-bdf3c0a9-ae34-4286-bc12-c8a17aac9c73.png)
+
+Find more information in our [Coralogix Rest API documentation](https://coralogix.com/docs/coralogix-rest-api/).
+
 
