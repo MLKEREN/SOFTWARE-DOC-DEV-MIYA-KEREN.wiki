@@ -19,7 +19,7 @@ As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencie
 * Automatically provision and scale compute, memory, and network resources without ongoing administration.
 * Save time with minimum maintenance and flawless integration.
 
-With Amazon Kinesis Firehose, you [pay](https://aws.amazon.com/kinesis/data-firehose/pricing/?nc=sn&loc=3) for the volume of data you ingest into the service. There are no set up fees or upfront commitments. There are four types of on demand usage with Kinesis Data Firehose: ingestion, format conversion, VPC delivery, and Dynamic Partitioning. Additional data transfer charges can apply. 
+With Amazon Kinesis Firehose, [pricing](https://aws.amazon.com/kinesis/data-firehose/pricing/?nc=sn&loc=3) is determined by the volume of data you ingest into the service. There are no set up fees or upfront commitments. There are four types of on demand usage with Kinesis Data Firehose: ingestion, format conversion, VPC delivery, and Dynamic Partitioning. Additional data transfer charges can apply. 
 
 # Requirements
 In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), you will need your Coralogix Private Key:
