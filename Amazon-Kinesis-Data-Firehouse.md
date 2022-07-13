@@ -64,7 +64,7 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 >>* To send [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
 >* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
 
-Find more information about configuring CloudWatch Logs on our [Configuring CloudWatch Logs](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Configure-**CloudWatch-Logs**-to-monitor-your-trail-logs) page.
+Find more information about configuring CloudWatch Logs on our [Configure CloudWatch Logs](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Configure-CloudWatch-Logs-to-monitor-your-trail-logs) page.
 
 5. Scroll down to **Backup settings**.
 >* Source record backup in Amazon S3 – We suggest selecting **Failed data only**.
