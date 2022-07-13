@@ -3,16 +3,18 @@ _Use Amazon Kinesis Data Firehouse to easily capture, transform and deliver stre
 
 # Table of Contents
 1. [About](#About)
-2. [Requirements](#Requirements)
-3. [Step 1: Configuration](#Step-1:-Configuration)
-4. [Step 2: ](#XXX)
+2. [Benefits](#Benefits)
+3. [Requirements](#Requirements)
+4. [Step 1: Configuration](#Step-1:-Configuration)
+5. [Step 2: ](#XXX)
 
 <!-- toc -->
 
 # About
 As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencies in DevOps, we recommend that you use our services with the support of [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/). Amazon Kinesis Data Firehose is a fully managed service for delivering real-time [streaming data](http://aws.amazon.com/streaming-data/) to multiple data destinations, including Coralogix. You can also configure Kinesis Data Firehose to transform your data before delivering it.
 
-
+# Benefits
+Enjoy the benefits of Amazon Kinesis Data Firehouse:
 * Easily capture, transform and load streaming data without writing applications or managing resources.
 * Enjoy built-in, fully managed error handling, transformation, conversion, aggregation and compression functionality.
 * Enjoy unlimited delivery streaming of logs & metrics to Coralogix from multiple AWS services.
@@ -51,17 +53,17 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 >* Retry duration – Select **30** seconds.
 
 4. Parameters - _optional_. Click on the **Add Parameters** button to input optional and mandatory information. You will enter the parameter you want to change as the key and choose a new value. 
->* applicationName / subsystemName – In order to override the associated applicationName or subsystemName, enter the parameter you want to change as the key and choose a new value. The default is **firehose**.
+>* applicationName, subsystemName – In order to override the associated applicationName or subsystemName, enter the parameter you want to change as the key and choose a new value. The default is **firehose**.
 >* integrationType
->>*  To send CloudWatch Metrics natively to Coralogix, set the value to **CloudWatch_Metrics_OpenTelemetry070**. 
->>*  To send CloudWatch Logs natively to Coralogix, set the value to **CloudWatch_JSON**.
->>* To send CloudTrail Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
+>>*  To send [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) Metrics natively to Coralogix, set the value to **CloudWatch_Metrics_OpenTelemetry070**. 
+>>*  To send [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) Logs natively to Coralogix, set the value to **CloudWatch_JSON**.
+>>* To send [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
 >* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
 
 5. Scroll down to **Backup settings**.
 >* Source record backup in Amazon S3 – We suggest selecting **Failed data only**.
 >* S3 backup bucket – Choose an existing bucket or create a new one.
->* Buffer hints, compression and encryption – Leave these fields as is.
+>* Buffer hints, compression, encryption – Leave these fields as is.
 
 6. Scroll down to **Advanced settings**.  Leave the fields in this section as is.
 
