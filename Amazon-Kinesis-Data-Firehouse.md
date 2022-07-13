@@ -14,7 +14,7 @@ _Use Amazon Kinesis Data Firehouse to easily capture, transform and deliver stre
 # About
 As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencies in DevOps, we recommend that you use our services with the support of [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/). Amazon Kinesis Data Firehose is a fully managed service for delivering real-time [streaming data](http://aws.amazon.com/streaming-data/) to multiple data destinations, including Coralogix. You can also configure Kinesis Data Firehose to transform your logs and metrics before delivering it.
 
-In particular, you can use this service to easily transform logs and metrics to Coralogix through [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) or [CloudTrail] (https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) without the need for structuring.
+In particular, you can use this service to easily transform logs and metrics to Coralogix through [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) or [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) without the need for structuring.
 
 # Benefits
 Enjoy the benefits of Amazon Kinesis Data Firehouse:
@@ -78,7 +78,7 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 8. On the **Review** page, review your settings and then choose **Create Delivery Stream**.
 
 # Log Formatting
-This section shows how logs should be structured when sent directly to Coralogix through your Kinesis Data Firehouse delivery stream. Logs sent through [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) or [CloudTrail] (https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) do not need any structure.
+This section shows how logs should be structured when sent directly to Coralogix through your Kinesis Data Firehouse delivery stream. Logs sent through [CloudWatch](https://docs.aws.amazon.com/cloudwatch/index.html) or [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-working-with-log-files.html) do not need any structure.
 
 **Structuring a log sent directly to Coralogix through your Kinesis Data Firehouse delivery stream**
 
