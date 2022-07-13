@@ -14,7 +14,7 @@ As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencie
 
 * Easily capture, transform and load streaming data without coding.
 * Enjoy built-in, fully managed error handling, transformation, conversion, aggregation, and compression functionality.
-* Enjoy unlimited delivery streaming to Coralogix from multiple AWS services.
+* Enjoy unlimited delivery streaming of logs & metrics to Coralogix from multiple AWS services.
 * Automatically provision and scale compute, memory, and network resources without ongoing administration.
 * Save time with minimum maintenance and flawless integration.
 
@@ -52,46 +52,19 @@ Sign in to the AWS Management Console and open the Kinesis Data Firehose console
 4. Parameters - _optional_. Click on the **Add Parameters** button to input optional and mandatory information. You will enter the parameter you want to change as the key and choose a new value. 
 >* applicationName / subsystemName – In order to override the associated applicationName or subsystemName, enter the parameter you want to change as the key and choose a new value. The default is **firehose**.
 >* integrationType
->>* To send CloudWatch Metrics natively to Coralogix, set the value to **CloudWatch_Metrics_OpenTelemetry070**. 
->>* To send CloudWatch Logs natively to Coralogix, set the value to **CloudWatch_JSON**.
+>>*  To send CloudWatch Metrics natively to Coralogix, set the value to **CloudWatch_Metrics_OpenTelemetry070**. 
+>>*  To send CloudWatch Logs natively to Coralogix, set the value to **CloudWatch_JSON**.
 >>* To send CloudTrail Logs natively to Coralogix, set the value for **CloudWatch_CloudTrail**.
 >* Content encoding – If using either CloudWatch Logs, CloudWatch Metrics or CloudTrail logs, change the content encoding to **GZIP**.
 
 5. Scroll down to **Backup settings**.
 >* Source record backup in Amazon S3 – We suggest selecting **Failed data only**.
 >* S3 backup bucket – Choose an existing bucket or create a new one.
-You can keep ‘Buffer hints, compression and encryption’ as is.
+>* Buffer hints, compression and encryption – Leave these fields as is.
 
+6. Scroll down to **Advanced settings**.  Leave the fields in this section as is.
 
-You can keep ‘Advanced settings’ as is.
-Review your settings and choose ‘Create delivery stream’.
+7. On the **Review** page, review your settings and then choose **Create Delivery Stream**.
+
 Logs subscribed to your delivery stream will be immediately sent and available for analysis within Coralogix.
-
-1. S3 bucket – Choose an existing bucket, or choose New S3 Bucket. If you create a new bucket, type a name for the bucket and choose the region your console is currently using.
-
-1. S3 prefix – Leave this field empty.
-
-1. Choose Next.
-
-1. On the Configuration page, leave the fields at the default settings. The only required step is to select an IAM role that enables Kinesis Data Firehose to access your resources, as follows:
-
-1. For IAM Role, choose Select an IAM role.
-
-1. In the drop-down menu, under Create/Update existing IAM role, choose Firehose delivery IAM role.
-
-1. You are taken to the IAM console.
-
-In the IAM console, leave the fields at their default settings, and then choose Allow.
-
-
-
-You return to the Kinesis Data Firehose delivery stream set-up steps in the Kinesis Data Firehose console.
-
-Choose Next.
-
-On the Review page, review your settings, and then choose Create Delivery Stream.
-
-Next Step
-[Step 2: Set up a Configuration Set](https://docs.aws.amazon.com/ses/latest/dg/event-publishing-kinesis-analytics-configuration-set.html)Go to the Kinesis Data Firehose console and choose ‘Create delivery stream’.
-
 
