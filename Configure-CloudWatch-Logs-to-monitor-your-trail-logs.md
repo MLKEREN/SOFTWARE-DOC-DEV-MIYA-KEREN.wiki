@@ -8,7 +8,8 @@ b. In “Custom trust policy” copy, paste and edit:>e229c6d2f2e4.png)
 <![image](https://user-images.githubusercontent.com/101467531/178712734-00626657-36a4-4e79-9a7d-686c3c541e7a.png)
 c. In the “Add permissions” screen - Create a new policy
 ![image](https://user-images.githubusercontent.com/101467531/178712909-612bec87-37af-4a9f-ab91-c496ace80af3.png)
+d. Choose the newly created role
 5. In Log format choose the correct format for the ingested logs (e.g. Amazon CloudTrail)
 6. Choose Subscription filter name of your choice
 7. Click “Start streaming”
-Logs subscribed to your delivery stream will be immediately sent and available for analysis within Coralogix.
+
