@@ -1,24 +1,25 @@
 # Amazon Kinesis Data Firehouse
-_Use Amazon Kinesis Data Firehouse to easily capture, transform, and deliver streaming data to Coralogix_
+_Use Amazon Kinesis Data Firehouse to easily capture, transform and deliver streaming data to Coralogix_
 
 # Table of Contents
 1. [About](#About)
 2. [Requirements](#Requirements)
-3. [Configuration](#Configuration)
-4. [XXX](#XXX)
+3. [Step 1: Configuration](#Step-1:-Configuration)
+4. [Step 2: ](#XXX)
 
 <!-- toc -->
 
 # About
-As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencies in DevOps, we recommend that you use our services with the support of [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/):
+As an AWS Partner Network (APN) Advanced Technology Partner with AWS Competencies in DevOps, we recommend that you use our services with the support of [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/). Amazon Kinesis Data Firehose is a fully managed service for delivering real-time [streaming data](http://aws.amazon.com/streaming-data/) to multiple data destinations, including Coralogix. You can also configure Kinesis Data Firehose to transform your data before delivering it.
 
-* Easily capture, transform and load streaming data without coding.
-* Enjoy built-in, fully managed error handling, transformation, conversion, aggregation, and compression functionality.
+
+* Easily capture, transform and load streaming data without writing applications or managing resources.
+* Enjoy built-in, fully managed error handling, transformation, conversion, aggregation and compression functionality.
 * Enjoy unlimited delivery streaming of logs & metrics to Coralogix from multiple AWS services.
 * Automatically provision and scale compute, memory, and network resources without ongoing administration.
 * Save time with minimum maintenance and flawless integration.
 
-With Amazon Kinesis Firehose, you only pay for the amount of data you transmit through the service. There is no minimum fee or setup cost.
+With Amazon Kinesis Firehose, you [pay](https://aws.amazon.com/kinesis/data-firehose/pricing/?nc=sn&loc=3) for the volume of data you ingest into the service. There are no set up fees or upfront commitments. There are four types of on demand usage with Kinesis Data Firehose: ingestion, format conversion, VPC delivery, and Dynamic Partitioning. Additional data transfer charges can apply. 
 
 # Requirements
 In order to configure [Amazon Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), you will need your Coralogix Private Key:
