@@ -2,6 +2,29 @@
 
 Page FluentD - an open-source data collector alternative for Logstash (log shipper). Runs in the background to collect, parse, transform, analyze and store various types of data. It is our preferred method to collect logs, and is our native integration method for logs In a Kubernetes cluster.
 
+https://coralogix.com/docs/coralogix-logstash-integration/
+Benefits of FluentD
+Advanced Deployment with FluentD
+FluentD provides both active-active and active-passive deployment patterns for both availability and scale. FluentD can forward log and event data to any number of additional processing nodes. Those nodes will automatically failover, and semantics exist to ensure idempotency, where necessary. This same forwarding approach also allows for both even and weighted load-balancing, ideal for horizontal scale.
+
+Tagging and Dynamic Routing with FluentD
+Input events in FluentD are tagged and output plugins have data routed to them based on their associated way. The routing is inherent to the way that FluentD is configured, and conditional logic isn’t necessary.
+
+Larger Plugin Library with FluentD
+FluentD hosts a very large and a well-organized repository of plugins. They are effectively Ruby gems and installed using typical “gem install” commands. These plugins vary across a range of legacy and modern use cases and are often a bit more relevant than their Logstash counterparts. 
+
+Why Choose FluentD Over Logstash?
+One of the great things about free software is that we often have our choice of solutions and can curate the very best one for our use case. With FluentD, you get everything you love about Logstash and more.
+
+Where Logstash sends all input data to all output endpoints, FluentD gives us the ability to route.  Where Logstash provides acceptable truly open high availability Lumberjack, FluentD gives us a more sophisticated solution. When it comes to plugins, FluentD simply has more of them.
+
+If you'd like, you can keep ElasticSearch and Grafana, and replace your log collection functionality with FluentD.
+
+Get Support For FluentD or Logstash
+FluentD and Logstash are both useful for collecting, preparing, storing, and presenting logging data. But using them — and getting the most out of them — isn't so easy. That's why it's important to enlist the help of the experts.
+
+OpenLogic experts can help you maximize FluentD or Logstash. They can even help you migrate from Logstash to FluentD. 
+
 
 All integrations should be built based on the new structure appears below. The goal is to automate the behavior to fit any platform and any CI/CD solution in order to make it ready to use OOTB. 
 
