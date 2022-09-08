@@ -1,3 +1,20 @@
+# FluentD
+_Use FluentD to ingest easily ingest logs with Coralogix_
+
+# Table of Contents
+1. [About](#About)
+2. [Benefits](#Benefits)
+3. [Pricing](#Pricing)
+4. [Prerequisites](#Prerequisites)
+5. [Configuration](#Configuration)
+6. [Log Formatting](#Log-Formatting)
+
+<!-- toc -->
+
+# About
+
+# Benefits
+
 ## Integrations 
 
 Page FluentD - an open-source data collector alternative for Logstash (log shipper). Runs in the background to collect, parse, transform, analyze and store various types of data. It is our preferred method to collect logs, and is our native integration method for logs In a Kubernetes cluster.
