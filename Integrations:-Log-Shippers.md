@@ -2,7 +2,7 @@ _Use log shippers to send logs from your system to Coralogix, making it possible
 
 # Table of Contents
 1. [About](#About)
-2. [Log Shippers](#Log Shippers)
+2. [Log Shippers](#Log-Shippers)
 
 <!-- toc -->
 
