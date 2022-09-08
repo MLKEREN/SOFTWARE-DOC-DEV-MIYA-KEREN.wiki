@@ -12,4 +12,4 @@ A Log shipper is a tool that functions as the glue between your system and Coral
 # Log Shippers
 These integrations describe how you can ingest logs into Coralogix using a variety of third-party log shippers. 
 
-[FluentD](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/FluentD)
+* [FluentD](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/FluentD)
