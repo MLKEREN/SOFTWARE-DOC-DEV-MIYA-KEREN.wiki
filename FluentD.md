@@ -1,5 +1,5 @@
 # FluentD
-_Use FluentD to ingest easily ingest logs with Coralogix_
+_Use FluentD to transfer log files and metrics easily and reliably to Coralogix_
 
 # Table of Contents
 1. [About](#About)
@@ -12,15 +12,9 @@ _Use FluentD to ingest easily ingest logs with Coralogix_
 <!-- toc -->
 
 # About
+As our native integration method for logs in a Kubernetes cluster, FluentD serves as our preferred log shipper to collect logs.  Allow FluentD to run in the background to collect, parse, transform, analyze different types of data. 
 
 # Benefits
-
-## Integrations 
-
-Page FluentD - an open-source data collector alternative for Logstash (log shipper). Runs in the background to collect, parse, transform, analyze and store various types of data. It is our preferred method to collect logs, and is our native integration method for logs In a Kubernetes cluster.
-
-https://coralogix.com/docs/coralogix-logstash-integration/
-Benefits of FluentD
 Advanced Deployment with FluentD
 FluentD provides both active-active and active-passive deployment patterns for both availability and scale. FluentD can forward log and event data to any number of additional processing nodes. Those nodes will automatically failover, and semantics exist to ensure idempotency, where necessary. This same forwarding approach also allows for both even and weighted load-balancing, ideal for horizontal scale.
 
@@ -46,6 +40,11 @@ OpenLogic experts can help you maximize FluentD or Logstash. They can even help 
 All integrations should be built based on the new structure appears below. The goal is to automate the behavior to fit any platform and any CI/CD solution in order to make it ready to use OOTB. 
 
 **<Integration name>** - the name of the integration
+# Benefits
+
+## Integrations 
+
+
 
 **Supported OS:** linux | windows | macos
 
