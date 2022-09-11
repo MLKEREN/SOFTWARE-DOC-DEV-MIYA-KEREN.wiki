@@ -1,42 +1,40 @@
 # Fluentd
-_Use Fluentd to transfer log files and metrics easily and reliably to Coralogix_
+### Supported OS: linux | windows | macos integration v2.1.0
+_Use Fluentd to reliabily transfer a unified logging layer from various sources to Coralogix_
 
 # Table of Contents
-1. [About](#About)
-2. [Setup](#Setup)
-    2.1 [Installation](#Installation)
-    2.2 [Configuration](#Configuration)
-3. [Pricing](#Pricing)
-4. [Prerequisites](#Prerequisites)
-5. [Configuration](#Configuration)
-6. [Log Formatting](#Log-Formatting)
+1. [Overview](#Overview)
+2. [Prerequisites](#Prerequisites)
+3. [Configuration](#Configuration)
+    1. [X](#X)
+    2. [Y](#Y)
+4. [Supported Deployments](#Supported-Deployments)
+each of those deployments need to be created**
+
+- **cloud:** terraform | AWS cf | Azure rm | GCP dm
+- **containers:** docker | kubernetes
+- **serverless:** lambda
+- **virtual machine:** OVA | packer
+5. [Validation](#Validation)
+6. Troubleshooting
+7. Dashboard, Rules, Alerts (Versioned)
+8. Demo Optional - Instrumentation examples
 
 <!-- toc -->
 
-# About
-[Fluentd](https://www.fluentd.org/)is an open source data collector, which lets you unify data collection and consumption for a better use and understanding of data. As our native integration method for logs in a Kubernetes cluster, Fluentd serves as a preferred log shipper for transferring your data to Coralogix.  Allow Fluentd to run in the background to collect, parse, transform, analyze different types of data. 
+# Overview
+[Fluentd](https://www.fluentd.org/)is an Apache 2.0 Licensed fully open source data collector, allowing unified data collection and consumption for better use and understanding of data. Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 
-# Benefits
-Enjoy the proven reliability and performance of Fluentd
+* Unify all facets of processing log data across multiple sources and destinations. 
+* Easily enrich and modify data.
+* Avoid inter-node data loss with memory- and file-based buffering. 
+* Ensure data is transferred in a reliable manner.
 
-* Enjoy both active-active and active-passive deployment patterns for both availability and scale. 
-* Unify all facets of processing log data: collecting, filtering, buffering, and outputting logs across multiple sources and destinations.
-* Benefit has a flexible plugin system, allowing it to extend its functionality. 
-Written in a combination of C language and Ruby, it requires very little system resource and offers strong performance. 
-* Enjoy supports memory- and file-based buffering to prevent inter-node data loss. Fluentd also supports robust failover and can be set up for high availability. 
-* Grants you the ability to route input data to endpoints.
+# Prerequisites
+1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
+2. [Install](https://docs.fluentd.org/installation) Fluentd.
 
-**Supported OS:** linux | windows | macos
-
-**About** - Description of the suggested integration
-
-**Benefits** - What are the benefits of using this integration in Coralogix
-
-**Pricing/Benchmark** - The amount of expected resources (translated to cost) the expected deployment should cost
-
-**Prerequisites** - ****Information required before we start
-
-**Configuration** 
+# Configuration
 
 **Supported deployments: each of those deployments need to be created**
 
@@ -49,7 +47,24 @@ Written in a combination of C language and Ruby, it requires very little system 
 
 - validate metrics to compare input/outputs
 - validate configuration, including supported images
+- send demo tr**Supported deployments: each of those deployments need to be created**
+
+- **cloud:** terraform | AWS cf | Azure rm | GCP dm
+- **containers:** docker | kubernetes
+- **serverless:** lambda
+- **virtual machine:** OVA | packer
+
+**Validation**
+
+- validate metrics to compare input/outputs
+- validate configuration, including supported images
 - send demo traffic
+
+**Troubleshooting**
+
+**Dashboard, Rules, Alerts (Versioned)**
+
+**Demo** **(Optional)** - ****instrumentation examples affic
 
 **Troubleshooting**
 
