@@ -33,13 +33,13 @@ each of those deployments need to be created**
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Accessing-your-Coralogix-Private-Key).
+INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Getting Started" Section.  Please remove this from the Amazon Kinesis section of the website.
 2. [Install](https://docs.fluentd.org/installation) Fluentd.
 
 # Configuration
 [Configure](https://docs.fluentd.org/configuration) Fluentd.
 
 # Supported Deployments
-
 - **cloud:** terraform | AWS cf | Azure rm | GCP dm
 - **containers:** docker | kubernetes
 - **serverless:** lambda
