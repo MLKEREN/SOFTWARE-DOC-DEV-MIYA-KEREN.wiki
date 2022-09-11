@@ -3,12 +3,13 @@
 _Use Fluentd to reliabily transfer a unified logging layer from various sources to Coralogix_
 
 # Table of Contents
-1. [Overview](#Overview)
-2. [Prerequisites](#Prerequisites)
-3. [Configuration](#Configuration)
+1. [About](#About)
+2. [Benefits](#Benefits)
+3. [Prerequisites](#Prerequisites)
+4. [Configuration](#Configuration)
     1. [X](#X)
     2. [Y](#Y)
-4. [Supported Deployments](#Supported-Deployments)
+5. [Supported Deployments](#Supported-Deployments)
 each of those deployments need to be created**
 
 - **cloud:** terraform | AWS cf | Azure rm | GCP dm
@@ -22,8 +23,11 @@ each of those deployments need to be created**
 
 <!-- toc -->
 
-# Overview
-[Fluentd](https://www.fluentd.org/) is an Apache 2.0 Licensed fully open source data collector, allowing unified data collection and consumption for better use and understanding of data. Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
+# About
+[Fluentd](https://www.fluentd.org/) is an Apache 2.0 Licensed fully open source data collector, allowing unified data collection and consumption for better use and understanding of data. 
+
+# Benefits
+Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 
 * Unify all facets of processing log data across multiple sources and destinations. 
 * Easily enrich and modify data.
@@ -37,9 +41,10 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 2. [Install](https://docs.fluentd.org/installation) Fluentd.
 
 # Configuration
-This section shows how to configure Fluentd using ..., with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by 1) selecting input and output plugins; and, 2) specifying the plugin parameters. The file is required for Fluentd to operate properly.
+This section shows how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
 
-[Configure](https://docs.fluentd.org/configuration) Fluentd.
+**Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).**
+1. 
 
 # Supported Deployments
 - **cloud:** terraform | AWS cf | Azure rm | GCP dm
