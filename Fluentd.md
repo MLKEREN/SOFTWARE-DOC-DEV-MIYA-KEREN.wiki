@@ -4,8 +4,8 @@ _Use Fluentd to transfer log files and metrics easily and reliably to Coralogix_
 # Table of Contents
 1. [About](#About)
 2. [Setup](#Setup)
-Installation
-Configuration
+    2.1 [Installation](#Installation)
+    2.2 [Configuration](#Configuration)
 3. [Pricing](#Pricing)
 4. [Prerequisites](#Prerequisites)
 5. [Configuration](#Configuration)
