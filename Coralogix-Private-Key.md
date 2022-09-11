@@ -1,4 +1,4 @@
-In this section you will learn how to access your Coralogix private key and incorporate it into the integration of your choice.
+This section shows how to access your Coralogix private key and incorporate it into the integration of your choice.
 
 **Accessing your Coralogix Private Key**
 
