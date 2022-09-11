@@ -3,7 +3,7 @@
 _Use Fluentd to reliabily transfer a unified logging layer from various sources to Coralogix_
 
 # Table of Contents
-1. [About](#About)
+1. [Overview](#Overview)
 2. [Benefits](#Benefits)
 3. [Prerequisites](#Prerequisites)
 4. [Configuration](#Configuration)
@@ -23,7 +23,7 @@ each of those deployments need to be created**
 
 <!-- toc -->
 
-# About
+# Overview
 [Fluentd](https://www.fluentd.org/) is an Apache 2.0 Licensed fully open source data collector, allowing unified data collection and consumption for better use and understanding of data. 
 
 # Benefits
