@@ -37,6 +37,8 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 2. [Install](https://docs.fluentd.org/installation) Fluentd.
 
 # Configuration
+This section shows how to configure Fluentd using ..., with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by 1) selecting input and output plugins; and, 2) specifying the plugin parameters. The file is required for Fluentd to operate properly.
+
 [Configure](https://docs.fluentd.org/configuration) Fluentd.
 
 # Supported Deployments
