@@ -6,7 +6,8 @@ _Use Fluentd to reliabily transfer a unified logging layer from various sources 
 1. [Overview](#Overview)
 2. [Benefits](#Benefits)
 3. [Prerequisites](#Prerequisites)
-4. [Configuration](#Configuration)
+4. [Installation](
+5. [Configuration](#Configuration)
     1. [X](#X)
     2. [Y](#Y)
 5. [Supported Deployments](#Supported-Deployments)
@@ -38,7 +39,11 @@ Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Accessing-your-Coralogix-Private-Key).
 INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Getting Started" Section.  Please remove this from the Amazon Kinesis section of the website.
+3. Ensure that your environment is [properly set up](https://docs.fluentd.org/installation/before-install) to avoid any inconsistencies at a later stage.
+
+Installation
 2. [Install](https://docs.fluentd.org/installation) Fluentd.
+https://docs.fluentd.org/installation/install-by-rpm
 
 # Configuration
 This section shows how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
