@@ -39,8 +39,7 @@ Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 * Avoid inter-node data loss with memory- and file-based buffering. 
 * Ensure data is transferred to Coralogix in a reliable manner.
 
-Hint: While we recommend the use of plugins, they are not a must.  Native configurations are available.  We recommended the use of plugins 
-
+Hint: While we recommend the use of plugins, they are not a must.  Native configurations are available.
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
