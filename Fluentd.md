@@ -31,6 +31,7 @@ each of those deployments need to be created**
 Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 
 * Offers strong performance 
+* Supports plug-ins for connections to Coralogix, making the connection more efficient. 
 Unify all facets of processing log data across multiple sources and destinations. 
 * Easily enrich and modify data.
 * Avoid inter-node data loss with memory- and file-based buffering. 
