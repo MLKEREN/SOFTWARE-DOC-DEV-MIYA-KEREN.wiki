@@ -30,7 +30,8 @@ each of those deployments need to be created**
 # Benefits
 Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 
-* Unify all facets of processing log data across multiple sources and destinations. 
+* Offers strong performance 
+Unify all facets of processing log data across multiple sources and destinations. 
 * Easily enrich and modify data.
 * Avoid inter-node data loss with memory- and file-based buffering. 
 * Ensure data is transferred to Coralogix in a reliable manner.
