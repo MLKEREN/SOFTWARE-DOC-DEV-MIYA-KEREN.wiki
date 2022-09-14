@@ -25,17 +25,21 @@ each of those deployments need to be created**
 <!-- toc -->
 
 # Overview
-[Fluentd](https://www.fluentd.org/) is an Apache 2.0 Licensed fully open source data collector, allowing unified data collection and consumption for better use and understanding of data. 
+[Fluentd](https://www.fluentd.org/) is a fully open source data collector, allowing unified data collection and consumption for better use and understanding of data. 
 
 # Benefits
 Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 
 * Offers strong performance 
 * Supports plug-ins for connections to Coralogix, making the connection more efficient. 
-Unify all facets of processing log data across multiple sources and destinations. 
+* Combine multiple logs in one bulk to Coralogix
+* Easier to configure logshipper using plug-ins
+* Unify all facets of processing log data across multiple sources and destinations. 
 * Easily enrich and modify data.
 * Avoid inter-node data loss with memory- and file-based buffering. 
 * Ensure data is transferred to Coralogix in a reliable manner.
+
+Hint: While we recommend the use of plugins, they are not a must.  Native configurations are available.  We recommended the use of plugins 
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
