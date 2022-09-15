@@ -134,3 +134,5 @@ In order to configure Amazon Kinesis Data Firehose, you will need your Coralogix
 
 # Configuration
 This section shows how to create a Kinesis Data Firehose delivery stream using the Kinesis Data Firehose console, with Coralogix as your destination.
+
+[Endpoints](https://www.notion.so/coralogix/DNS-Endpoints-04e9de059ec74070bfbb1091bdf8e016)
