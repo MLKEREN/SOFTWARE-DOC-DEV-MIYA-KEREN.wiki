@@ -6,8 +6,8 @@
 2. [Benefits](#Benefits)
 3. [Prerequisites](#Prerequisites)
 4. [Set Up](#Set-Up)
-  1. [Installation](##Installation)
-  2. [Configuration](##Configuration)
+    1. [Installation](##Installation)
+    2. [Configuration](##Configuration)
 5. [Supported Deployments](#Supported-Deployments)
 6. [References](#References)
 
