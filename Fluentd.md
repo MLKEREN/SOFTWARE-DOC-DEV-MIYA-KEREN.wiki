@@ -34,6 +34,7 @@ Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
 * Supports plug-ins for connections to Coralogix, making the connection more efficient. 
 * Combine multiple logs in one bulk to Coralogix
 * Easier to configure logshipper using plug-ins
+* Enables you to filter your logs for specific phrases like "error", "exception", etc. and have the plugin report metrics whenever any of those phrases is present in a log stream.
 * Unify all facets of processing log data across multiple sources and destinations. 
 * Easily enrich and modify data.
 * Avoid inter-node data loss with memory- and file-based buffering. 
