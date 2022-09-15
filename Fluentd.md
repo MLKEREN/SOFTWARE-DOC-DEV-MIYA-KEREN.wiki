@@ -1,55 +1,41 @@
 # Fluentd
 ### Supported OS: linux | windows | macos integration v2.1.0
-_Use Fluentd to reliabily transfer a unified logging layer from various sources to Coralogix_
 
 # Table of Contents
 1. [Overview](#Overview)
 2. [Benefits](#Benefits)
 3. [Prerequisites](#Prerequisites)
-4. [Installation](#Installation)
-5. [Configuration](#Configuration)
+4. [Set Up](#Set-Up)
+[Installation](#Installation)
+[Configuration](#Configuration)
+
     1. [X](#X)
     2. [Y](#Y)
 5. [Supported Deployments](#Supported-Deployments)
-each of those deployments need to be created**
 
-- **cloud:** terraform | AWS cf | Azure rm | GCP dm
-- **containers:** docker | kubernetes
-- **serverless:** lambda
-- **virtual machine:** OVA | packer
-5. [Validation](#Validation)
-6. Troubleshooting
-7. Dashboard, Rules, Alerts (Versioned)
-8. Demo Optional - Instrumentation examples
 
 <!-- toc -->
 
 # Overview
-[Fluentd](https://www.fluentd.org/) is a fully open source data collector, allowing unified data collection and consumption for better use and understanding of data. 
+[Fluentd](https://www.fluentd.org/) is a fully open source data collector, allowing unified data collection and consumption for better use and understanding. 
 
 # Benefits
-Enjoy the [benefits](https://www.fluentd.org/why) of Fludentd:
+Use Fluentd to:
 
-* Offers strong performance 
-* Supports plug-ins for connections to Coralogix, making the connection more efficient. 
-* Combine multiple logs in one bulk to Coralogix
-* Easier to configure logshipper using plug-ins
-* Enables you to filter your logs for specific phrases like "error", "exception", etc. and have the plugin report metrics whenever any of those phrases is present in a log stream.
 * Unify all facets of processing log data across multiple sources and destinations. 
-* Easily enrich and modify data.
-* Avoid inter-node data loss with memory- and file-based buffering. 
-* Ensure data is transferred to Coralogix in a reliable manner.
+* Filter your logs for specific phrases like "error", "exception", etc. and have the plugin report metrics whenever any of those phrases is present in a log stream.
+* Reliably and efficiently transfer your unified logging to Coralogix using plugins.
 
-Hint: While we recommend the use of plugins, they are not a must.  Native configurations are available.
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Getting Started" Section.  Please remove this from the Amazon Kinesis section of the website.
 3. Ensure that your environment is [properly set up](https://docs.fluentd.org/installation/before-install) to avoid any inconsistencies at a later stage.
 
-# Installation
+# Set Up
+
+# # Installation
 2. [Install](https://docs.fluentd.org/installation) Fluentd.
-[Install by RPM Package (Red Hat Linux)](https://docs.fluentd.org/installation/install-by-rpm)
 
 # Configuration
 This section shows how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
@@ -136,3 +122,15 @@ In order to configure Amazon Kinesis Data Firehose, you will need your Coralogix
 This section shows how to create a Kinesis Data Firehose delivery stream using the Kinesis Data Firehose console, with Coralogix as your destination.
 
 [Endpoints](https://www.notion.so/coralogix/DNS-Endpoints-04e9de059ec74070bfbb1091bdf8e016)
+Hint: While we recommend the use of plugins, they are not a must.  Native configurations are available.
+
+each of those deployments need to be created**
+
+- **cloud:** terraform | AWS cf | Azure rm | GCP dm
+- **containers:** docker | kubernetes
+- **serverless:** lambda
+- **virtual machine:** OVA | packer
+5. [Validation](#Validation)
+6. Troubleshooting
+7. Dashboard, Rules, Alerts (Versioned)
+8. Demo Optional - Instrumentation examples
