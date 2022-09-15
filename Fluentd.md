@@ -6,8 +6,8 @@
 2. [Benefits](#Benefits)
 3. [Prerequisites](#Prerequisites)
 4. [Set Up](#Set-Up)
-    1. [Installation](##Installation)
-    2. [Configuration](##Configuration)
+    1. [Installation](#Installation)
+    2. [Configuration](#Configuration)
 5. [Supported Deployments](#Supported-Deployments)
 6. [References](#References)
 
@@ -31,13 +31,30 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 
 # Set Up
 
-# # Installation
-2. [Install](https://docs.fluentd.org/installation) Fluentd.
+# Installation
+1. [Install](https://docs.fluentd.org/installation) Fluentd.  
+
+> Installations by RPM Package (Red Had Linux), DEB Package, .dmg Package (MacOs), .msi Installer (Windows) should first install, the `td-agent` rpm package, the stable Fluentd distribution package maintained by [Treasure Data, Inc](http://www.treasuredata.com/).
+
+2. Validate that the td-agent service is installed and operating as expected.
+
+`# start the service`
+
+`service td-agent start`
+
+`# check the service status`
+
+`service td-agent status`
+
+`# stop the service`
+
+`service td-agent stop`
 
 # Configuration
 This section shows how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
 
 **Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).**
+
 1. 
 
 # Supported Deployments
