@@ -38,17 +38,17 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 
 2. Validate that the td-agent service is installed and operating as expected.
 
-`# start the service`
+> `# start the service`
 
-`service td-agent start`
+> `service td-agent start`
 
-`# check the service status`
+> `# check the service status`
 
-`service td-agent status`
+> `service td-agent status`
 
-`# stop the service`
+> `# stop the service`
 
-`service td-agent stop`
+> `service td-agent stop`
 
 ## Configuration
 This section shows you how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
@@ -57,33 +57,66 @@ Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).
 
 1. **`source`**
 
-Fluentd input sources are enabled by selecting and configuring the desired input plugins using **source** directives. Fluentd standard input plugins include `http`, which we recommend. 
+Fluentd input sources are enabled by selecting and configuring the desired input plugins using **source** directives. Fluentd standard input plugins include `http`, which we recommend for its flexibility. Each **source** directive must include a `@type` parameter to specify the input plugin to use. 
 
 The example below collects all log files from the /var/log/ path using the `in_tail` input plugin allows Fluentd to read events from the tail of text files and using the `multiline` parser plugin.
 
-`# Receive events from 24224/tcp`
+> `> `# Receive events from 24224/tcp``
 
-`# This is used by log forwarding and the fluent-cat command`
+> `> `# This is used by log forwarding and the fluent-cat command``
 
-`<source>`
+> `> `<source>``
 
-  `@type forward`
+> `>   `@type forward``
 
-  `port 24224`
+> `>   `port 24224``
 
-`</source>`
+> `> `</source>``
 
-`# http://<ip>:9880/myapp.access?json={"event":"data"}`
+> `> `# http://<ip>:9880/myapp.access?json={"event":"data"}``
 
-`<source>`
+> `> `<source>``
 
-  `@type http`
+> `>   `@type http``
 
-  `port 9880`
+> `>   `port 9880``
 
-`</source>`
+> `> `</source>``
 
-`Each source directive must include a @type parameter to specify the input plugin to use.`
+> `2. **`match`**`
+
+> `The `match` directive looks for events with matching tags and processes them. The most common use of the match directive is to output events to other systems such as Coralogix. For this reason, the plugins that correspond to the match directive are called **output plugins**. Fluentd standard output plugins include file and forward. Let's add those to our configuration file.`
+
+> `<match **>`
+> `# http is the output plugin to use`
+>   `@type http`
+
+> `# we give this output plugin an id of coralogix`
+>   `@id coralogix`
+
+> `# we specify the endpoint as the Coralogix API with /logs/rest/singles`
+>   `endpoint "https://api.coralogix.com/logs/rest/singles"`
+
+> `# we specify the private_key header and populate it with the private_key from our`
+> `# Coralogix team, example - {"private_key":"f02611e9-5eb6-a56d-da7a-21b00dde983d"}`
+>   `headers {"private_key":"<insert_your_privatekey_here>"}`
+>   
+> `# if we recieve a 503 response we will retry sending the data`
+>   `retryable_response_codes 503`
+
+> `# prevents raising an UnrecoverableError if we recieve a 503 response`
+>   `error_response_as_unrecoverable false`
+
+> `# we set the output plugin format to JSON `
+>   `<format>`
+>     `@type json`
+>   `</format>`
+
+> `# we set the buffer flush_interval to 10s`
+>   `<buffer>`
+>     `flush_interval 10s`
+>   `</buffer>`
+> `</match>`
 
 
 
