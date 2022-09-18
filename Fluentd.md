@@ -83,9 +83,9 @@ The example below collects all log files from the /var/log/ path using the `in_t
 
 > `> `</source>``
 
-> `2. **`match`**`
+2. **`match`**
 
-> `The `match` directive looks for events with matching tags and processes them. The most common use of the match directive is to output events to other systems such as Coralogix. For this reason, the plugins that correspond to the match directive are called **output plugins**. Fluentd standard output plugins include file and forward. Let's add those to our configuration file.`
+The `match` directive looks for events with matching tags and processes them. The most common use of the match directive is to output events **output plugins** to other systems such as Coralogix.
 
 > `<match **>`
 > `# http is the output plugin to use`
