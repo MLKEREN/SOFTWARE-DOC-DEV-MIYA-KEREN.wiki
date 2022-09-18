@@ -51,9 +51,41 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 `service td-agent stop`
 
 ## Configuration
-This section shows how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
+This section shows you how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
 
-1. Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).
+Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).
+
+1. **`source`**
+
+Fluentd input sources are enabled by selecting and configuring the desired input plugins using **source** directives. Fluentd standard input plugins include `http`, which we recommend. 
+
+The example below collects all log files from the /var/log/ path using the `in_tail` input plugin allows Fluentd to read events from the tail of text files and using the `multiline` parser plugin.
+
+`# Receive events from 24224/tcp`
+
+`# This is used by log forwarding and the fluent-cat command`
+
+`<source>`
+
+  `@type forward`
+
+  `port 24224`
+
+`</source>`
+
+`# http://<ip>:9880/myapp.access?json={"event":"data"}`
+
+`<source>`
+
+  `@type http`
+
+  `port 9880`
+
+`</source>`
+
+`Each source directive must include a @type parameter to specify the input plugin to use.`
+
+
 
 
 
