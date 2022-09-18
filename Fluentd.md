@@ -34,7 +34,7 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 ## Installation
 1. [Install](https://docs.fluentd.org/installation) Fluentd.  
 
-> Installations by RPM Package (Red Had Linux), DEB Package, .dmg Package (MacOs), .msi Installer (Windows) should first install, the `td-agent` rpm package, the stable Fluentd distribution package maintained by [Treasure Data, Inc](http://www.treasuredata.com/).
+> Installations by RPM Package (Red Had Linux), DEB Package (Debian, Ubuntu), .dmg Package (MacOs), .msi Installer (Windows) should first install, the `td-agent` rpm package, the stable Fluentd distribution package maintained by [Treasure Data, Inc](http://www.treasuredata.com/).
 
 2. Validate that the td-agent service is installed and operating as expected.
 
