@@ -53,9 +53,9 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 ## Configuration
 This section shows how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
 
-**Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).**. MK START HERE
+1. Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).
 
-1. 
+
 
 # Supported Deployments
 - **cloud:** terraform | AWS cf | Azure rm | GCP dm
