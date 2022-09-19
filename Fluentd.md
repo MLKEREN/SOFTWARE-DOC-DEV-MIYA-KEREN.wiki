@@ -83,7 +83,7 @@ Use Fluentd to [deploy containers](https://docs.fluentd.org/container-deployment
 
 * Use of the offical [Docker image](http://www.docker.com/).
 * Implement a unified logging system for your [Docker containers](http://www.docker.com/).
-* Deploy [Fluentd in Kubernetes](https://docs.fluentd.org/container-deployment/kubernetes) and extend the possibilities to have different destinations for your logs.
+* Deploy Fluentd [in Kubernetes](https://docs.fluentd.org/container-deployment/kubernetes) and extend the possibilities to have different destinations for your logs.
 
 INTERNAL NOTE: @ Oded, what to do for other deployments?
 - **containers:** docker | kubernetes
