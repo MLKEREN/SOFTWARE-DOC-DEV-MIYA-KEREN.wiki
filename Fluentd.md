@@ -61,7 +61,7 @@ The example below collects all log files from the /var/log/ path using the `in_t
 
 The `match` directive looks for events with matching tags and processes them. The most common use of the match directive is to output events **output plugins** to other systems such as Coralogix.
 
-The example below sets Coralogix as an output using the URL of relevance provided by Coralogix. Add link. It also includes private key. 
+The example below sets Coralogix as an output using the [URL of relevance](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/URL) provided by Coralogix. It also includes private key. 
 
 <img width="688" alt="Screen Shot 2022-09-19 at 9 23 03" src="https://user-images.githubusercontent.com/101467531/190960501-e1b0e629-5d87-4b8f-b13e-19f55b8eb39a.png">
 
