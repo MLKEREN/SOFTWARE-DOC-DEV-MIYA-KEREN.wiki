@@ -9,7 +9,11 @@
     1. [Installation](#Installation)
     2. [Configuration](#Configuration)
 5. [Supported Deployments](#Supported-Deployments)
-6. [References](#References)
+6. [Validation](#Validation)
+6. [Troubleshooting](#Troubleshooting)
+7. [Dashboard, Rules, Alerts (Versioned)](Dashboard,-Rules,-Alerts-(Versioned))
+8. [Demo](Demo)
+9. [Additional References](Additional-References)
 
 <!-- toc -->
 
@@ -38,17 +42,7 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 
 2. Validate that the td-agent service is installed and operating as expected.
 
-> `# start the service`
-
-> `service td-agent start`
-
-> `# check the service status`
-
-> `service td-agent status`
-
-> `# stop the service`
-
-> `service td-agent stop`
+<img width="713" alt="Screen Shot 2022-09-19 at 9 19 12" src="https://user-images.githubusercontent.com/101467531/190959624-25a71e56-7cf2-4536-8a37-c2964b23bcfd.png">
 
 ## Configuration
 This section shows you how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
@@ -61,27 +55,7 @@ Fluentd input sources are enabled by selecting and configuring the desired input
 
 The example below collects all log files from the /var/log/ path using the `in_tail` input plugin allows Fluentd to read events from the tail of text files and using the `multiline` parser plugin.
 
-> `> `# Receive events from 24224/tcp``
-
-> `> `# This is used by log forwarding and the fluent-cat command``
-
-> `> `<source>``
-
-> `>   `@type forward``
-
-> `>   `port 24224``
-
-> `> `</source>``
-
-> `> `# http://<ip>:9880/myapp.access?json={"event":"data"}``
-
-> `> `<source>``
-
-> `>   `@type http``
-
-> `>   `port 9880``
-
-> `> `</source>``
+<img width="689" alt="Screen Shot 2022-09-19 at 9 14 37" src="https://user-images.githubusercontent.com/101467531/190959735-865fb915-a072-437c-9fff-9ca64c7dc015.png">
 
 2. **`match`**
 
@@ -89,40 +63,7 @@ The `match` directive looks for events with matching tags and processes them. Th
 
 The example below sets Coralogix as an output using the URL of relevance provided by Coralogix. Add link. It also includes private key. 
 
-> `<match **>`
-> `# http is the output plugin to use`
->   `@type http`
-
-> `# we give this output plugin an id of coralogix`
->   `@id coralogix`
-
-> `# we specify the endpoint as the Coralogix API with /logs/rest/singles`
->   `endpoint "https://api.coralogix.com/logs/rest/singles"`
-
-> `# we specify the private_key header and populate it with the private_key from our`
-> `# Coralogix team, example - {"private_key":"f02611e9-5eb6-a56d-da7a-21b00dde983d"}`
->   `headers {"private_key":"<insert_your_privatekey_here>"}`
->   
-> `# if we recieve a 503 response we will retry sending the data`
->   `retryable_response_codes 503`
-
-> `# prevents raising an UnrecoverableError if we recieve a 503 response`
->   `error_response_as_unrecoverable false`
-
-> `# we set the output plugin format to JSON `
->   `<format>`
->     `@type json`
->   `</format>`
-
-> `# we set the buffer flush_interval to 10s`
->   `<buffer>`
->     `flush_interval 10s`
->   `</buffer>`
-> `</match>`
-
-
-
-
+<img width="688" alt="Screen Shot 2022-09-19 at 9 23 03" src="https://user-images.githubusercontent.com/101467531/190960501-e1b0e629-5d87-4b8f-b13e-19f55b8eb39a.png">
 
 # Supported Deployments
 - **cloud:** terraform | AWS cf | Azure rm | GCP dm
