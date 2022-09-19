@@ -85,13 +85,14 @@ Use Fluentd to [deploy containers](https://docs.fluentd.org/container-deployment
 * Implement a unified logging system for your [Docker](http://www.docker.com/) containers.
 * Deploy Fluentd in Kubernetes and extend the possibilities to have different destinations for your logs.
 
-INTERNAL NOTE - QUESTION FOR ODED RE OTHER DEPLOYMENTS:
+INTERNAL NOTE: @ Oded, what to do for other deployments?
 - **containers:** docker | kubernetes
 - **serverless:** lambda
 - **virtual machine:** OVA | packer
 
 # Validation
 
+INTERNAL NOTE - @ODED, not sure what to do here
 - validate metrics to compare input/outputs
 - validate configuration, including supported images
 - send demo traffic- **cloud:** terraform | AWS cf | Azure rm | GCP dm
@@ -101,7 +102,7 @@ INTERNAL NOTE - QUESTION FOR ODED RE OTHER DEPLOYMENTS:
 # Demo
 
 # Troubleshooting
-[Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) 
+[Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
 
 # References
 https://github.com/coralogix/eng-integrations/tree/master/fluentd
