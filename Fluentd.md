@@ -81,8 +81,8 @@ The `filter` directive allows you to organize your data and append the necessary
 
 Use Fluentd to [deploy containers](https://docs.fluentd.org/container-deployment): 
 
-* Use of the offical [Docker](http://www.docker.com/) image.
-* Implement a unified logging system for your [Docker](http://www.docker.com/) containers.
+* Use of the offical [Docker image](http://www.docker.com/).
+* Implement a unified logging system for your [Docker containers](http://www.docker.com/).
 * Deploy Fluentd in Kubernetes and extend the possibilities to have different destinations for your logs.
 
 INTERNAL NOTE: @ Oded, what to do for other deployments?
