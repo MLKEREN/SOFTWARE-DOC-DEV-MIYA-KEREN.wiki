@@ -57,9 +57,9 @@ Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).
 
 1. **`source`**
 
-Fluentd input sources are enabled by selecting and configuring the desired input plugins using **source** directives. Fluentd standard input plugins include `http`, which we recommend for its flexibility. Each **source** directive must include a `@type` parameter to specify the input plugin to use. 
+Fluentd input sources are enabled by selecting and configuring the desired input plugins using **source** directives. Fluentd standard input plugins include [`http`](https://docs.fluentd.org/input/http), which we **highly recommend** for its flexibility. Each **source** directive must include a `@type` parameter to specify the input plugin to use. 
 
-The example below collects all log files from the /var/log/ path using the `in_tail` input plugin allows Fluentd to read events from the tail of text files and using the `multiline` parser plugin.
+The example below collects all log files from the /var/log/ path using the `in_tail` input plugin allows Fluentd to read events from the tail of text files and using the `multiline` [parser plugin](https://docs.fluentd.org/parser).
 
 <img width="689" alt="Screen Shot 2022-09-19 at 9 14 37" src="https://user-images.githubusercontent.com/101467531/190959735-865fb915-a072-437c-9fff-9ca64c7dc015.png">
 
