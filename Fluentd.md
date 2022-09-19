@@ -25,12 +25,14 @@ Use Fluentd to:
 
 * Unify all facets of processing log data across multiple sources and destinations. 
 * Filter your logs for specific phrases like "error", "exception", etc. and have the plugin report metrics whenever any of those phrases is present in a log stream.
-* Reliably and efficiently transfer your unified logging to Coralogix using plugins.
+* Reliably and efficiently transfer your unified logging to Coralogix.
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
+
 INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Getting Started" Section.  Please remove this from the Amazon Kinesis section of the website.
+
 3. Ensure that your environment is [properly set up](https://docs.fluentd.org/installation/before-install) to avoid any inconsistencies at a later stage.
 
 # Set Up
@@ -38,7 +40,11 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 ## Installation
 1. [Install](https://docs.fluentd.org/installation) Fluentd.  
 
-> Installations by RPM Package (Red Had Linux), DEB Package (Debian, Ubuntu), .dmg Package (MacOs), .msi Installer (Windows) should first install the `td-agent` rpm package, the stable Fluentd distribution package maintained by [Treasure Data, Inc](http://www.treasuredata.com/).
+Installations by RPM Package (Red Had Linux), DEB Package (Debian, Ubuntu), .dmg Package (MacOs), .msi Installer (Windows) should first install the `td-agent` rpm package, the stable Fluentd distribution package maintained by [Treasure Data, Inc](http://www.treasuredata.com/).
+
+Use curl to install the `td-agent`.
+
+<img width="714" alt="Screen Shot 2022-09-19 at 10 22 32" src="https://user-images.githubusercontent.com/101467531/190968057-7d4657a4-0320-4709-825a-21cb65da66fa.png">
 
 2. Validate that the td-agent service is installed and operating as expected.
 
@@ -59,47 +65,45 @@ The example below collects all log files from the /var/log/ path using the `in_t
 
 2. **`match`**
 
-The `match` directive looks for events with matching tags and processes them. The most common use of the match directive is to output events **output plugins** to other systems such as Coralogix.
+The `match` directive enable you to look for events with matching tags and process them. The most common use of the `match` directive is to output events **output plugins** to other systems such as Coralogix.
 
-The example below sets Coralogix as an output using the [URL of relevance](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/URL) provided by Coralogix. It also includes private key. 
+The example below sets Coralogix as an output using the [URL of relevance](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/URL) for Coralogix, as well as a [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
 <img width="688" alt="Screen Shot 2022-09-19 at 9 23 03" src="https://user-images.githubusercontent.com/101467531/190960501-e1b0e629-5d87-4b8f-b13e-19f55b8eb39a.png">
 
-# Supported Deployments
-- **cloud:** terraform | AWS cf | Azure rm | GCP dm
+3. **`filter`**
+
+The `filter` directive allows you to organize your data and append the necessary metadata fields that Coralogix is expecting to receive.  The example below adds standard 'record_transformer'.  It also includes **application** and **subsystem** names, a **requirement** for analyzing your data with Coralogix. It structures logs using [JSON](https://coralogix.com/blog/json-logging-why-how-what-tips/), which we **highly recommend**. Computer name and timestamp additions are optional.   
+
+<img width="688" alt="Screen Shot 2022-09-19 at 10 33 50" src="https://user-images.githubusercontent.com/101467531/190969926-670601b2-7b6c-4410-9bb1-788fc8453ac0.png">
+
+# Container Deployment
+
+Use Fluentd to [deploy containers](https://docs.fluentd.org/container-deployment): 
+
+* Use of the offical [Docker](http://www.docker.com/) image.
+* Implement a unified logging system for your [Docker](http://www.docker.com/) containers.
+* Deploy Fluentd in Kubernetes and extend the possibilities to have different destinations for your logs.
+
+INTERNAL NOTE - QUESTION FOR ODED RE OTHER DEPLOYMENTS:
 - **containers:** docker | kubernetes
 - **serverless:** lambda
 - **virtual machine:** OVA | packer
 
-**Validation**
+# Validation
 
 - validate metrics to compare input/outputs
 - validate configuration, including supported images
-- send demo tr**Supported deployments: each of those deployments need to be created**
+- send demo traffic- **cloud:** terraform | AWS cf | Azure rm | GCP dm
 
-- **cloud:** terraform | AWS cf | Azure rm | GCP dm
-- **containers:** docker | kubernetes
-- **serverless:** lambda
-- **virtual machine:** OVA | packer
+# Dashboard, Rules, Alerts (Versioned)
 
-**Validation**
+# Demo
 
-- validate metrics to compare input/outputs
-- validate configuration, including supported images
-- send demo traffic
+# Troubleshooting
+[Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) 
 
-**Troubleshooting**
-
-**Dashboard, Rules, Alerts (Versioned)**
-
-**Demo** **(Optional)** - ****instrumentation examples affic
-
-**Troubleshooting**
-
-**Dashboard, Rules, Alerts (Versioned)**
-
-**Demo** **(Optional)** - ****instrumentation examples 
-
+# References
 https://github.com/coralogix/eng-integrations/tree/master/fluentd
 https://www.notion.so/coralogix/DNS-Endpoints-04e9de059ec74070bfbb1091bdf8e016
 https://github.com/orgs/signalfx/repositories?type=all
