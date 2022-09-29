@@ -30,44 +30,11 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 # Set Up
 
 ## Installation
-1. [Install](https://docs.fluentd.org/installation) Fluentd.  
+1. [Install](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
 
-Installations by RPM Package (Red Had Linux), DEB Package (Debian, Ubuntu), .dmg Package (MacOs), .msi Installer (Windows) should first install the `td-agent` rpm package, the stable Fluentd distribution package maintained by [Treasure Data, Inc](http://www.treasuredata.com/).
+2. Send tracing to Coralogix.
 
-Use curl to install the `td-agent`.
-
-<img width="714" alt="Screen Shot 2022-09-19 at 10 22 32" src="https://user-images.githubusercontent.com/101467531/190968057-7d4657a4-0320-4709-825a-21cb65da66fa.png">
-
-2. Validate that the td-agent service is installed and operating as expected.
-
-<img width="713" alt="Screen Shot 2022-09-19 at 9 19 12" src="https://user-images.githubusercontent.com/101467531/190959624-25a71e56-7cf2-4536-8a37-c2964b23bcfd.png">
-
-## Configuration
-This section shows you how to create a Fluentd configuration file with Coralogix as your destination. The configuration file allows the user to control the input and output behavior of Fluentd by selecting input and output plugins and specifying the plugin parameters. The file is required for Fluentd to operate properly.
-
-Create a Fluentd [configuration file](https://docs.fluentd.org/configuration).
-
-1. **`source`**
-
-Fluentd input sources are enabled by selecting and configuring the desired input plugins using **source** directives. Fluentd standard input plugins include [`http`](https://docs.fluentd.org/input/http), which we **highly recommend** for its flexibility. Each **source** directive must include a `@type` parameter to specify the input plugin to use. 
-
-The example below collects all log files from the /var/log/ path using the `in_tail` input plugin allows Fluentd to read events from the tail of text files and using the `multiline` [parser plugin](https://docs.fluentd.org/parser).
-
-<img width="689" alt="Screen Shot 2022-09-19 at 9 14 37" src="https://user-images.githubusercontent.com/101467531/190959735-865fb915-a072-437c-9fff-9ca64c7dc015.png">
-
-2. **`match`**
-
-The `match` directive enable you to look for events with matching tags and process them. The most common use of the `match` directive is to output events **output plugins** to other systems such as Coralogix.
-
-The example below sets Coralogix as an output using the [URL of relevance](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/URL) for Coralogix, as well as a [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
-
-<img width="688" alt="Screen Shot 2022-09-19 at 9 23 03" src="https://user-images.githubusercontent.com/101467531/190960501-e1b0e629-5d87-4b8f-b13e-19f55b8eb39a.png">
-
-3. **`filter`**
-
-The `filter` directive allows you to organize your data and append the necessary metadata fields that Coralogix is expecting to receive.  The example below adds standard 'record_transformer'.  It also includes **application** and **subsystem** names, a **requirement** for analyzing your data with Coralogix. It structures logs using [JSON](https://coralogix.com/blog/json-logging-why-how-what-tips/), which we **highly recommend**. Computer name and timestamp additions are optional.   
-
-<img width="688" alt="Screen Shot 2022-09-19 at 10 33 50" src="https://user-images.githubusercontent.com/101467531/190969926-670601b2-7b6c-4410-9bb1-788fc8453ac0.png">
+3. Send metrics to Coralogix.
 
 # Container Deployment
 
@@ -97,30 +64,9 @@ INTERNAL NOTE - @ODED, not sure what to do here
 [Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
 
 # References
-https://github.com/coralogix/eng-integrations/tree/master/fluentd
+https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md
 
 https://www.notion.so/coralogix/DNS-Endpoints-04e9de059ec74070bfbb1091bdf8e016
 
 https://github.com/orgs/signalfx/repositories?type=all
 
-
-No file chosen
-Attach files by dragging & dropping, selecting or pasting them.
-Styling with Markdown is supported
-Edit message
-Write a small message here explaining this change. (Optional)
-Footer
-© 2022 GitHub, Inc.
-Footer navigation
-Terms
-Privacy
-Security
-Status
-Docs
-Contact GitHub
-Pricing
-API
-Training
-Blog
-About
-Editing Fluentd · MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN [Wiki](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki)
