@@ -25,7 +25,7 @@ Coralogix supports a variety of open standards, including [OpenTelemetry](https:
 
 INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Getting Started" Section.  Please remove this from the Amazon Kinesis section of the website.
 
-3. Install our Helm chart repository.
+3. [Install](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Installing-Helm-Chart-Repository) our Helm chart repository.
 
 # Set Up
 
