@@ -36,15 +36,11 @@ INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Gett
 
 3. Send metrics to Coralogix.
 
-# Container Deployment
+# Deployment
 
-Use Fluentd to [deploy containers](https://docs.fluentd.org/container-deployment): 
+There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
 
-* Use of the offical [Docker image](http://www.docker.com/).
-* Implement a unified logging system for your [Docker containers](http://www.docker.com/).
-* Deploy Fluentd [in Kubernetes](https://docs.fluentd.org/container-deployment/kubernetes) and extend the possibilities to have different destinations for your logs.
-
-INTERNAL NOTE: @ Oded, what to do for other deployments?
+INTERNAL NOTE: @ Oded, do we deal with deployment here?  And if so, what to do for other deployments?
 - **containers:** docker | kubernetes
 - **serverless:** lambda
 - **virtual machine:** OVA | packer
