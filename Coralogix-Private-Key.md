@@ -15,17 +15,10 @@ This section shows how to access your Coralogix private key and incorporate it i
 All integrations require a `secret` called `integrations-privatekey` with the relevant private key under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
 
 The secret key should read as follows:
-> kubectl create secret generic integrations-privatekey \
->   -n <the-namespace-of-the-release> \
->   --from-literal=PRIVATE_KEY=<private-key>
+
+<img width="1008" alt="Screen Shot 2022-09-29 at 15 12 17" src="https://user-images.githubusercontent.com/101467531/193028457-1a97df47-8fb4-45db-9ad7-afaf6c40dfbf.png">
 
 The created secret should look like this:
 
-> apiVersion: v1
-> data:
->   PRIVATE_KEY: <encrypted-private-key>
-> kind: Secret
-> metadata:
->   name: integrations-privatekey
->   namespace: <the-release-namespace>
-> type: Opaque 
+<img width="1008" alt="Screen Shot 2022-09-29 at 15 14 52" src="https://user-images.githubusercontent.com/101467531/193028621-a438d504-22de-4198-b8a1-f1a01d8be2a1.png">
+
