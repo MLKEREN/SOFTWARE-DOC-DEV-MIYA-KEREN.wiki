@@ -62,6 +62,8 @@ INTERNAL NOTE - @ODED, not sure what to do here
 # References
 https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md
 
+https://coralogix.atlassian.net/wiki/spaces/SE/pages/2674622465/Integration+OpenTelemetery+Collector+on+AWS+EKS
+
 https://www.notion.so/coralogix/DNS-Endpoints-04e9de059ec74070bfbb1091bdf8e016
 
 https://github.com/orgs/signalfx/repositories?type=all
