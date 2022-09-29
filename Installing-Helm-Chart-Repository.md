@@ -1,3 +1,6 @@
+This section shows how to install our Helm chart repository.
+
+**Install Helm chart repository**
 
 1. Our Helm charts repository can be added to your local repos list with the following command: 
 
