@@ -16,9 +16,22 @@ All integrations require a `secret` called `integrations-privatekey` with the re
 
 The secret key should read as follows:
 
-<img width="1008" alt="Screen Shot 2022-09-29 at 15 12 17" src="https://user-images.githubusercontent.com/101467531/193028457-1a97df47-8fb4-45db-9ad7-afaf6c40dfbf.png">
+```bash
+kubectl create secret generic integrations-privatekey \
+  -n <the-namespace-of-the-release> \
+  --from-literal=PRIVATE_KEY=<private-key>
+```
 
 The created secret should look like this:
 
-<img width="1008" alt="Screen Shot 2022-09-29 at 15 14 52" src="https://user-images.githubusercontent.com/101467531/193028621-a438d504-22de-4198-b8a1-f1a01d8be2a1.png">
+```yaml
+apiVersion: v1
+data:
+  PRIVATE_KEY: <encrypted-private-key>
+kind: Secret
+metadata:
+  name: integrations-privatekey
+  namespace: <the-release-namespace>
+type: Opaque 
+```
 
