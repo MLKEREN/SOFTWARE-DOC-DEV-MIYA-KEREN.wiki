@@ -1,5 +1,5 @@
 
-# Open Telemetry
+# OpenTelemetry Agent using Kubernetes
 
 # Table of Contents
 1. [Overview](#Overview)
@@ -25,11 +25,32 @@ Coralogix supports a variety of open standards, including [OpenTelemetry](https:
 
 INTERNAL NOTE @GIL: This should be a separate tab on the webpage under the "Getting Started" Section.  Please remove this from the Amazon Kinesis section of the website.
 
-3. [Install](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Installing-Helm-Chart-Repository) our Helm chart repository.
+3. Install [Kubernetes](https://kubernetes.io/).
+
+4. Install [Helm](https://helm.sh/).
+
+5. Install the Coralogix Helm chart repository.
+
+```bash
+helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
+```
+In order to get the updated helm charts from the added repository, run: 
+
+```bash
+helm repo update
+```
 
 # Set Up
 
 ## Installation
+
+1. 
+
+https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter
+
+2. Add OpenTelemetry Helm repository.
+
+https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml
 1. [Install](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
 
 2. Send tracing to Coralogix.
