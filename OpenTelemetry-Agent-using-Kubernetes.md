@@ -29,7 +29,11 @@ Coralogix supports a variety of open standards, including [OpenTelemetry](https:
 
 5. Install [Helm](https://helm.sh/).
 
-6. Install the Coralogix Helm chart repository.
+# Set Up
+
+## Installation
+
+1. Install the Coralogix Helm chart repository.
 
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
@@ -40,18 +44,36 @@ In order to get the updated helm charts from the added repository, run:
 helm repo update
 ```
 
-# Set Up
-
-## Installation
-
-1. 
-
 https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter
 
 2. Add OpenTelemetry Helm repository.
 
 https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml
-1. [Install](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
+
+3. Create a `secret` called `integrations-privatekey` with the relevant private key under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
+
+The secret key should read as follows:
+
+```bash
+kubectl create secret generic integrations-privatekey \
+  -n <the-namespace-of-the-release> \
+  --from-literal=PRIVATE_KEY=<private-key>
+```
+
+The created secret should look like this:
+
+```yaml
+apiVersion: v1
+data:
+  PRIVATE_KEY: <encrypted-private-key>
+kind: Secret
+metadata:
+  name: integrations-privatekey
+  namespace: <the-release-namespace>
+type: Opaque 
+```
+
+Install](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
 
 2. Create a new yaml file and include all of the environment variables inside.  
 
