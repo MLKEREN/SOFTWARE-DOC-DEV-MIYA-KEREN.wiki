@@ -71,7 +71,15 @@ opentelemetry-collector:
   - name: CORALOGIX_ENDPOINT
     value: # Must be filled
 ```
+3. Then run this command:
 
+helm upgrade otel-coralogix-agent coralogix-charts-virtual/opentelemetry-coralogix \
+
+```bash
+  --install --namespace=<your-namespace> \
+  --create-namespace \
+  -f override.yaml
+```
 3. Send metrics to Coralogix.
 
 # Deployment
