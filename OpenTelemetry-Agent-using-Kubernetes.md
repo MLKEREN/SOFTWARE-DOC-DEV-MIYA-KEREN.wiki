@@ -23,11 +23,13 @@ Coralogix supports a variety of open standards, including [OpenTelemetry](https:
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
-3. Install [Kubernetes](https://kubernetes.io/).
+3. Install an open-source text editor such as [Atom](https://atom.io/).
 
-4. Install [Helm](https://helm.sh/).
+4. Install [Kubernetes](https://kubernetes.io/).
 
-5. Install the Coralogix Helm chart repository.
+5. Install [Helm](https://helm.sh/).
+
+6. Install the Coralogix Helm chart repository.
 
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
