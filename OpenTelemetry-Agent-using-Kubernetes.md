@@ -70,13 +70,20 @@ metadata:
   namespace: <the-release-namespace>
 type: Opaque 
 ```
-2. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  You are **required** to declare particular varialbes into your template, as follows:
+3. Add OpenTelemetry Helm repository.
+
+`helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts`
+
+To install the chart with the release name `my-opentelemetry-collector`, run the following command:
+
+`helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector`
+
+4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template, as follows:
 
 ```bash
 mode: daemonset
 
-opentelemetry-collector:
-  extraEnvs:
+extraEnvs:
   - name: CORALOGIX_PRIVATE_KEY
     valueFrom:
       secretKeyRef:
@@ -92,14 +99,11 @@ config:
         endpoint: "otel-metrics.coralogix.com:443"
       logs:
         endpoint: "otel-logs.coralogix.com:443"
-
-      # Your Coralogix private key is sensitive
-      private_key: "d2984c02-e730-d879-f9a3-8821e982c944"
-
+    
       # Traces, Metrics and Logs emitted by this OpenTelemetry exporter
       # should be tagged in Coralogix with the following application and subsystem names
-      application_name: "Maya"
-      subsystem_name: "Maya"
+      application_name: "Application"
+      subsystem_name: "Subsystem"
 
       # (Optional) Timeout is the timeout for every attempt to send data to the backend.
       timeout: 30s
@@ -114,6 +118,15 @@ config:
       traces:
         exporters:
         - coralogix
+```
+Save this file.
+
+5. Deploy 
+```bash
+helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector \
+   --install --namespace=default \
+   --create-namespace \
+ -f /Users/maya.keren/workspace/opentelemetry-helm-charts/charts/opentelemetry-demo/Values
 ```
 
 # Deployment
