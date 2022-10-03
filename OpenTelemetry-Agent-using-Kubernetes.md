@@ -51,7 +51,26 @@ https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/expo
 https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml
 1. [Install](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
 
-2. Send tracing to Coralogix.
+2. Insert variables...
+
+```bash
+opentelemetry-collector:
+  extraEnvs:
+  - name: CORALOGIX_PRIVATE_KEY
+    valueFrom:
+      secretKeyRef:
+        name: integrations-privatekey
+        key: PRIVATE_KEY
+  - name: APP_NAME
+    value: production # Can be any other static value
+  - name: KUBE_NODE_NAME
+    valueFrom:
+      fieldRef:
+        apiVersion: v1
+        fieldPath: spec.nodeName
+  - name: CORALOGIX_ENDPOINT
+    value: # Must be filled
+```
 
 3. Send metrics to Coralogix.
 
