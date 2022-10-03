@@ -50,8 +50,8 @@ helm repo update
 The secret key should read as follows:
 
 ```bash
-kubectl create secret generic integrations-privatekey 
-  -n <the-namespace-of-the-release> 
+kubectl create secret generic integrations-privatekey \
+  -n <the-namespace-of-the-release> \
   --from-literal=PRIVATE_KEY=<private-key>
 ```
 > **Hint**: If you are working in a default name space, insert the term "default".  
@@ -70,9 +70,11 @@ metadata:
   namespace: <the-release-namespace>
 type: Opaque 
 ```
-2. Create a new yaml file and include all of the environment variables inside.  
+2. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  You are **required** to declare particular varialbes into your template, as follows:
 
 ```bash
+mode: daemonset
+
 opentelemetry-collector:
   extraEnvs:
   - name: CORALOGIX_PRIVATE_KEY
@@ -80,29 +82,6 @@ opentelemetry-collector:
       secretKeyRef:
         name: integrations-privatekey
         key: PRIVATE_KEY
-  - name: APP_NAME
-    value: production # Can be any other static value
-  - name: KUBE_NODE_NAME
-    valueFrom:
-      fieldRef:
-        apiVersion: v1
-        fieldPath: spec.nodeName
-  - name: CORALOGIX_ENDPOINT
-    value: # Must be filled
-```
-3. Then run this command:
-
-```bash
-helm upgrade otel-coralogix-agent coralogix-charts-virtual/opentelemetry-coralogix \
-  --install --namespace=<your-namespace> \
-  --create-namespace \
-  -f override.yaml
-```
-3. Send data to Coralogix:
-
-```bash
-mode: daemonset
-
 config:
   exporters:
     coralogix:
