@@ -82,7 +82,7 @@ To install the chart with the release name `my-opentelemetry-collector`, run the
 
 > **Note**: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
 
-> **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the Coraglogix endpoint, which is based on your Coralogix account domain. 
+> **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint[(https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. 
 
 ```bash
 mode: daemonset
