@@ -51,7 +51,7 @@ https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/expo
 https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml
 1. [Install](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
 
-2. Insert variables...
+2. Create a new yaml file and include all of the environment variables inside.  
 
 ```bash
 opentelemetry-collector:
