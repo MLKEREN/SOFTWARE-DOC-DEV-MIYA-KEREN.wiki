@@ -78,7 +78,9 @@ To install the chart with the release name `my-opentelemetry-collector`, run the
 
 `helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector`
 
-4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template, as follows:
+4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
+
+> Note: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
 
 ```bash
 mode: daemonset
@@ -121,12 +123,13 @@ config:
 ```
 Save this file.
 
-5. Deploy 
+5. Deploy OpenTelemetry Collector using the inputed values:
+
 ```bash
 helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector \
    --install --namespace=default \
    --create-namespace \
- -f /Users/maya.keren/workspace/opentelemetry-helm-charts/charts/opentelemetry-demo/Values
+ -f <insert full path of values yaml file here>
 ```
 
 # Deployment
