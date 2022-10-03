@@ -73,14 +73,50 @@ opentelemetry-collector:
 ```
 3. Then run this command:
 
-helm upgrade otel-coralogix-agent coralogix-charts-virtual/opentelemetry-coralogix \
-
 ```bash
+helm upgrade otel-coralogix-agent coralogix-charts-virtual/opentelemetry-coralogix \
   --install --namespace=<your-namespace> \
   --create-namespace \
   -f override.yaml
 ```
-3. Send metrics to Coralogix.
+3. Send data to Coralogix:
+
+```bash
+mode: daemonset
+
+config:
+  exporters:
+    coralogix:
+      # The Coralogix traces ingress endpoint
+      traces:
+        endpoint: "otel-traces.coralogix.com:443"
+      metrics:
+        endpoint: "otel-metrics.coralogix.com:443"
+      logs:
+        endpoint: "otel-logs.coralogix.com:443"
+
+      # Your Coralogix private key is sensitive
+      private_key: "d2984c02-e730-d879-f9a3-8821e982c944"
+
+      # Traces, Metrics and Logs emitted by this OpenTelemetry exporter
+      # should be tagged in Coralogix with the following application and subsystem names
+      application_name: "Maya"
+      subsystem_name: "Maya"
+
+      # (Optional) Timeout is the timeout for every attempt to send data to the backend.
+      timeout: 30s
+  service:
+    pipelines:
+      logs:
+        exporters:
+        - coralogix
+      metrics:
+        exporters:
+        - coralogix
+      traces:
+        exporters:
+        - coralogix
+```
 
 # Deployment
 
