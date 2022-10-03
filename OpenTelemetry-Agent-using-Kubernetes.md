@@ -21,6 +21,7 @@ Coralogix supports a variety of open standards, including [OpenTelemetry](https:
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
+
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
 3. Install an open-source text editor such as [Atom](https://atom.io/).
@@ -44,13 +45,7 @@ In order to get the updated helm charts from the added repository, run:
 helm repo update
 ```
 
-https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter
-
-2. Add OpenTelemetry Helm repository.
-
-https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml
-
-3. Create a `secret` called `integrations-privatekey` with the relevant private key under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
+2. Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
 
 The secret key should read as follows:
 
@@ -59,6 +54,9 @@ kubectl create secret generic integrations-privatekey \
   -n <the-namespace-of-the-release> \
   --from-literal=PRIVATE_KEY=<private-key>
 ```
+> **Hint**: If you are working in a default name space, insert the term "default".  
+
+> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml`.
 
 The created secret should look like this:
 
@@ -72,9 +70,6 @@ metadata:
   namespace: <the-release-namespace>
 type: Opaque 
 ```
-
-Install](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
-
 2. Create a new yaml file and include all of the environment variables inside.  
 
 ```bash
@@ -173,4 +168,9 @@ https://coralogix.atlassian.net/wiki/spaces/SE/pages/2674622465/Integration+Open
 https://www.notion.so/coralogix/DNS-Endpoints-04e9de059ec74070bfbb1091bdf8e016
 
 https://github.com/orgs/signalfx/repositories?type=all
+
+
+https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter
+https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yamlInstall](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
+
 
