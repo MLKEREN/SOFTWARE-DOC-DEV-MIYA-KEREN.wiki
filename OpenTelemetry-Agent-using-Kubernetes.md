@@ -50,8 +50,8 @@ helm repo update
 The secret key should read as follows:
 
 ```bash
-kubectl create secret generic integrations-privatekey \
-  -n <the-namespace-of-the-release> \
+kubectl create secret generic integrations-privatekey 
+  -n <the-namespace-of-the-release> 
   --from-literal=PRIVATE_KEY=<private-key>
 ```
 > **Hint**: If you are working in a default name space, insert the term "default".  
