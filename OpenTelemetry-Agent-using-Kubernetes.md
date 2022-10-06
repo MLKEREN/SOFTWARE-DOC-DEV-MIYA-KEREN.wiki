@@ -54,7 +54,9 @@ kubectl create secret generic integrations-privatekey \
   -n <the-namespace-of-the-release> \
   --from-literal=PRIVATE_KEY=<private-key>
 ```
-> **Hint**: If you are working in a default name space, insert the term "default".  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into your terminal.  
+> **Hint**: If you are working in a default name space, insert the term "default".  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  
+
+> **Hint**: If you receive this error `zsh: parse error near `\n'`, ensure that angle brackets have been deleted and rerun the command.
 
 > **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml`.
 
