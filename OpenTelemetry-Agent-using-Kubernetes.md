@@ -26,9 +26,9 @@ Coralogix supports a variety of open standards, including [OpenTelemetry](https:
 
 3. Install an open-source text editor such as [Atom](https://atom.io/).
 
-4. Install [Kubernetes](https://kubernetes.io/).
+4. Install [Kubernetes](https://kubernetes.io/).  
 
-5. Install [Helm](https://helm.sh/).
+5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
 
 # Set Up
 
@@ -87,7 +87,6 @@ To install the chart with the release name `my-opentelemetry-collector`, run the
 > > Locate and copy the full name of the opentelemtry collector agent in your list of pods
 
 > > `kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
-
 
 4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
 
