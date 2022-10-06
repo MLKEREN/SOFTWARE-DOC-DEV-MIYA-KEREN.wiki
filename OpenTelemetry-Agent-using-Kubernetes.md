@@ -17,7 +17,7 @@
 <!-- toc -->
 
 # Overview
-Coralogix supports a variety of open standards, including [OpenTelemetry](https://opentelemetry.io/docs/).  OTel is a vendor-neutral open-source [observability](https://opentelemetry.io/docs/concepts/observability-primer/#what-is-observability) framework for instrumenting, generating, collecting, and exporting telemetry data such as traces, metrics and logs. As an industry-standard it is [natively supported by a number of vendors](https://opentelemetry.io/vendors).
+Coralogix supports a variety of open standards, including [OpenTelemetry](https://opentelemetry.io/docs/).  OTel is a vendor-neutral open-source observability framework for instrumenting, generating, collecting, and exporting telemetry data such as traces, metrics and logs. As an industry-standard it is [natively supported by a number of vendors](https://opentelemetry.io/vendors).
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
