@@ -17,7 +17,7 @@
 <!-- toc -->
 
 # Overview
-Coralogix supports a variety of open standards, including [OpenTelemetry](https://opentelemetry.io/docs/).  OTel is a vendor-neutral open-source [observability](https://opentelemetry.io/docs/concepts/observability-primer/#what-is-observability) framework for instrumenting, generating, collecting, and exporting telemetry data such as [traces](https://opentelemetry.io/docs/concepts/observability-primer/#distributed-traces), [metrics](https://opentelemetry.io/docs/concepts/observability-primer/#reliability--metrics), [logs](https://opentelemetry.io/docs/concepts/observability-primer/#logs). As an industry-standard it is [natively supported by a number of vendors](https://opentelemetry.io/vendors).
+Coralogix supports a variety of open standards, including [OpenTelemetry](https://opentelemetry.io/docs/).  OTel is a vendor-neutral open-source [observability](https://opentelemetry.io/docs/concepts/observability-primer/#what-is-observability) framework for instrumenting, generating, collecting, and exporting telemetry data such as traces, metrics and logs. As an industry-standard it is [natively supported by a number of vendors](https://opentelemetry.io/vendors).
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
@@ -82,7 +82,7 @@ To install the chart with the release name `my-opentelemetry-collector`, run the
 
 > **Note**: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
 
-> **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint[(https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. 
+> **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. 
 
 ```bash
 mode: daemonset
