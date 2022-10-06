@@ -78,11 +78,22 @@ To install the chart with the release name `my-opentelemetry-collector`, run the
 
 `helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector`
 
+> **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
+
+> **Hint**: The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
+
+> > `kubetcl get pods`
+
+> > Locate and copy the full name of the opentelemtry collector agent in your list of pods
+
+> > `kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
+
+
 4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
 
 > **Note**: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
 
-> **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. 
+> **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. Choose the Application and Subsystem names that suit you.
 
 ```bash
 mode: daemonset
@@ -156,6 +167,16 @@ INTERNAL NOTE - @ODED, not sure what to do here
 
 # Troubleshooting
 [Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
+
+> **Hint**: In order to run a demo:
+
+> `helm install my-otel-demo open-telemetry/opentelemetry-demo`
+
+> Deploy the frontend UI by running these commands:
+
+> `kubectl port-forward svc/my-otel-demo-frontend 8080:8080`
+
+> The helm list (or `helm ls`) function will show you a list of all deployed releases.
 
 # References
 https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md
