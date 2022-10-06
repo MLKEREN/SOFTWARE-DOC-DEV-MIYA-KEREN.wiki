@@ -74,12 +74,15 @@ type: Opaque
 ```
 3. Add OpenTelemetry Helm repository.
 
-`helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts`
+```bash
+helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
+```
 
 To install the chart with the release name `my-opentelemetry-collector`, run the following command:
 
-`helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector`
-
+```bash
+helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
+```
 > **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
 
 > **Hint**: The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
