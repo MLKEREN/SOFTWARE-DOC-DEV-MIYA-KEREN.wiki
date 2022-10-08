@@ -1,3 +1,4 @@
+https://jessitron.com/2022/08/22/run-the-opentelemetry-collector-in-kubernetes-for-front-end-tracing/
 
 # OpenTelemetry Agent using Kubernetes
 
