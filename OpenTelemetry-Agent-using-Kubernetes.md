@@ -17,14 +17,14 @@
 <!-- toc -->
 
 # Overview
-Coralogix supports a variety of open standards, including [OpenTelemetry](https://opentelemetry.io/docs/).  OTel is a vendor-neutral open-source observability framework for instrumenting, generating, collecting, and exporting telemetry data such as traces, metrics and logs. As an industry-standard it is [natively supported by a number of vendors](https://opentelemetry.io/vendors).
+[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OpenTelemetry’s collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix.
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 
 2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
-3. Install an open-source text editor such as [Atom](https://atom.io/).
+3. Install an open-source text editor such as [Atom](https://atom.io/), [Notepad++](https://notepad-plus-plus.org/downloads/) or [Sublime Text](https://www.sublimetext.com/download).
 
 4. Install [Kubernetes](https://kubernetes.io/).  
 
@@ -143,9 +143,9 @@ Save this file.
 5. Deploy OpenTelemetry Collector using the inputed values:
 
 ```bash
-helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector \
-   --install --namespace=default \
-   --create-namespace \
+helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector 
+   --install --namespace=default
+   --create-namespace 
  -f <insert full path of values yaml file here>
 ```
 
