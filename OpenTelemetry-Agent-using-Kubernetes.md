@@ -19,6 +19,8 @@
 # Overview
 [OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OpenTelemetry’s collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix.
 
+The following section shows you how to run the OpenTelemetry Collector in Kubernetes to export your data to Coralogix.  It assumes that you have already [instrumented your application](https://opentelemetry.io/docs/concepts/instrumenting/) with OpenTelemetry SDKs and set up a [receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver) for your data. 
+
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
 
