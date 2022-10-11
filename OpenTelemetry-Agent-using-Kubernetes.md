@@ -82,7 +82,7 @@ Add the OTel Helm Repository:
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
 
-**5. Define Certain Values in New YAML-Formatted File**
+**5. Create YAML-Formatted File**
 
 Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) to be used as an override file when installing the associated OTel collector chart.  
 
@@ -145,13 +145,13 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
    --create-namespace 
  -f <insert full path of values yaml file here>
 ```
-> **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
+> **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `otel-coralogix-agent`.
 
 > **Hint**: The `upgrade` command will both install the Otel Chart, then upgrade it to the latest version.
 
 # Validation
 
-We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
+Following installation, expect Kubernetes to run a pod with the installation name, `otel-coralogix-agent` in the previous example.  In order to ensure that this is the case, run: 
 
 ```bash
 kubetcl get pods
