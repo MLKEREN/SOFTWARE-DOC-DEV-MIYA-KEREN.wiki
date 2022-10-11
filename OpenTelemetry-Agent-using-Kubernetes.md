@@ -33,19 +33,25 @@ The following section shows you how to run the OpenTelemetry Collector in Kubern
 
 ## Installation
 
-1. Install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector).
+**1. Install the Coralogix Helm chart repository**
+
+Install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector).
 
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
 ```
 
-2. In order to get the updated helm charts from the added repository, run: 
+**2. Update Helm charts**
+
+In order to get the updated Helm charts from the added repository, run: 
 
 ```bash
 helm repo update
 ```
 
-3. Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
+**3. Create a secret private key**
+
+Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
 
 The secret key should read as follows:
 
@@ -56,9 +62,7 @@ kubectl create secret generic integrations-privatekey \
 ```
 > **Hint**: If you are working in a default name space, insert the term "default".  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  
 
-> **Hint**: If you receive this error `zsh: parse error near `\n'`, ensure that angle brackets have been deleted and rerun the command.
-
-> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml`.
+> **Hint**: If you receive this error `zsh: parse error near `\n`, ensure that angle brackets have been deleted and rerun the command.
 
 The created secret should look like this:
 
@@ -72,19 +76,27 @@ metadata:
   namespace: <the-release-namespace>
 type: Opaque 
 ```
-4. Add OpenTelemetry Helm repository.
+> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml`.
+
+**4. Add OpenTelemetry Helm repository**
+
+In order to add the OTel Helm repository, run the following command:
 
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
-5. Install the associated chart with the release name of your choice.  The example below employs the release name `my-opentelemetry-collector`.
+**5. Install the associated chart**
+
+Install the associated chart with the release name of your choice.  The example below employs the release name `my-opentelemetry-collector`.
 
 ```bash
 helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
 ```
 > **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
 
-6. We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
+**6. Verifying Installation**
+
+We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
 
 `kubetcl get pods`
 
@@ -92,7 +104,9 @@ The pod should appear exactly once with the STATUS "Running."  If the STATUS is 
 
 > **Hint**: Rerun this command at any later stage of the installation as necessary.
 
-4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
+**4. Override the OTEL chart’s defaults**
+
+Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
 
 > **Note**: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. Given its flexibility and resource optimization, the most common and recommended mode for deployment is **Daemonset**.  Alternative modes such as **Deployment** and **StatefulSet** should be used for small clusters with minimal resources.
 
@@ -139,7 +153,9 @@ config:
 ```
 Save this file.
 
-5. Deploy OpenTelemetry Collector using the inputed values:
+**5. Deploy OpenTelemetry Collector **
+
+Deploy OTel Collector using the inputed values:
 
 ```bash
 helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector 
@@ -147,7 +163,6 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
    --create-namespace 
  -f <insert full path of values yaml file here>
 ```
-
 # Deployment
 
 There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
@@ -167,6 +182,10 @@ INTERNAL NOTE - @ODED, not sure what to do here
 # Dashboard, Rules, Alerts (Versioned)
 
 # Demo
+
+Once you have installed and deployed OTel agent, run a demo:
+
+`helm install my-otel-demo open-telemetry/opentelemetry-demo`
 
 # Troubleshooting
 [Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
