@@ -1,5 +1,3 @@
-https://jessitron.com/2022/08/22/run-the-opentelemetry-collector-in-kubernetes-for-front-end-tracing/
-
 # OpenTelemetry Agent using Kubernetes
 
 # Table of Contents
@@ -23,15 +21,18 @@ https://jessitron.com/2022/08/22/run-the-opentelemetry-collector-in-kubernetes-f
 The following section shows you how to run the OpenTelemetry Collector in Kubernetes to export your data to Coralogix.  It assumes that you have already [instrumented your application](https://opentelemetry.io/docs/concepts/instrumenting/) with OpenTelemetry SDKs and set up a [receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver) for your data. 
 
 # Prerequisites
-1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account.
-
-2. Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
+1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account and access your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
 3. Install an open-source text editor such as [Atom](https://atom.io/), [Notepad++](https://notepad-plus-plus.org/downloads/) or [Sublime Text](https://www.sublimetext.com/download).
 
-4. Install [Kubernetes](https://kubernetes.io/).  
+4. Install [Kubernetes](https://kubernetes.io/).  Install and configure a bash prompt with [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl) to operate on your Kubernetes cluster. 
 
 5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
+
+a Kubernetes cluster (mine is in EKS), and all the permissions I need in it (I’m admin 😒)
+a bash prompt with…
+[kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl) installed and configured to operate on that cluster
+[helm](https://helm.sh/) installed
 
 # Set Up
 
@@ -42,13 +43,14 @@ The following section shows you how to run the OpenTelemetry Collector in Kubern
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
 ```
-In order to get the updated helm charts from the added repository, run: 
+
+2. In order to get the updated helm charts from the added repository, run: 
 
 ```bash
 helm repo update
 ```
 
-2. Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
+3. Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
 
 The secret key should read as follows:
 
@@ -75,13 +77,12 @@ metadata:
   namespace: <the-release-namespace>
 type: Opaque 
 ```
-3. Add OpenTelemetry Helm repository.
+4. Add OpenTelemetry Helm repository.
 
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
-
-To install the chart with the release name `my-opentelemetry-collector`, run the following command:
+5. Install the chart with the release name of your choice.  The example below employs the release name `my-opentelemetry-collector`.
 
 ```bash
 helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
