@@ -37,7 +37,7 @@ The following section shows you how to run the OpenTelemetry Collector in Kubern
 
 ## Installation
 
-1. Install the Coralogix Helm chart repository.
+1. Install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector).
 
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
