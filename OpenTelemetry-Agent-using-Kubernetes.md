@@ -84,13 +84,13 @@ helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
 ```
 > **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
 
-> **Hint**: The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
+6. We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
 
-> > `kubetcl get pods`
+`kubetcl get pods`
 
-> > Locate and copy the full name of the opentelemtry collector agent in your list of pods.  The status of this pod should appear "Running".
+The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
 
-> > `kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
+> **Hint**: Rerun this command at any later stage of the installation as necessary.
 
 4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
 
@@ -171,15 +171,27 @@ INTERNAL NOTE - @ODED, not sure what to do here
 # Troubleshooting
 [Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
 
-> **Hint**: In order to run a demo:
+1.  Running a Demo
 
-> `helm install my-otel-demo open-telemetry/opentelemetry-demo`
+Once you have installed and deployed OTel agent, run a demo:
 
-> Deploy the frontend UI by running these commands:
+`helm install my-otel-demo open-telemetry/opentelemetry-demo`
 
-> `kubectl port-forward svc/my-otel-demo-frontend 8080:8080`
+Deploy the frontend UI by running these commands:
 
-> The helm list (or `helm ls`) function will show you a list of all deployed releases.
+`kubectl port-forward svc/my-otel-demo-frontend 8080:8080`
+
+The helm list (or `helm ls`) function will show you a list of all deployed releases.
+
+2. Troubleshooting your OTel logs
+
+The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
+
+`kubetcl get pods`
+
+Locate and copy the full name of the opentelemtry collector agent in your list of pods.  The status of this pod should appear "Running".
+
+`kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
 
 # References
 https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md
