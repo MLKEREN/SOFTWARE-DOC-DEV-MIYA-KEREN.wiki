@@ -104,6 +104,13 @@ extraEnvs:
       secretKeyRef:
         name: integrations-privatekey
         key: PRIVATE_KEY
+  - name: APP_NAME
+    value: production # Can be any other static value
+  - name: KUBE_NODE_NAME
+    valueFrom:
+      fieldRef:
+        apiVersion: v1
+        fieldPath: spec.nodeName
 config:
   exporters:
     coralogix:
