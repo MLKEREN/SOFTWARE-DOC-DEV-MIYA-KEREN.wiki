@@ -3,15 +3,13 @@
 # Table of Contents
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
-3. [Set Up](#Set-Up)
-    1. [Installation](#Installation)
-    2. [Configuration](#Configuration)
-5. [Supported Deployments](#Supported-Deployments)
-6. [Validation](#Validation)
-6. [Troubleshooting](#Troubleshooting)
-7. [Dashboard, Rules, Alerts (Versioned)](Dashboard,-Rules,-Alerts-(Versioned))
-8. [Demo](Demo)
-9. [Additional References](Additional-References)
+3. [Installation](#Installation)
+4. [Validation](#Validation)
+5. [Troubleshooting](#Troubleshooting)
+6. [Dashboard, Rules, Alerts (Versioned)](#Dashboard,-Rules,-Alerts-(Versioned))
+7. [Demo](#Demo)
+8. [Troubleshooting](#Troubleshooting)
+9. [Additional References](#Additional-References)
 
 <!-- toc -->
 
@@ -29,9 +27,7 @@ The following section shows you how to run the OTel Collector in Kubernetes to e
 
 5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
 
-# Set Up
-
-## Installation
+# Installation
 
 **1. Install the Coralogix Helm Chart Repository**
 
@@ -85,28 +81,10 @@ Add the OTel Helm Repository:
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
-**5. Install the Associated Chart**
 
-Install the associated chart with the release name of your choice:
+**5. Define Certain Values in New YAML-Formatted File**
 
-```bash
-helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
-```
-> **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
-
-**6. Verifying Installation**
-
-We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
-
-`kubetcl get pods`
-
-The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
-
-> **Hint**: Rerun this command at any later stage of the installation as necessary.
-
-**4. Override the OTEL Chart’s Default Values**
-
-Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template:`mode`, `extraEnvs` and `config`.
+Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) to be used as an override file when installing ......  In order to send your data to Coralogix, you are **required** to declare particular variables into your template:`mode`, `extraEnvs` and `config`.
 
 > `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. Given its flexibility and resource optimization, the most common and recommended mode for deployment is **Daemonset**.  Alternative modes such as **Deployment** and **StatefulSet** should be used for small clusters with minimal resources.
 
@@ -155,7 +133,16 @@ config:
 ```
 Save this file.
 
-**5. Deploy OpenTelemetry Collector **
+**5. Install the Associated Chart**
+
+Install the associated chart with the release name of your choice:
+
+```bash
+helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
+```
+> **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
+
+**5. Deploy OpenTelemetry Collector**
 
 Deploy OTel Collector using the inputed values:
 
@@ -165,21 +152,16 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
    --create-namespace 
  -f <insert full path of values yaml file here>
 ```
-# Deployment
-
-There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
-
-INTERNAL NOTE: @ Oded, do we deal with deployment here?  And if so, what to do for other deployments?
-- **containers:** docker | kubernetes
-- **serverless:** lambda
-- **virtual machine:** OVA | packer
 
 # Validation
 
-INTERNAL NOTE - @ODED, not sure what to do here
-- validate metrics to compare input/outputs
-- validate configuration, including supported images
-- send demo traffic- **cloud:** terraform | AWS cf | Azure rm | GCP dm
+We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
+
+`kubetcl get pods`
+
+The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
+
+> **Hint**: Rerun this command at any later stage of the installation as necessary.
 
 # Dashboard, Rules, Alerts (Versioned)
 
