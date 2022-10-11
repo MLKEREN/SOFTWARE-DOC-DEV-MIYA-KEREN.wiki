@@ -25,14 +25,9 @@ The following section shows you how to run the OpenTelemetry Collector in Kubern
 
 3. Install an open-source text editor such as [Atom](https://atom.io/), [Notepad++](https://notepad-plus-plus.org/downloads/) or [Sublime Text](https://www.sublimetext.com/download).
 
-4. Install [Kubernetes](https://kubernetes.io/).  Install and configure a bash prompt with [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl) to operate on your Kubernetes cluster. 
+4. Install [Kubernetes](https://kubernetes.io/).  This should include installation of the command-line tool [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl), designed to operate on your Kubernetes cluster. 
 
 5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
-
-a Kubernetes cluster (mine is in EKS), and all the permissions I need in it (I’m admin 😒)
-a bash prompt with…
-[kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl) installed and configured to operate on that cluster
-[helm](https://helm.sh/) installed
 
 # Set Up
 
@@ -82,7 +77,7 @@ type: Opaque
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
-5. Install the chart with the release name of your choice.  The example below employs the release name `my-opentelemetry-collector`.
+5. Install the associated chart with the release name of your choice.  The example below employs the release name `my-opentelemetry-collector`.
 
 ```bash
 helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
@@ -93,13 +88,13 @@ helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
 
 > > `kubetcl get pods`
 
-> > Locate and copy the full name of the opentelemtry collector agent in your list of pods
+> > Locate and copy the full name of the opentelemtry collector agent in your list of pods.  The status of this pod should appear "Running".
 
 > > `kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
 
 4. Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
 
-> **Note**: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. The most common and recommended way is by using a Daemonset.
+> **Note**: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. Given its flexibility and resource optimization, the most common and recommended mode for deployment is **Daemonset**.  Alternative modes such as **Deployment** and **StatefulSet** should be used for small clusters with minimal resources.
 
 > **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. Choose the Application and Subsystem names that suit you.
 
