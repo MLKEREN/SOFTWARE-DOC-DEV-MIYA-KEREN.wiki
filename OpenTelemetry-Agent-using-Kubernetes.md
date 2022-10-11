@@ -153,7 +153,9 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
 
 We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
 
-`kubetcl get pods`
+```bash
+kubetcl get pods
+```
 
 The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
 
@@ -165,7 +167,9 @@ The pod should appear exactly once with the STATUS "Running."  If the STATUS is 
 
 Once you have installed and deployed OTel agent, run a demo:
 
-`helm install my-otel-demo open-telemetry/opentelemetry-demo`
+```bash
+helm install my-otel-demo open-telemetry/opentelemetry-demo
+```
 
 # Troubleshooting
 [Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
@@ -174,11 +178,15 @@ Once you have installed and deployed OTel agent, run a demo:
 
 Once you have installed and deployed OTel agent, run a demo:
 
-`helm install my-otel-demo open-telemetry/opentelemetry-demo`
+```bash
+helm install my-otel-demo open-telemetry/opentelemetry-demo`
+```
 
 Deploy the frontend UI by running these commands:
 
-`kubectl port-forward svc/my-otel-demo-frontend 8080:8080`
+```bash
+kubectl port-forward svc/my-otel-demo-frontend 8080:8080
+```
 
 The helm list (or `helm ls`) function will show you a list of all deployed releases.
 
@@ -186,11 +194,15 @@ The helm list (or `helm ls`) function will show you a list of all deployed relea
 
 The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
-`kubetcl get pods`
+```bash
+kubetcl get pods
+```
 
-Locate and copy the full name of the opentelemtry collector agent in your list of pods.  The status of this pod should appear "Running".
+Locate and copy the full name of the OTel collector agent in your list of pods.  The status of this pod should appear "Running".
 
-`kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
+```bash
+kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
+```
 
 # References
 https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md
