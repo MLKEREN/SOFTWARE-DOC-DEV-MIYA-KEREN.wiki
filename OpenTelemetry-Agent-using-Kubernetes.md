@@ -58,7 +58,7 @@ kubectl create secret generic integrations-privatekey \
 ```
 > **Hint**: If you are working in a default name space, insert the term "default".  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  
 
-> **Hint**: If you receive this error `zsh: parse error...`, ensure that angle brackets have been deleted and rerun the command.
+> **Hint**: If you receive this error `zsh: parse error...`, ensure that all angle brackets have been deleted and rerun the command.
 
 The created secret should look like this:
 
@@ -133,18 +133,9 @@ config:
 ```
 Save this file.
 
-**5. Install the Associated Chart**
+**6. Install the Associated OpenTelemetry Chart**
 
 Install the associated chart with the release name of your choice:
-
-```bash
-helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
-```
-> **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
-
-**5. Deploy OpenTelemetry Collector**
-
-Deploy OTel Collector using the inputed values:
 
 ```bash
 helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector 
@@ -152,6 +143,9 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
    --create-namespace 
  -f <insert full path of values yaml file here>
 ```
+> **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
+
+> **Hint**: The `upgrade` command will both install the Otel Chart, then upgrade it to the latest version.
 
 # Validation
 
