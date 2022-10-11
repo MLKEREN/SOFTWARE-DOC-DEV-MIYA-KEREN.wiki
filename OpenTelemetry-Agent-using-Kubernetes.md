@@ -16,9 +16,9 @@
 <!-- toc -->
 
 # Overview
-[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OpenTelemetry’s collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix.
+[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OTel's collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix.
 
-The following section shows you how to run the OpenTelemetry Collector in Kubernetes to export your data to Coralogix.  It assumes that you have already [instrumented your application](https://opentelemetry.io/docs/concepts/instrumenting/) with OpenTelemetry SDKs and set up a [receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver) for your data. 
+The following section shows you how to run the OTel Collector in Kubernetes to export your data to Coralogix.  It assumes that you have already [instrumented your application](https://opentelemetry.io/docs/concepts/instrumenting/) with OTel SDKs and set up a [receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver) for your data. 
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account and access your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
@@ -35,7 +35,7 @@ The following section shows you how to run the OpenTelemetry Collector in Kubern
 
 **1. Install the Coralogix Helm chart repository**
 
-Install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector).
+Install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector):
 
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
@@ -43,7 +43,7 @@ helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogi
 
 **2. Update Helm charts**
 
-In order to get the updated Helm charts from the added repository, run: 
+Update the Helm charts from the added repository: 
 
 ```bash
 helm repo update
@@ -62,7 +62,7 @@ kubectl create secret generic integrations-privatekey \
 ```
 > **Hint**: If you are working in a default name space, insert the term "default".  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  
 
-> **Hint**: If you receive this error `zsh: parse error near `\n`, ensure that angle brackets have been deleted and rerun the command.
+> **Hint**: If you receive this error `zsh: parse error...`, ensure that angle brackets have been deleted and rerun the command.
 
 The created secret should look like this:
 
@@ -80,21 +80,21 @@ type: Opaque
 
 **4. Add OpenTelemetry Helm repository**
 
-In order to add the OTel Helm repository, run the following command:
+Add the OTel Helm repository:
 
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
 **5. Install the associated chart**
 
-Install the associated chart with the release name of your choice.  The example below employs the release name `my-opentelemetry-collector`.
+Install the associated chart with the release name of your choice:
 
 ```bash
 helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
 ```
 > **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
 
-**6. Verifying Installation**
+**6. Verifying installation**
 
 We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
 
@@ -190,7 +190,7 @@ Once you have installed and deployed OTel agent, run a demo:
 # Troubleshooting
 [Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
 
-1.  Running a Demo
+**1.  Running a Demo**
 
 Once you have installed and deployed OTel agent, run a demo:
 
@@ -202,7 +202,7 @@ Deploy the frontend UI by running these commands:
 
 The helm list (or `helm ls`) function will show you a list of all deployed releases.
 
-2. Troubleshooting your OTel logs
+**2. Troubleshooting your OTel logs**
 
 The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
