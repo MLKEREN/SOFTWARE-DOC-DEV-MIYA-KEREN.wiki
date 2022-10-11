@@ -33,7 +33,7 @@ The following section shows you how to run the OTel Collector in Kubernetes to e
 
 ## Installation
 
-**1. Install the Coralogix Helm chart repository**
+**1. Install the Coralogix Helm Chart Repository**
 
 Install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector):
 
@@ -41,7 +41,7 @@ Install the Coralogix Helm chart repository, as per the instructions in the [Ope
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
 ```
 
-**2. Update Helm charts**
+**2. Update Helm Charts**
 
 Update the Helm charts from the added repository: 
 
@@ -49,7 +49,7 @@ Update the Helm charts from the added repository:
 helm repo update
 ```
 
-**3. Create a secret private key**
+**3. Create a Secret Private Key**
 
 Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, inside the same namespace in which the helm chart is installed.
 
@@ -80,12 +80,12 @@ type: Opaque
 
 **4. Add OpenTelemetry Helm repository**
 
-Add the OTel Helm repository:
+Add the OTel Helm Repository:
 
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
-**5. Install the associated chart**
+**5. Install the Associated Chart**
 
 Install the associated chart with the release name of your choice:
 
@@ -94,7 +94,7 @@ helm install my-opentelemetry-collector open-telemetry/opentelemetry-collector
 ```
 > **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `my-opentelemetry-collector`.
 
-**6. Verifying installation**
+**6. Verifying Installation**
 
 We should now expect Kubernetes to run a pod with the installation name, in this case 'my-opentelemetry-collector'.  In order to ensure that this is the case, run: 
 
@@ -104,15 +104,15 @@ The pod should appear exactly once with the STATUS "Running."  If the STATUS is 
 
 > **Hint**: Rerun this command at any later stage of the installation as necessary.
 
-**4. Override the OTEL chart’s defaults**
+**4. Override the OTEL Chart’s Default Values**
 
-Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template - `mode`, `extraEnvs`, `config`.
+Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml).  In order to send your data to Coralogix, you are **required** to declare particular variables into your template:`mode`, `extraEnvs` and `config`.
 
-> **Note**: `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. Given its flexibility and resource optimization, the most common and recommended mode for deployment is **Daemonset**.  Alternative modes such as **Deployment** and **StatefulSet** should be used for small clusters with minimal resources.
+> `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. Given its flexibility and resource optimization, the most common and recommended mode for deployment is **Daemonset**.  Alternative modes such as **Deployment** and **StatefulSet** should be used for small clusters with minimal resources.
 
-> **Note**: `extraEnvs`: Insert your Coralogix private key, as demonstrated in the example below.
+> `extraEnvs`: Insert your Coralogix private key, as demonstrated in the example below.
 
-> **Note**: `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. Choose the Application and Subsystem names that suit you.
+> `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. Choose the Application and Subsystem names that suit you.
 
 ```bash
 mode: daemonset
