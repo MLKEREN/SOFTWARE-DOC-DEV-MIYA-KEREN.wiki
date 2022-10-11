@@ -14,7 +14,8 @@
 <!-- toc -->
 
 # Overview
-[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OTel's collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix.
+[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral, open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OTel's collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix. 
+[Compatible with every observability backend; you dont need to configure agents per backend.  It gives the client libraries to configure in order to generate data + collector - which gets data that client produces and sends to Coralogix.  Has advantages over sending data directly to Coralogix - sending batches, encryption.  Collector as middleman- recieves data and sends to Coralogix.  Collector runs on every node when using dameonset.
 
 The following section shows you how to run the OTel Collector in Kubernetes to export your data to Coralogix.  It assumes that you have already [instrumented your application](https://opentelemetry.io/docs/concepts/instrumenting/) with OTel SDKs and set up a [receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver) for your data. 
 
