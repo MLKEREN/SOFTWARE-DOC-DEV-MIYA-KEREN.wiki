@@ -84,13 +84,15 @@ helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm
 
 **5. Define Certain Values in New YAML-Formatted File**
 
-Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) to be used as an override file when installing ......  In order to send your data to Coralogix, you are **required** to declare particular variables into your template:`mode`, `extraEnvs` and `config`.
+Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) to be used as an override file when installing the associated OTel collector chart.  
 
-> `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. Given its flexibility and resource optimization, the most common and recommended mode for deployment is **Daemonset**.  Alternative modes such as **Deployment** and **StatefulSet** should be used for small clusters with minimal resources.
+In order to send your data to Coralogix, you are **required** to declare particular variables into your template:`mode`, `extraEnvs` and `config`.
 
-> `extraEnvs`: Insert your Coralogix private key, as demonstrated in the example below.
+* `mode`: There are multiple ways to deploy the OpenTelemetry Collector in a Kubernetes infrastructure. Given its flexibility and resource optimization, the most common and recommended mode for deployment is **Daemonset**.  Alternative modes such as **Deployment** and **StatefulSet** should be used for small clusters with minimal resources.
 
-> `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. Choose the Application and Subsystem names that suit you.
+* `extraEnvs`: Insert your Coralogix private key, as demonstrated in the example below.
+
+* `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. Choose the Application and Subsystem names that suit you.
 
 ```bash
 mode: daemonset
