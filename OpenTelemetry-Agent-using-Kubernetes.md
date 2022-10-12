@@ -93,7 +93,9 @@ In order to send your data to Coralogix, you are **required** to declare particu
 
 * `extraEnvs`: Insert your Coralogix private key, as demonstrated in the example below. Insert APP_NAME of your choice, which should be identical to the Application name in the `config` section.
 
-* `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include the [Coraglogix endpoint](https://github.com/coralogix/eng-integrations/tree/master/opel-agent), which is based on your Coralogix account domain.  The example below adopts a EUROPE1 endpoint. Choose the Application and Subsystem names that suit you.
+* `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include your Coralogix endpoint, which derives from the cluster URL associated with your Coralogix account.  The example below adopts a EUROPE1 endpoint. 
+
+Choose the Application and Subsystem names that suit you.
 
 ```bash
 mode: daemonset
