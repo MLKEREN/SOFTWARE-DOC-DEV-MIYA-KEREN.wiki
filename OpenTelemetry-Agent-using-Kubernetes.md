@@ -168,7 +168,8 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
 Access your Coralogix account and refresh your dashboard.  Your telemetry data should appear.
 
 # Troubleshooting
-[Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
+
+**Troubleshoot any problems that may arise.**
 
 **1.  How can I be sure that I've installed the integration?**
 
