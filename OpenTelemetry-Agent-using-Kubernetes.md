@@ -143,6 +143,8 @@ config:
 ```
 Save this file.
 
+> **Note**: You now have the option of sending host metrics to Coralogix.  If client wants another receiver to export more metrics, may need to override the configuration.
+
 **6. Install the Associated OpenTelemetry Chart**
 
 Install the associated chart with the release name of your choice:
