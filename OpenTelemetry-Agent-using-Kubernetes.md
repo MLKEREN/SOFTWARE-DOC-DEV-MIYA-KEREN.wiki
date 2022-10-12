@@ -4,11 +4,9 @@
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
-4. [Validation](#Validation)
 5. [Troubleshooting](#Troubleshooting)
-6. [Demo](#Demo)
-7. [Troubleshooting](#Troubleshooting)
-8. [Additional References](#Additional-References)
+6. [Troubleshooting](#Troubleshooting)
+7. [Additional References](#Additional-References)
 
 <!-- toc -->
 
@@ -213,6 +211,8 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 ```
 
 # References
+[Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
+
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
 
 [Open Telemetry Chart] (https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) 
