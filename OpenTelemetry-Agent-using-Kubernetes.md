@@ -6,15 +6,14 @@
 3. [Installation](#Installation)
 4. [Validation](#Validation)
 5. [Troubleshooting](#Troubleshooting)
-6. [Dashboard, Rules, Alerts (Versioned)](#Dashboard,-Rules,-Alerts-(Versioned))
-7. [Demo](#Demo)
-8. [Troubleshooting](#Troubleshooting)
-9. [Additional References](#Additional-References)
+6. [Demo](#Demo)
+7. [Troubleshooting](#Troubleshooting)
+8. [Additional References](#Additional-References)
 
 <!-- toc -->
 
 # Overview
-[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral, open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OTel's collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix. See our [Coralogix blog](...) for more information on how OTel can best serve you and its many advantages.
+[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral, open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OTel's collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix. See our [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry) for more information on how OTel works and its many advantages.
 
 The following section shows you how to run the OTel Collector in Kubernetes to export your data to Coralogix.  It assumes that you have already [instrumented your application](https://opentelemetry.io/docs/concepts/instrumenting/) with OTel SDKs and set up a [receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver) for your data. 
 
@@ -31,7 +30,7 @@ The following section shows you how to run the OTel Collector in Kubernetes to e
 
 **1. Install the Coralogix Helm Chart Repository**
 
-Install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector):
+Using your text editor, install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector):
 
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
@@ -94,13 +93,13 @@ In order to send your data to Coralogix, you are **required** to declare particu
 
 * `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  The example below adopts a EUROPE1 endpoint.  In addition, choose the Application and Subsystem names that suit you.
 
-| **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
-|:-------------- |:---------------------------------------:  | :-----------------------------------   |
-| USA1           | tracing-ingress.**coralogix.us**:9443     | otel-metrics.**coralogix.us**:443      |
-| APAC1          | tracing-ingress.**app.coralogix.in**:9443 | otel-metrics.**coralogix.in**:443      |
-| APAC2          | tracing-ingress.**coralogixsg.com**:9443  | otel-metrics.**coralogixsg.com**:443   | 
-| EUROPE1        | tracing-ingress.**coralogix.com**:9443    | otel-metrics.**coralogix.com**:443     |
-| EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
+> > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
+> > |:-------------- |:---------------------------------------:  | :-----------------------------------   |
+> > | USA1           | tracing-ingress.**coralogix.us**:9443     | otel-metrics.**coralogix.us**:443      |
+> > | APAC1          | tracing-ingress.**app.coralogix.in**:9443 | otel-metrics.**coralogix.in**:443      |
+> > | APAC2          | tracing-ingress.**coralogixsg.com**:9443  | otel-metrics.**coralogixsg.com**:443   | 
+> > | EUROPE1        | tracing-ingress.**coralogix.com**:9443    | otel-metrics.**coralogix.com**:443     |
+> > | EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
 
 ```bash
 mode: daemonset
@@ -150,8 +149,6 @@ config:
 ```
 Save this file.
 
-> **Note**: You now have the option of sending host metrics to Coralogix.  If client wants another receiver to export more metrics, may need to override the configuration.
-
 **6. Install the Associated OpenTelemetry Chart**
 
 Install the associated chart with the release name of your choice:
@@ -166,6 +163,10 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
 
 > **Hint**: The `upgrade` command will both install the Otel Chart, then upgrade it to the latest version.
 
+**7. Access your Coralogix Dashboard**
+
+Access your Coralogix account and refresh your dashboard.  Your telemetry data should appear.
+
 # Validation
 
 Following installation, expect Kubernetes to run a pod with the installation name, `otel-coralogix-agent` in the previous example.  In order to ensure that this is the case, run: 
@@ -173,20 +174,18 @@ Following installation, expect Kubernetes to run a pod with the installation nam
 ```bash
 kubetcl get pods
 ```
-
 The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
 
-> **Hint**: Rerun this command at any later stage of the installation as necessary.
-
-# Dashboard, Rules, Alerts (Versioned)
+Rerun this command at any later stage of the installation as necessary.
 
 # Demo
 
-Once you have installed and deployed OTel agent, run a demo:
+1. Once you have installed and deployed OTel agent, run a demo:
 
 ```bash
 helm install my-otel-demo open-telemetry/opentelemetry-demo
 ```
+2. You should now see...
 
 # Troubleshooting
 [Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
