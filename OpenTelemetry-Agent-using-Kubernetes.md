@@ -215,7 +215,7 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 ```
 
 # References
-https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md
+[Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
 
 https://coralogix.atlassian.net/wiki/spaces/SE/pages/2674622465/Integration+OpenTelemetery+Collector+on+AWS+EKS
 
