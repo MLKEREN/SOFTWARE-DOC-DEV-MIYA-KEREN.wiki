@@ -167,9 +167,12 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector
 
 Access your Coralogix account and refresh your dashboard.  Your telemetry data should appear.
 
-# Validation
+# Troubleshooting
+[Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
 
-Following installation, expect Kubernetes to run a pod with the installation name, `otel-coralogix-agent` in the previous example.  In order to ensure that this is the case, run: 
+**1.  How can I be sure that I've installed the integration?**
+
+Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, run: 
 
 ```bash
 kubetcl get pods
@@ -178,19 +181,7 @@ The pod should appear exactly once with the STATUS "Running."  If the STATUS is 
 
 Rerun this command at any later stage of the installation as necessary.
 
-# Demo
-
-1. Once you have installed and deployed OTel agent, run a demo:
-
-```bash
-helm install my-otel-demo open-telemetry/opentelemetry-demo
-```
-2. You should now see...
-
-# Troubleshooting
-[Troubleshoot](https://docs.fluentd.org/deployment/trouble-shooting) any problems that may arise.
-
-**1.  Running a Demo**
+**2.  How do I run a demo?**
 
 Once you have installed and deployed OTel agent, run a demo:
 
@@ -206,7 +197,7 @@ kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 
 The helm list (or `helm ls`) function will show you a list of all deployed releases.
 
-**2. Troubleshooting your OTel logs**
+**3. How can I troubleshoot my OTel logs?**
 
 The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
@@ -223,14 +214,6 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 # References
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
 
-https://coralogix.atlassian.net/wiki/spaces/SE/pages/2674622465/Integration+OpenTelemetery+Collector+on+AWS+EKS
-
-https://www.notion.so/coralogix/DNS-Endpoints-04e9de059ec74070bfbb1091bdf8e016
-
-https://github.com/orgs/signalfx/repositories?type=all
-
-
-https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter
-https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yamlInstall](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md) OTel.  
+[Open Telemetry Chart] (https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) 
 
 
