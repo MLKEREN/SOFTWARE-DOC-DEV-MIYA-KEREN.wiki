@@ -215,6 +215,6 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
 
-[Open Telemetry Chart] (https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) 
+[Open Telemetry Chart](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) 
 
 
