@@ -69,7 +69,7 @@ metadata:
   namespace: <the-release-namespace>
 type: Opaque 
 ```
-> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml`.
+> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml -n <namespace>`.
 
 **4. Add OpenTelemetry Helm repository**
 
