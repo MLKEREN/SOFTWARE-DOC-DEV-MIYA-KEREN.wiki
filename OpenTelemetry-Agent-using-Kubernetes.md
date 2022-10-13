@@ -92,7 +92,7 @@ In order to send your data to Coralogix, you are **required** to declare particu
 * `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  The example below adopts a EUROPE1 endpoint.  In addition, choose the Application and Subsystem names that suit you.
 
 > > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
-> > |:-------------- |:---------------------------------------:  | :-----------------------------------   |
+> > |:-------------- |:---------------------------------------   | :-----------------------------------   |
 > > | USA1           | tracing-ingress.**coralogix.us**:9443     | otel-metrics.**coralogix.us**:443      |
 > > | APAC1          | tracing-ingress.**app.coralogix.in**:9443 | otel-metrics.**coralogix.in**:443      |
 > > | APAC2          | tracing-ingress.**coralogixsg.com**:9443  | otel-metrics.**coralogixsg.com**:443   | 
