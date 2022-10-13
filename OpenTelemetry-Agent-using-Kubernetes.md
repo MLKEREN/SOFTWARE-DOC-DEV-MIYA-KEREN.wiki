@@ -152,11 +152,9 @@ Save this file.
 Install the associated chart with the release name of your choice:
 
 ```bash
-helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector 
-   --install --namespace=default
-   --create-namespace 
- -f <insert full path of values yaml file here>
+helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --install --namespace=default --create-namespace -f <insert full path of values yaml file here>
 ```
+
 > **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `otel-coralogix-agent`.
 
 > **Hint**: The `upgrade` command will both install the Otel Chart, then upgrade it to the latest version.
