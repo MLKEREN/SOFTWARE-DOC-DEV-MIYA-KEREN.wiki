@@ -172,7 +172,7 @@ Access your Coralogix account and refresh your dashboard.  Your telemetry data s
 Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, run: 
 
 ```bash
-kubetcl get pods
+kubectl get pods
 ```
 The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
 
