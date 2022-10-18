@@ -187,7 +187,7 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 
 Rerun this command at any later stage of the installation as necessary.
 
-**1. 2. Ensure that the key you have used is in fact your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
+**1. 2. Ensure that the key you have used is in fact your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).**
 
 **1. 3. Run a demo.**
 
