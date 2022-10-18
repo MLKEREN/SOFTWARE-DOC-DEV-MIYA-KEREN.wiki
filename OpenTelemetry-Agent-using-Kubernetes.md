@@ -301,7 +301,7 @@ Ensure all associated pods are running.
 ```bash
 kubectl get pods -o wide |grep otel
 ```
-The status of these pods should appear "Running".
+The STATUS of these pods should appear "Running".
 
 Enable port forwarding so you can access it from your browser:
 
@@ -317,11 +317,59 @@ http://localhost:8080
 
 As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
-**1. 4. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.**
+**2. Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?**
 
+Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
 
+2. 1. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
 
-**2. I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
+2. 2. Check the IP address of my Opentelemetry collector pod to update `tracing.js`:
+
+```bash
+kubectl get pods -o wide |grep otel
+```
+Here is an example:
+ 
+`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
+
+2. 3. Update and save the `tracing.js` file:
+
+```bash
+tracing.js
+const sdk = new opentelemetry.NodeSDK({
+  traceExporter: new OTLPTraceExporter({
+    // optional - url default value is http://localhost:4318/v1/traces
+    url: "http://172.17.0.3:4318/v1/traces",
+    // optional - collection of custom headers to be sent with each request, empty by default
+    headers: {},
+  }),
+  instrumentations: [getNodeAutoInstrumentations()],
+});
+```
+
+2. 4. Create a Dockerfile to create a docker image for your application and build the image:
+
+docker build . -t adampikulik/otel-test-app
+
+2. 5. Push it to your repository so it is accessible from kubernetes:
+
+`docker push adampikulik/otel-test-app`
+
+2. 6. Deploy your application by running the following command:
+
+```bash
+kubectl run otel-test-app-pod --image adampikulik/otel-test-app --port 8080
+```
+
+2. 7. Set the port forwarding:
+
+```bash
+kubectl port-forward otel-test-app-pod 8081:8080
+```bash
+
+2. 8. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
+
+**3. I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
 You may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
