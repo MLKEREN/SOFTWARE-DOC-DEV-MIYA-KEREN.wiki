@@ -183,7 +183,7 @@ Rerun this command at any later stage of the installation as necessary.
 Once you have installed and deployed OTel agent, run a demo:
 
 ```bash
-helm install my-otel-demo open-telemetry/opentelemetry-demo`
+helm install my-otel-demo open-telemetry/opentelemetry-demo
 ```
 
 Deploy the frontend UI by running these commands:
