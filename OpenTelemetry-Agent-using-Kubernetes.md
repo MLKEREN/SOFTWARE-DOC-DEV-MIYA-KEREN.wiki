@@ -180,19 +180,123 @@ Rerun this command at any later stage of the installation as necessary.
 
 **2.  How do I run a demo?**
 
-Once you have installed and deployed OTel agent, run a demo:
+Once you have installed and deployed OTel agent, run a demo.
+
+1. Create an override file to update default values file:
 
 ```bash
-helm install my-otel-demo open-telemetry/opentelemetry-demo
+opentelemetry-collector:
+  mode: deployment
+
+  # fullnameOverride: otel-coralogix
+  nameOverride: otelcol
+
+  extraEnvs:
+  - name: CORALOGIX_PRIVATE_KEY
+    valueFrom:
+      secretKeyRef:
+        name: integrations-privatekey
+        key: PRIVATE_KEY
+
+  - name: APP_NAME
+    value: production # Can be any static value
+  - name: KUBE_NODE_NAME
+    valueFrom:
+      fieldRef:
+        apiVersion: v1
+        fieldPath: spec.nodeName
+  - name: CORALOGIX_TRACES_ENDPOINT
+    value: otel-traces.coralogix.com:443
+  - name: CORALOGIX_METRICS_ENDPOINT
+    value: otel-metrics.coralogix.com:443
+
+  config:
+    exporters:
+      coralogix:
+        private_key: "${CORALOGIX_PRIVATE_KEY}"
+        application_name: "${APP_NAME}"
+        traces:
+          endpoint: "${CORALOGIX_TRACES_ENDPOINT}"
+        metrics:
+          endpoint: "${CORALOGIX_METRICS_ENDPOINT}"
+    processors:
+      memory_limiter: null # Will get the k8s resource limits
+      k8sattributes:
+        passthrough: false
+        filter:
+          node_from_env_var: KUBE_NODE_NAME # The agent only discovers pods from the same host that it is running on
+        extract:
+          labels:
+          - key_regex: '(.*)'
+    receivers:
+      jaeger:
+        protocols:
+          thrift_binary:
+            endpoint: 0.0.0.0:6832
+    service:
+      pipelines:
+        traces:
+          exporters:
+            - coralogix
+            - logging
+          processors:
+            - k8sattributes
+            - memory_limiter
+            - batch
+          receivers:
+            - otlp
+            - zipkin
+            - jaeger
+        metrics:
+          exporters:
+            - coralogix
+          processors:
+            - memory_limiter
+            - batch
+          receivers:
+            - prometheus # The receiver configuration is coming from the open-telemetry dependency chart
+            - otlp
+        logs: null
+
+  tolerations:
+    - operator: Exists
+
+  resources:
+    limits:
+      cpu: 900m
+      memory: 900Mi
+
+  # Creating a clusterrole for the k8sattributes filter
+  clusterRole:
+    create: true
+    rules:
+    - apiGroups: [""]
+      resources: ["pods", "namespaces"]
+      verbs: ["get", "watch", "list"]
+
+  hostNetwork: true
 ```
 
-Deploy the frontend UI by running these commands:
+2. Execute the file:
+
+```bash
+helm install my-otel-demo open-telemetry/opentelemetry-demo -f <path_to_file>/override.yaml
+```
+
+3. Once all pods are up then run, enable port forwarding so you can access it from your browser:
 
 ```bash
 kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 ```
 
-The helm list (or `helm ls`) function will show you a list of all deployed releases.
+4. Open the following address in your browser:
+```bash
+http://localhost:8080
+```
+
+5. As you shop on the website, traces will be sent to Coralogix.
+ 
+3. The helm list (or `helm ls`) function will show you a list of all deployed releases.
 
 **3. How can I troubleshoot my OTel logs?**
 
