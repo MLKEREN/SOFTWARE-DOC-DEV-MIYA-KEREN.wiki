@@ -187,11 +187,11 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 
 Rerun this command at any later stage of the installation as necessary.
 
-**2.Run a demo.**
+**2. Run a demo.**
 
-Once you have installed and deployed OTel agent, run a demo.
+**Once you have installed and deployed OTel agent, run a demo.**
 
-1. Update your YAML override file: [**Note - bold the addition**]
+Update your YAML override file: [**Note - bold the addition**]
 
 ```bash
 opentelemetry-collector:
@@ -288,45 +288,35 @@ opentelemetry-collector:
 
 Save this file.
 
-2. Execute the file:
+Execute the file:
 
 ```bash
 helm install my-otel-demo open-telemetry/opentelemetry-demo -f <path_to_file>/override.yaml
 ```
 
-3. Ensure all associated pods are running.  
+Ensure all associated pods are running.  
 
 ```bash
 kubectl get pods -o wide |grep otel
 ```
 The status of these pods should appear "Running".
 
-4. Enable port forwarding so you can access it from your browser:
+Enable port forwarding so you can access it from your browser:
 
 ```bash
 kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 ```
 
-4. Open the following address in your browser:
+Open the following address in your browser:
 ```bash
 http://localhost:8080
 ```
 
-5. As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
+As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
-**3. How can I troubleshoot my OTel logs?**
+**3. Create a demo which generates traces from your application.**
 
-The default logging tool is the command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
-```bash
-kubetcl get pods
-```
-
-Locate and copy the full name of the OTel collector agent in your list of pods.  The status of this pod should appear "Running".
-
-```bash
-kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
-```
 
 # References
 [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
