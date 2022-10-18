@@ -79,7 +79,7 @@ Add the OTel Helm Repository:
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
 
-**5. Create YAML-Formatted File**
+**5. Create YAML-Formatted Override File**
 
 Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) to be used as an override file when installing the associated OTel collector chart.  
 
@@ -283,7 +283,14 @@ opentelemetry-collector:
 helm install my-otel-demo open-telemetry/opentelemetry-demo -f <path_to_file>/override.yaml
 ```
 
-3. Once all pods are up then run, enable port forwarding so you can access it from your browser:
+3. Ensure all associated pods are running.  
+
+```bash
+kubectl get pods -o wide |grep otel
+```
+The status of these pods should appear "Running".
+
+4. Enable port forwarding so you can access it from your browser:
 
 ```bash
 kubectl port-forward svc/my-otel-demo-frontend 8080:8080
@@ -294,9 +301,7 @@ kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 http://localhost:8080
 ```
 
-5. As you shop on the website, traces will be sent to Coralogix.
- 
-3. The helm list (or `helm ls`) function will show you a list of all deployed releases.
+5. As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
 **3. How can I troubleshoot my OTel logs?**
 
