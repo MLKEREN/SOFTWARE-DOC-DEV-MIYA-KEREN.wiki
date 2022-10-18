@@ -161,28 +161,37 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 **7. Access your Coralogix Dashboard**
 
-Access your Coralogix account and refresh your dashboard.  Your telemetry data should appear.
+Access your Coralogix dashboard.  Click on the Explore tab and then on the logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
+
+[Insert photo]
+
+> **Hint**:  **I saw my data yesterday, but I no longer see it in my dashboard today.  Why?** In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
 # Troubleshooting
 
-**Troubleshoot any problems that may arise.**
+**I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?**
 
-**1.  How can I be sure that I've installed the integration?**
+**1. Troubleshoot your OTel logs.**
 
-Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, run: 
+Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, use the default logging tool command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
 ```bash
-kubectl get pods
+kubetcl get pods
 ```
-The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
+
+Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
+
+```bash
+kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
+```
 
 Rerun this command at any later stage of the installation as necessary.
 
-**2.  How do I run a demo?**
+**2.Run a demo.**
 
 Once you have installed and deployed OTel agent, run a demo.
 
-1. Create an override file to update default values file:
+1. Update your YAML override file: [**Note - bold the addition**]
 
 ```bash
 opentelemetry-collector:
@@ -275,7 +284,9 @@ opentelemetry-collector:
       verbs: ["get", "watch", "list"]
 
   hostNetwork: true
-```
+```bash
+
+Save this file.
 
 2. Execute the file:
 
