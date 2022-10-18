@@ -161,17 +161,17 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 **7. Access your Coralogix Dashboard**
 
-Access your Coralogix dashboard.  Click on the Explore tab and then on the logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
+Access your Coralogix dashboard after logging in to your account.  Click on the Explore tab and then on the logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
 
-[Insert photo]
+[Insert photos]
 
 > **Hint**:  **I saw my data yesterday, but I no longer see it in my dashboard today.  Why?** In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
 # Troubleshooting
 
-**I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?**
+**1. I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?**
 
-**1. Troubleshoot your OTel logs.**
+**1. 1. Troubleshoot your OTel logs.**
 
 Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, use the default logging tool command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
@@ -187,7 +187,7 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 
 Rerun this command at any later stage of the installation as necessary.
 
-**2. Run a demo.**
+**1. 2. Run a demo.**
 
 **Once you have installed and deployed OTel agent, run a demo.**
 
@@ -308,15 +308,18 @@ kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 ```
 
 Open the following address in your browser:
+
 ```bash
 http://localhost:8080
 ```
 
 As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
-**3. Create a demo which generates traces from your application.**
+**1. 3. Create a demo which generates traces from your application.**
 
+**2. I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
+In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
 # References
 [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
