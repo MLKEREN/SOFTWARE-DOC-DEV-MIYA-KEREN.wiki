@@ -130,7 +130,7 @@ config:
       # should be tagged in Coralogix with the following application and subsystem names
       application_name: "Application"
       subsystem_name: "Subsystem"
-
+      private_key: "${CORALOGIX_PRIVATE_KEY}"
       # (Optional) Timeout is the timeout for every attempt to send data to the backend.
       timeout: 30s
   service:
