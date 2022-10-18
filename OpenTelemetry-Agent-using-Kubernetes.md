@@ -4,9 +4,8 @@
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
-5. [Troubleshooting](#Troubleshooting)
-6. [Troubleshooting](#Troubleshooting)
-7. [Additional References](#Additional-References)
+4. [Troubleshooting](#Troubleshooting)
+5. [Additional References](#Additional-References)
 
 <!-- toc -->
 
@@ -365,7 +364,7 @@ kubectl run otel-test-app-pod --image adampikulik/otel-test-app --port 8080
 
 ```bash
 kubectl port-forward otel-test-app-pod 8081:8080
-```bash
+```
 
 2. 8. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
 
@@ -373,7 +372,7 @@ kubectl port-forward otel-test-app-pod 8081:8080
 
 You may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
-# References
+# Additional References
 [Coralogix blog and/or video](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
 
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
