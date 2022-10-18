@@ -182,12 +182,14 @@ kubetcl get pods
 Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
 
 ```bash
-kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>`
+kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 ```
 
 Rerun this command at any later stage of the installation as necessary.
 
-**1. 2. Run a demo.**
+**1. 2. Ensure that the key you have used is in fact your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
+
+**1. 3. Run a demo.**
 
 **Once you have installed and deployed OTel agent, run a demo.**
 
@@ -315,14 +317,16 @@ http://localhost:8080
 
 As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
-**1. 3. Create a demo which generates traces from your application.**
+**1. 4. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.**
+
+
 
 **2. I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
-In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
+You may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
 # References
-[Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
+[Coralogix blog and/or video](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
 
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
 
