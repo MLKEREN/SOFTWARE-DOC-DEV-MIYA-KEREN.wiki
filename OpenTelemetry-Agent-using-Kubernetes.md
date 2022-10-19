@@ -5,10 +5,9 @@
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
 4. [Troubleshooting](#Troubleshooting)
-
-[I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?](##I've-deployed-the-integration,-but-I-still-don't-see-my-data-on-my-Coralogix-dashboard.-What-steps-can-I-take?)
-
-[Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?](Now-that-I-have-set-up-my-collector,-how-can-I-ensure-that-I-am-properly-generating-traces-or-other-data-from-my-application?]
+    1. [I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?](##I've-deployed-the-integration,-but-I-still-don't-see-my-data-on-my-Coralogix-dashboard.-What-steps-can-I-take?)
+    2. [Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?](##Now-that-I-have-set-up-my-collector,-how-can-I-ensure-that-I-am-properly-generating-traces-or-other-data-from-my-application?)
+    3. [I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?](I-saw-my-data-on-my-Coralogix-dashboard-yesterday,-but-I-no-longer-see-it-today.-Why?)
 
 5. [Additional References](#Additional-References)
 
@@ -321,7 +320,7 @@ http://localhost:8080
 
 6. As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
-### **Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?**
+## **Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?**
 
 1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
 
@@ -375,7 +374,7 @@ kubectl port-forward otel-test-app-pod 8081:8080
 
 9. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
 
-### **I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
+## **I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
 You may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
