@@ -72,7 +72,7 @@ type: Opaque
 ```
 > **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml -n <namespace>`.
 
-**4. Add OpenTelemetry Helm repository**
+**4. Add OpenTelemetry Helm Repository**
 
 Add the OTel Helm Repository:
 
