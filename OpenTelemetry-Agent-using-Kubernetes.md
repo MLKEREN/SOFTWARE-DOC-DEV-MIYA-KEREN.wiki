@@ -168,9 +168,9 @@ Access your Coralogix dashboard after logging in to your account.  Click on the 
 
 # Troubleshooting
 
-**1. I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?**
+**I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?**
 
-* ** Troubleshoot your OTel logs.**
+**1. Troubleshoot your OTel logs.**
 
 Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, use the default logging tool command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
@@ -186,9 +186,9 @@ kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
 
 Rerun this command at any later stage of the installation as necessary.
 
-**1. 2. Ensure that the key you have used is in fact your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).**
+**2. Ensure that the key you have used is in fact your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).**
 
-* **Run a demo to validate your installation.**
+**3. Run a demo to validate your installation.**
 
 **Once you have installed and deployed OTel agent, run a demo.**
 
@@ -316,13 +316,13 @@ http://localhost:8080
 
 As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
-**2. Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?**
+**Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?**
 
-Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
+1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
 
-Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
+2. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
 
-Check the IP address of my Opentelemetry collector pod to update `tracing.js`:
+3. Check the IP address of my Opentelemetry collector pod to update `tracing.js`:
 
 ```bash
 kubectl get pods -o wide |grep otel
@@ -331,7 +331,7 @@ Here is an example:
  
 `otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
 
-Update and save the `tracing.js` file:
+4. Update and save the `tracing.js` file:
 
 ```bash
 tracing.js
@@ -346,13 +346,15 @@ const sdk = new opentelemetry.NodeSDK({
 });
 ```
 
-Create a Dockerfile to create a docker image for your application and build the image:
+5. Create a Dockerfile to create a docker image for your application and build the image:
 
 docker build . -t adampikulik/otel-test-app
 
 Push it to your repository so it is accessible from kubernetes:
 
-`docker push adampikulik/otel-test-app`
+```bash
+docker push adampikulik/otel-test-app`
+```
 
 Deploy your application by running the following command:
 
@@ -368,7 +370,7 @@ kubectl port-forward otel-test-app-pod 8081:8080
 
 Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
 
-**3. I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
+**I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
 You may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
