@@ -320,7 +320,9 @@ http://localhost:8080
 
 ## **Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?**
 
-1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
+1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  
+
+Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
 
 2. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
 
@@ -348,20 +350,20 @@ const sdk = new opentelemetry.NodeSDK({
 });
 ```
 
-5. Create a Dockerfile to create a docker image for your application and build the image:
+5. Create a Docker file to create a docker image for your application and build the image:
 
-`docker build . -t adampikulik/otel-test-app`
+`docker build . -t <insert full path of your Docker file here>`
 
-6. Push it to your repository so it is accessible from Kubernetes:
+6. Push it to your repository to make the file accessible from Kubernetes:
 
 ```bash
-docker push adampikulik/otel-test-app`
+docker push oteltestapp/otel-test-app`
 ```
 
 7. Deploy your application by running the following command:
 
 ```bash
-kubectl run otel-test-app-pod --image adampikulik/otel-test-app --port 8080
+kubectl run otel-test-app-pod --image oteltestapp/otel-test-app --port 8080
 ```
 
 8. Set the port forwarding:
