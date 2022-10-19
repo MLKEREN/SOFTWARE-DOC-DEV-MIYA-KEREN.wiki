@@ -5,9 +5,9 @@
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
 4. [Troubleshooting](#Troubleshooting)
-    1. [I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?](##I've-deployed-the-integration,-but-I-still-don't-see-my-data-on-my-Coralogix-dashboard.-What-steps-can-I-take?)
-    2. [Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?](##Now-that-I-have-set-up-my-collector,-how-can-I-ensure-that-I-am-properly-generating-traces-or-other-data-from-my-application?)
-    3. [I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?](I-saw-my-data-on-my-Coralogix-dashboard-yesterday,-but-I-no-longer-see-it-today.-Why?)
+    1. [I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?](#I've-deployed-the-integration,-but-I-still-don't-see-my-data-on-my-Coralogix-dashboard.-What-steps-can-I-take?)
+    2. [Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?](#Now-that-I-have-set-up-my-collector,-how-can-I-ensure-that-I-am-properly-generating-traces-or-other-data-from-my-application?)
+    3. [I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?](#I-saw-my-data-on-my-Coralogix-dashboard-yesterday,-but-I-no-longer-see-it-today.-Why?)
 
 5. [Additional References](#Additional-References)
 
@@ -21,7 +21,7 @@ This guide shows you how to run the OTel Collector in Kubernetes to export your 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account and access your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
-3. Install an open-source text editor such as [Atom](https://atom.io/), [Notepad++](https://notepad-plus-plus.org/downloads/) or [Sublime Text](https://www.sublimetext.com/download).
+3. Install an open-source text editor such as [Visual Studio Code](https://code.visualstudio.com/download),[Atom](https://atom.io/), [Notepad++](https://notepad-plus-plus.org/downloads/) or [Sublime Text](https://www.sublimetext.com/download).  
 
 4. Install [Kubernetes](https://kubernetes.io/).  This should include installation of the command-line tool [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl), designed to operate on your Kubernetes cluster. 
 
@@ -33,7 +33,7 @@ Coralogix has an [exporter](https://github.com/open-telemetry/opentelemetry-coll
 
 **1. Install the Coralogix Helm Chart Repository**
 
-Using your text editor, install the Coralogix Helm chart repository, as per the instructions in the [OpenTelemetry Collector Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector):
+Using your text editor, open a new terminal and install the Coralogix Helm chart repository:
 
 ```bash
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
