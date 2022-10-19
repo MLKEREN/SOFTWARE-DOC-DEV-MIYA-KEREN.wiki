@@ -54,10 +54,13 @@ kubectl create secret generic integrations-privatekey \
   -n <the-namespace-of-the-release> \
   --from-literal=PRIVATE_KEY=<private-key>
 ```
-> **Hint**: If you are working in a default name space, insert the term "default" in the above command.  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  
+> **Hint**: If you are working in a default name space, insert the term "default" in the above command.  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  Ensure that all angle brackets have been deleted.  
 
-> **Hint**: If you receive this error `zsh: parse error...`, ensure that all angle brackets have been deleted and rerun the command.
+> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run:
 
+```bash
+kubectl get secret integrations-privatekey -o yaml -n <namespace>
+```
 The created secret should look like this:
 
 ```yaml
@@ -70,7 +73,6 @@ metadata:
   namespace: <the-release-namespace>
 type: Opaque 
 ```
-> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run `kubectl get secret integrations-privatekey -o yaml -n <namespace>`.
 
 **4. Add OpenTelemetry Helm Repository**
 
