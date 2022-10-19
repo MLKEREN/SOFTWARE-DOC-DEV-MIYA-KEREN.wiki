@@ -175,7 +175,7 @@ Access your Coralogix dashboard after logging in to your account.  Click on the 
 1. Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, use the default logging tool command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
 ```bash
-kubetcl get pods
+kubectl get pods
 ```
 
 Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
