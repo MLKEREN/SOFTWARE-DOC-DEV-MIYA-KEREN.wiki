@@ -5,9 +5,9 @@
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
 4. [Troubleshooting](#Troubleshooting)
-    1. [I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?](#I've-deployed-the-integration,-but-I-still-don't-see-my-data-on-my-Coralogix-dashboard.-What-steps-can-I-take?)
-    2. [Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?](#Now-that-I-have-set-up-my-collector,-how-can-I-ensure-that-I-am-properly-generating-traces-or-other-data-from-my-application?)
-    3. [I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?](#I-saw-my-data-on-my-Coralogix-dashboard-yesterday,-but-I-no-longer-see-it-today.-Why?)
+    1. [I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?](##I've-deployed-the-integration,-but-I-still-don't-see-my-data-on-my-Coralogix-dashboard.-What-steps-can-I-take?)
+    2. [Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?](##Now-that-I-have-set-up-my-collector,-how-can-I-ensure-that-I-am-properly-generating-traces-or-other-data-from-my-application?)
+    3. [I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?](##I-saw-my-data-on-my-Coralogix-dashboard-yesterday,-but-I-no-longer-see-it-today.-Why?)
 
 5. [Additional References](#Additional-References)
 
