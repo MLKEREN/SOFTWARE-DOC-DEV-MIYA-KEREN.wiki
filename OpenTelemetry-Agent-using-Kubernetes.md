@@ -162,17 +162,15 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 **7. Access your Coralogix Dashboard**
 
-Access your Coralogix dashboard after logging in to your account.  Click on the Explore tab and then on the logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
+Access your Coralogix dashboard after logging in to your account.  Click on the **Explore** tab, then logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
 
 [Insert photos]
-
-> **Hint**:  **I saw my data yesterday, but I no longer see it in my dashboard today.  Why?** In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
 # Troubleshooting
 
 **1. I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?**
 
-**1. 1. Troubleshoot your OTel logs.**
+* ** Troubleshoot your OTel logs.**
 
 Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, use the default logging tool command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
 
@@ -190,7 +188,7 @@ Rerun this command at any later stage of the installation as necessary.
 
 **1. 2. Ensure that the key you have used is in fact your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).**
 
-**1. 3. Run a demo.**
+* **Run a demo to validate your installation.**
 
 **Once you have installed and deployed OTel agent, run a demo.**
 
@@ -322,9 +320,9 @@ As you shop on the website, traces, logs and/or **metrics** will be sent to Cora
 
 Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
 
-2. 1. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
+Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
 
-2. 2. Check the IP address of my Opentelemetry collector pod to update `tracing.js`:
+Check the IP address of my Opentelemetry collector pod to update `tracing.js`:
 
 ```bash
 kubectl get pods -o wide |grep otel
@@ -333,7 +331,7 @@ Here is an example:
  
 `otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
 
-2. 3. Update and save the `tracing.js` file:
+Update and save the `tracing.js` file:
 
 ```bash
 tracing.js
@@ -348,27 +346,27 @@ const sdk = new opentelemetry.NodeSDK({
 });
 ```
 
-2. 4. Create a Dockerfile to create a docker image for your application and build the image:
+Create a Dockerfile to create a docker image for your application and build the image:
 
 docker build . -t adampikulik/otel-test-app
 
-2. 5. Push it to your repository so it is accessible from kubernetes:
+Push it to your repository so it is accessible from kubernetes:
 
 `docker push adampikulik/otel-test-app`
 
-2. 6. Deploy your application by running the following command:
+Deploy your application by running the following command:
 
 ```bash
 kubectl run otel-test-app-pod --image adampikulik/otel-test-app --port 8080
 ```
 
-2. 7. Set the port forwarding:
+Set the port forwarding:
 
 ```bash
 kubectl port-forward otel-test-app-pod 8081:8080
 ```
 
-2. 8. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
+Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
 
 **3. I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
