@@ -183,7 +183,7 @@ kubectl get pods
 Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
 
 ```bash
-kubetcl logs --follow <paste full name of opentelemtry collector agent pod here>
+kubectl logs --follow <paste full name of opentelemtry collector agent pod here>
 ```
 
 2. Rerun this command at any later stage of the installation as necessary.
