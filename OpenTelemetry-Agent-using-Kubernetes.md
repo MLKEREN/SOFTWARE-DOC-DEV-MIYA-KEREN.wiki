@@ -383,22 +383,26 @@ const sdk = new opentelemetry.NodeSDK({
 });
 ```
 
-5. Create a [Docker](https://hub.docker.com/) file to create a docker image for your application and build the image:
+5. Create a [Docker](https://hub.docker.com/) file to create a docker image for your application and build the image.  Here is an example:
+
+<img width="1474" alt="Screen Shot 2022-10-20 at 23 52 15" src="https://user-images.githubusercontent.com/101467531/197055983-09e90f11-7751-49c5-aa65-7d7e91d5df13.png">
+
 
 ```bash
-docker build . -t <insert full path of your Docker file here>
+docker build . -t <Docker image address>
 ```
+> **Hint**: The image address in the example above is mayakeren/otel-test-app.
 
 6. Push the image to your repository to make the file accessible from Kubernetes:
 
 ```bash
-docker push oteltestapp/otel-test-app
+docker push <Docker image address>
 ```
 
 7. Deploy your application by running the following command:
 
 ```bash
-kubectl run otel-test-app-pod --image oteltestapp/otel-test-app --port 8080
+kubectl run otel-test-app-pod --image <Docker image address> --port 8080
 ```
 
 8. Set the port forwarding:
@@ -413,7 +417,7 @@ kubectl port-forward otel-test-app-pod 8081:8080
 
 Access your Coralogix dashboard after logging in to your account.  Click on the **Explore** tab, then logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
 
-[add photo here]
+[Please add photo here]
 
 ## **I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
