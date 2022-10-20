@@ -103,7 +103,7 @@ In order to send your data to Coralogix, you are **required** to declare particu
 > > | EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
 
 ```bash
-mode: daemonset
+mode: **deployment**
 
 extraEnvs:
   - name: CORALOGIX_PRIVATE_KEY
@@ -128,12 +128,24 @@ config:
         endpoint: "otel-metrics.coralogix.com:443"
       logs:
         endpoint: "otel-logs.coralogix.com:443"
-    
-      # Traces, Metrics and Logs emitted by this OpenTelemetry exporter
-      # should be tagged in Coralogix with the following application and subsystem names
-      application_name: "Application"
-      subsystem_name: "Subsystem"
+
+      # Your Coralogix private key is sensitive
       private_key: "${CORALOGIX_PRIVATE_KEY}"
+
+      # (Optional) Ordered list of Resource attributes that are used for Coralogix
+      # AppName and SubSystem values. The first non-empty Resource attribute is used.
+      # Example: application_name_attributes: ["k8s.namespace.name", "service.namespace"]
+      # Example: subsystem_name_attributes: ["k8s.deployment.name", "k8s.daemonset.name", "service.name"]
+      application_name_attributes:
+      - "service.namespace"
+      subsystem_name_attributes:
+      - "service.name"
+
+      # Traces, Metrics and Logs emitted by this OpenTelemetry exporter
+      # are tagged in Coralogix with the default application and subsystem constants.
+      application_name: "MyBusinessEnvironment"
+      subsystem_name: "MyBusinessSystem"
+
       # (Optional) Timeout is the timeout for every attempt to send data to the backend.
       timeout: 30s
   service:
