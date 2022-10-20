@@ -222,9 +222,9 @@ Repeat Step 3 in the [Installation](link) section above.
 
 ### **3. Run a demo to validate your installation.**
 
-Once you have installed and deployed OTel agent, run a demo.
+Once you have installed and deployed OTel agent, run a demo.  In order to do this, you will need to create an account on [dockerhub](https://hub.docker.com/) as a prerequisite.
 
-1. Create a new YAML override file as follows:
+1. In your terminal, create a new YAML override file as follows:
 
 ```bash
 opentelemetry-collector:
@@ -321,7 +321,7 @@ opentelemetry-collector:
 
 Save this file.
 
-2. **In the same namespace**, execute the file: Install the associated chart with the release name of your choice:
+2. **In the same namespace in which the override file is saved**, install the associated demo chart with the release name of your choice:
 
 ```bash
 helm install my-otel-demo open-telemetry/opentelemetry-demo -f <insert full path of values yaml file here>
@@ -334,7 +334,7 @@ kubectl get pods -o wide |grep otel
 ```
 The STATUS of these pods should appear "Running".
 
-4. Enable port forwarding so you can access it from your browser:
+4. Enable port forwarding so you can access the demo application from your browser:
 
 ```bash
 kubectl port-forward svc/my-otel-demo-frontend 8080:8080
@@ -345,10 +345,11 @@ kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 ```bash
 http://localhost:8080
 ```
+**SITE DOESNT LOAD FOR ME!**
 
 6. As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
-## **Now that I have set up my collector, how can I ensure that I am properly generating traces or other data from my application?**
+## **Now that I have set up my collector and tested it with a demo, how can I ensure that I am properly generating traces or other data from my application?**
 
 1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  
 
@@ -363,16 +364,18 @@ kubectl get pods -o wide |grep otel
 ```
 Here is an example:
  
-`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
+`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    **172.17.0.3**   minikube   <none>           <none>`
 
-4. Update and save the `tracing.js` file:
+The series of highlighted numbers is known as the IP address.
+
+4. Update and save the `tracing.js` file with the IP address:
 
 ```bash
 tracing.js
 const sdk = new opentelemetry.NodeSDK({
   traceExporter: new OTLPTraceExporter({
     // optional - url default value is http://localhost:4318/v1/traces
-    url: "http://172.17.0.3:4318/v1/traces",
+    url: "http://**172.17.0.3**:4318/v1/traces",
     // optional - collection of custom headers to be sent with each request, empty by default
     headers: {},
   }),
@@ -380,14 +383,16 @@ const sdk = new opentelemetry.NodeSDK({
 });
 ```
 
-5. Create a Docker file to create a docker image for your application and build the image:
-
-`docker build . -t <insert full path of your Docker file here>`
-
-6. Push it to your repository to make the file accessible from Kubernetes:
+5. Create a [Docker](https://hub.docker.com/) file to create a docker image for your application and build the image:
 
 ```bash
-docker push oteltestapp/otel-test-app`
+docker build . -t <insert full path of your Docker file here>
+```
+
+6. Push the image to your repository to make the file accessible from Kubernetes:
+
+```bash
+docker push oteltestapp/otel-test-app
 ```
 
 7. Deploy your application by running the following command:
