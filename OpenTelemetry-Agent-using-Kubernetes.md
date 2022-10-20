@@ -90,7 +90,7 @@ In order to send your data to Coralogix, you are **required** to declare particu
 
 * `extraEnvs`: Insert your Coralogix private key, as demonstrated in the example below. Insert APP_NAME of your choice, which should be identical to the Application name in the `config` section.
 
-* `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  The example below adopts a EUROPE1 endpoint.  In addition, choose the Application and Subsystem names that suit you.
+* `config`: You have the option of sending traces, metrics and / or logs to Coralogix.  The example below includes all three.  For each, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  The example below adopts a EUROPE1 endpoint.  In addition, choose the Application and Subsystem names that suit you.  Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
 
 > > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
 > > |:-------------- |:---------------------------------------   | :-----------------------------------   |
@@ -228,7 +228,7 @@ Once you have installed and deployed OTel agent, run a demo.
 
 ```bash
 opentelemetry-collector:
-  mode: deployment
+  mode: **deployment**
 
   # fullnameOverride: otel-coralogix
   nameOverride: otelcol
@@ -317,7 +317,7 @@ opentelemetry-collector:
       verbs: ["get", "watch", "list"]
 
   hostNetwork: true
-```bash
+```
 
 Save this file.
 
