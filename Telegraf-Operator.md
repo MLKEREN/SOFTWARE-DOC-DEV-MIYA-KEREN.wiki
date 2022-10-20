@@ -1,6 +1,7 @@
 # Telegraf Operator
 
 Telegraf Operator helps monitor applications on Kubernetes using Telegraf. Coralogix supports
+Telegraf is detailed as "The plugin-driven server agent for collecting & reporting metrics". It is an agent for collecting, processing, aggregating, and writing metrics. Design goals are to have a minimal memory footprint with a plugin system so that developers in the community can easily add support for collecting metrics.
 
 # Prerequisites
 
