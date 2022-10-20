@@ -25,7 +25,7 @@ This guide shows you how to run the OTel Collector in Kubernetes to export your 
 
 # Installation
 
-Coralogix has an [exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter) available for the OpenTelemetry Collector which allows you to forward trace and metric data from OpenTelemetry SDKs to Coralogix.  The following section shows you how to easily install the exporter.
+Coralogix has an [exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter) available for the OpenTelemetry Collector which allows you to forward trace and metric data from OpenTelemetry SDKs to Coralogix.  The following section shows you how to easily install the exporter by adding it your to your [OpenTelemetry Collector configuration](https://opentelemetry.io/docs/collector/configuration/).
 
 **1. Install the Coralogix Helm Chart Repository**
 
