@@ -224,7 +224,7 @@ Repeat Step 3 in the [Installation](link) section above.
 
 Once you have installed and deployed OTel agent, run a demo.
 
-1. Update your YAML override file as follows:
+1. Create a new YAML override file as follows:
 
 ```bash
 opentelemetry-collector:
@@ -321,10 +321,10 @@ opentelemetry-collector:
 
 Save this file.
 
-2. Execute the file:
+2. **In the same namespace**, execute the file: Install the associated chart with the release name of your choice:
 
 ```bash
-helm install my-otel-demo open-telemetry/opentelemetry-demo -f <path_to_file>/override.yaml
+helm install my-otel-demo open-telemetry/opentelemetry-demo -f <insert full path of values yaml file here>
 ```
 
 3. Ensure all associated pods are running:  
