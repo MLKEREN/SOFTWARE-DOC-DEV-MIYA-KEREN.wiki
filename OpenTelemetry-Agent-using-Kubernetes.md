@@ -176,7 +176,11 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 # Troubleshooting
 
-## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?** REWRITE.  ALSO, WHY I DON't I AUTOMATICALLY SEE MY LOGS?
+## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What is the problem?**
+
+Once the installation process is complete, you may not see your telemetry data appear in your Coralogix account.  This may indicate that there is a problem with your configuration of the collector or that your application has not been configured to send traces to Coralogix via this container.  In order to find the source of the problem, we recommend you take a number of steps, including troubleshooting your Otel logs and running a demo.  If the demo works successfully, the problem lies in the configuration of your application.  If the demo fails to work, the problem lies in the configuration of the collector.  You will find tools to solve both of these issues below.
+
+What steps can I take?**** REWRITE.  ALSO, WHY I DON't I AUTOMATICALLY SEE MY LOGS?
 
 ### **1. Troubleshoot your OTel logs.**
  
