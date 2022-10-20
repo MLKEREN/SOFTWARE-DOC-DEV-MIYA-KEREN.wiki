@@ -196,7 +196,15 @@ kubectl logs --follow <paste full name of opentelemtry collector agent pod here>
 
 2. Rerun this command at any later stage of the installation as necessary.
 
-### **2. Ensure that the key you have used is in fact your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).**
+### **2. Ensure that you have configured your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) properly.**
+
+If you receive a Config Error for your pod, as seen in the example below, this may be an indication that you configured your private key improperly.
+
+Run the following command:
+
+```bash
+kubectl get secrets
+```
 
 ### **3. Run a demo to validate your installation.**
 
