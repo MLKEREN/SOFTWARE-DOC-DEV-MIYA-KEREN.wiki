@@ -364,9 +364,9 @@ kubectl get pods -o wide |grep otel
 ```
 Here is an example:
  
-`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    **172.17.0.3**   minikube   <none>           <none>`
+`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
 
-The series of highlighted numbers is known as the IP address.
+The string of numbers separated by periods - **172.17.0.3** in the example - is known as the IP address.
 
 4. Update and save the `tracing.js` file with the IP address:
 
@@ -375,7 +375,7 @@ tracing.js
 const sdk = new opentelemetry.NodeSDK({
   traceExporter: new OTLPTraceExporter({
     // optional - url default value is http://localhost:4318/v1/traces
-    url: "http://**172.17.0.3**:4318/v1/traces",
+    url: "http://172.17.0.3:4318/v1/traces",
     // optional - collection of custom headers to be sent with each request, empty by default
     headers: {},
   }),
@@ -387,11 +387,12 @@ const sdk = new opentelemetry.NodeSDK({
 
 <img width="1474" alt="Screen Shot 2022-10-20 at 23 52 15" src="https://user-images.githubusercontent.com/101467531/197055983-09e90f11-7751-49c5-aa65-7d7e91d5df13.png">
 
+Then fun the following command:
 
 ```bash
-docker build . -t <Docker image address>
+docker build . -t <docker file path>
 ```
-> **Hint**: The image address in the example above is mayakeren/otel-test-app.
+> **Hint**: The docker file path in the example above is mayakeren/otel-test-app.
 
 6. Push the image to your repository to make the file accessible from Kubernetes:
 
