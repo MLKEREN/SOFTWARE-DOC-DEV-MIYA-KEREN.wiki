@@ -174,10 +174,6 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 > **Hint**: The `upgrade` command will both install the Otel Chart, then upgrade it to the latest version.
 
-**7. Access your Coralogix Dashboard**
-
-Access your Coralogix dashboard after logging in to your account.  Click on the **Explore** tab, then logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
-
 [Insert photos]
 
 # Troubleshooting
@@ -385,6 +381,12 @@ kubectl port-forward otel-test-app-pod 8081:8080
 ```
 
 9. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
+
+## **Now that I have completed the installation process and my data is being sent to Coralogix, where should I the see the data in my account?** 
+
+Access your Coralogix dashboard after logging in to your account.  Click on the **Explore** tab, then logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
+
+[add photo here]
 
 ## **I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
