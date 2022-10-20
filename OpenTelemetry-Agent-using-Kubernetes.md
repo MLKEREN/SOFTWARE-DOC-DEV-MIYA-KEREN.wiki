@@ -50,9 +50,7 @@ Create a `secret` called `integrations-privatekey` with your Coralogix [private 
 The secret key should read as follows:
 
 ```bash
-kubectl create secret generic integrations-privatekey \
-  -n <the-namespace-of-the-release> \
-  --from-literal=PRIVATE_KEY=<private-key>
+kubectl create secret generic integrations-privatekey -n <the-namespace-of-the-release> --from-literal=PRIVATE_KEY=<private-key>
 ```
 > **Hint**: If you are working in a default name space, insert the term "default" in the above command.  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  Ensure that all angle brackets have been deleted.  
 
@@ -178,7 +176,7 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 # Troubleshooting
 
-## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?**
+## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What steps can I take?** REWRITE.  ALSO, WHY I DON't I AUTOMATICALLY SEE MY LOGS?
 
 ### **1. Troubleshoot your OTel logs.**
  
@@ -193,18 +191,30 @@ Locate and copy the full name of the OTel collector agent in your list of pods. 
 ```bash
 kubectl logs --follow <paste full name of opentelemtry collector agent pod here>
 ```
-
 2. Rerun this command at any later stage of the installation as necessary.
 
-### **2. Ensure that you have configured your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) properly.**
+If the status of OTel collector agent appears as "CreateContainerConfigError", as seen in the example below, this may be an indication that you have configured your private key improperly.  Proceed to step 2.
 
-If you receive a Config Error for your pod, as seen in the example below, this may be an indication that you configured your private key improperly.
+<img width="1137" alt="Screen Shot 2022-10-20 at 14 59 16" src="https://user-images.githubusercontent.com/101467531/196945391-893fd078-8d24-476d-9f10-cdae39fbfb4d.png">
 
-Run the following command:
+### **2. Ensure that you have configured your private key properly.**
+
+In order to ensure that you have configured your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) properly, run the following command: 
 
 ```bash
 kubectl get secrets
 ```
+If you receive the following error, your key has not been recorded.
+
+<img width="1137" alt="Screen Shot 2022-10-20 at 14 56 29" src="https://user-images.githubusercontent.com/101467531/196942255-bae9abb0-3f8b-42ad-b4b6-ffb4732f9319.png">
+
+Delete your private key by running the following command:
+
+```bash
+kubectl delete secret integrations-privatekey
+```
+Repeat Step 3 in the [Installation](link) section above.
+
 
 ### **3. Run a demo to validate your installation.**
 
