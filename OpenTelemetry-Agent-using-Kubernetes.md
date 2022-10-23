@@ -222,7 +222,7 @@ kubectl delete secret integrations-privatekey
 4. Repeat Step 3 in the [Installation](link) section above.
 
 
-## **3. How do I run a demo to validate my installation?**
+## **How do I run a demo to validate my installation?**
 
 Once you have installed and deployed OTel agent, run a demo.  In order to do this, you will need to create an account on [dockerhub](https://hub.docker.com/) as a prerequisite.
 
