@@ -102,7 +102,7 @@ In order to send your data to Coralogix, you are **required** to declare particu
 
 * `compression` = "gzip"
 
-* private_key:
+* `private_key`:
 
 * `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
 
