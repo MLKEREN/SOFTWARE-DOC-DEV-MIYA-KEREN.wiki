@@ -5,8 +5,7 @@
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
 4. [Troubleshooting](#Troubleshooting)
-5. [Run a Demo](#Run-a-Demo)
-6. [Additional References](#Additional-References)
+5. [Additional References](#Additional-References)
 
 <!-- toc -->
 
@@ -105,7 +104,7 @@ In order to send your data to Coralogix, you are **required** to declare particu
 > > | EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
 
 ```bash
-mode: **daemonset**
+mode: daemonset
 
 extraEnvs:
   - name: CORALOGIX_PRIVATE_KEY
@@ -166,7 +165,7 @@ Save this file.
 
 **6. Install the Associated OpenTelemetry Chart**
 
-Install the associated chart with the release name of your choice:
+Install the associated Otel chart with the release name of your choice:
 
 ```bash
 helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --install --namespace=default --create-namespace -f <insert full path of values yaml file here>
@@ -176,52 +175,51 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 > **Hint**: The `upgrade` command will both install the Otel Chart, then upgrade it to the latest version.
 
-[Insert photos]
-
 # Troubleshooting
 
 ## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What is the problem?**
 
-Once the installation process is complete, you may not see your telemetry data appear in your Coralogix account.  This may indicate that there is a problem with your configuration of the collector or that your application has not been configured to send traces to Coralogix via this container.  In order to find the source of the problem, we recommend you take a number of steps, including troubleshooting your Otel logs and running a demo.  If the demo works successfully, the problem lies in the configuration of your application.  If the demo fails to work, the problem lies in the configuration of the collector.  You will find tools to solve both of these issues below.
+Once the installation process is complete, you may not see your telemetry data appear in your Coralogix account.  This may indicate either that the installation has failed due to some error or that your installation is successful, but your application has not been configured to send traces to Coralogix via this container.  In order to find the source of the problem, we recommend you take a number of steps, including **troubleshooting your Otel logs** and **running a demo**.  If the demo works successfully, the problem lies in the configuration of your application.  If the demo fails to work, the problem lies in the configuration of the collector.  You will find tools to solve both of these issues below.
 
-What steps can I take?**** REWRITE.  ALSO, WHY I DON't I AUTOMATICALLY SEE MY LOGS?
-
-### **1. Troubleshoot your OTel logs.**
+## **How can I troubleshoot my OTel logs?**
  
-1. Following installation, expect Kubernetes to run a pod with your chosen installation name. In order to ensure that this is the case, use the default logging tool command `kubectl logs` for retrieving logs from a specific pod or container. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  In order to troubleshoot your OTel logs, run:
+1. Following installation, expect Kubernetes to run a pod with your chosen installation name. Ensure this is the case by running the following command: 
 
 ```bash
 kubectl get pods
 ```
 
-Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade.  
+2. Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade. 
+
+> **Hint**: If the status of OTel collector agent appears as "CreateContainerConfigError", as seen in the example below, this may be an indication that you have configured your private key improperly.  
+> <img width="1137" alt="Screen Shot 2022-10-20 at 14 59 16" src="https://user-images.githubusercontent.com/101467531/196945391-893fd078-8d24-476d-9f10-cdae39fbfb4d.png">
+
+3. Once you have located this specific pod, use the default logging tool command `kubectl logs` for retrieving its logs. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  
 
 ```bash
 kubectl logs --follow <paste full name of opentelemtry collector agent pod here>
 ```
-2. Rerun this command at any later stage of the installation as necessary.
 
-If the status of OTel collector agent appears as "CreateContainerConfigError", as seen in the example below, this may be an indication that you have configured your private key improperly.  Proceed to step 2.
+3. Rerun this set of commands at any later stage as necessary.
 
-<img width="1137" alt="Screen Shot 2022-10-20 at 14 59 16" src="https://user-images.githubusercontent.com/101467531/196945391-893fd078-8d24-476d-9f10-cdae39fbfb4d.png">
+## **How can I ensure that I have configured my Coralogix private key properly?**
 
-### **2. Ensure that you have configured your private key properly.**
-
-In order to ensure that you have configured your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) properly, run the following command: 
+1. In order to ensure that you have configured your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) properly, run the following command: 
 
 ```bash
 kubectl get secrets
 ```
-If you receive the following error, your key has not been recorded.
+2. If you receive the following error, your key has not been recorded.
 
 <img width="1137" alt="Screen Shot 2022-10-20 at 14 56 29" src="https://user-images.githubusercontent.com/101467531/196942255-bae9abb0-3f8b-42ad-b4b6-ffb4732f9319.png">
 
-Delete your private key by running the following command:
+3. Delete your private key by running the following command:
 
 ```bash
 kubectl delete secret integrations-privatekey
 ```
-Repeat Step 3 in the [Installation](link) section above.
+
+4. Repeat Step 3 in the [Installation](link) section above.
 
 
 ### **3. Run a demo to validate your installation.**
