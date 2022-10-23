@@ -80,10 +80,41 @@ If you are working in a default name space, insert the term "default" in the abo
 
 **2. Create YAML-Formatted Override File**
 
-Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file. The following example configures the infra class to send data to Coralogix.
+Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file. The following example configures the `infra` class to send data to Coralogix.
 
-In order to send your data to Coralogix, you are **required** to declare particular variables into your template:`service_address`, `...` and `...`.
+In order to send your data to Coralogix, you are **required** to declare particular variables into your template:
 
+values.yaml
+```bash
+image:
+ # 
+  sidecarImage: "docker.io/library/telegraf:1.24.2"
+classes:
+  secretName: "telegraf-operator-classes"
+  default: "infra"
+  data:
+    infra: |
+      [[outputs.opentelemetry]]
+        service_address = "<yourclusterURL>:443"
+        compression = "gzip"
+        [outputs.opentelemetry.coralogix]
+          private_key = "<private_key>"
+          application = "$NAMESPACE"
+          subsystem = "$HOSTNAME"
+      [global_tags]
+        env = "ci"
+        hostname = "$HOSTNAME"
+        nodename = "$NODENAME"
+        namespace = "$NAMESPACE"
+        type = "infra"
+```
+* sidecarImage: "docker.io/library/telegraf:1.24.2"
+
+* secretName: "telegraf-operator-classes"
+
+* default: "infra"
+
+infra:
 * `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  
 
 > > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
@@ -94,7 +125,18 @@ In order to send your data to Coralogix, you are **required** to declare particu
 > > | EUROPE1        | tracing-ingress.**coralogix.com**:9443    | otel-metrics.**coralogix.com**:443     |
 > > | EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
 
-The example below adopts a EUROPE1 endpoint.  In addition, choose the Application and Subsystem names that suit you.  Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
+The example below adopts a EUROPE1 endpoint.  
+
+* `compression` = "gzip"
+        [outputs.opentelemetry.coralogix]
+          private_key = "<private_key>"
+          application = "$NAMESPACE"
+          subsystem = "$HOSTNAME"
+
+* private_key:
+
+* `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
+
 values.yaml
 ```bash
 image:
