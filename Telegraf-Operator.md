@@ -1,7 +1,29 @@
 # Telegraf Operator
 
-Telegraf Operator helps monitor applications on Kubernetes using Telegraf. Coralogix supports
-Telegraf is detailed as "The plugin-driven server agent for collecting & reporting metrics". It is an agent for collecting, processing, aggregating, and writing metrics. Design goals are to have a minimal memory footprint with a plugin system so that developers in the community can easily add support for collecting metrics.
+# Table of Contents
+1. [Overview](#Overview)
+2. [Prerequisites](#Prerequisites)
+3. [Installation](#Installation)
+4. [Troubleshooting](#Troubleshooting)
+5. [Additional References](#Additional-References)
+
+<!-- toc -->
+
+# Overview
+Telegraf Operator helps monitor applications on Kubernetes using Telegraf. 
+
+Telegraf is detailed as "The plugin-driven server agent for collecting & reporting metrics". It is an agent for collecting, processing, aggregating, and writing metrics. Design goals are to have a minimal memory footprint with a plugin system so that developers in the community can easily add support for collecting metrics. See our [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry) for more information on how Telegraf Operator can work for you.
+
+This guide shows you how to run Telegraf Operator in Kubernetes to export your data to Coralogix.  It assumes that you have already...
+
+# Prerequisites
+1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account and access your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
+
+3. Install an open-source text editor such as [Visual Studio Code](https://code.visualstudio.com/download), [Atom](https://atom.io/), [Notepad++](https://notepad-plus-plus.org/downloads/) or [Sublime Text](https://www.sublimetext.com/download).  
+
+4. Install [Kubernetes](https://kubernetes.io/).  This should include installation of the command-line tool [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl), designed to operate on your Kubernetes cluster. 
+
+5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
 
 # Prerequisites
 
