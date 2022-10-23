@@ -84,13 +84,13 @@ Telegraf Operator allows you to configure how Telegraf sidecars send data using 
 
 In order to send your data to Coralogix, you are **required** to declare particular variables into your template:
 
-* sidecarImage: "docker.io/library/telegraf:1.24.2"
+* `sidecarImage`: "docker.io/library/telegraf:1.24.2"
 
-* secretName: "telegraf-operator-classes"
+* `secretName`: "telegraf-operator-classes"
 
-* default: "infra"
+* `default`: "infra"
 
-* `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  
+* `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account. The example below adopts a EUROPE1 endpoint.  
 
 > > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
 > > |:-------------- |:---------------------------------------   | :-----------------------------------   |
@@ -100,23 +100,21 @@ In order to send your data to Coralogix, you are **required** to declare particu
 > > | EUROPE1        | tracing-ingress.**coralogix.com**:9443    | otel-metrics.**coralogix.com**:443     |
 > > | EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
 
-The example below adopts a EUROPE1 endpoint.  
-
 * `compression` = "gzip"
 
 * private_key:
 
 * `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
 
-* env = "ci"
+* `env` = "ci"
 
-* hostname = "$HOSTNAME"
+* `hostname` = "$HOSTNAME"
 
-* nodename = "$NODENAME"
+* `nodename` = "$NODENAME"
 
-* namespace = "$NAMESPACE"
+* `namespace` = "$NAMESPACE". The example below maps the Coralogix Application name to the monitored applications Namespace and Subsystem to the name of the application???
 
-* type = "infra"
+* `type` = "infra"
 
 values.yaml
 ```bash
@@ -142,17 +140,16 @@ classes:
         namespace = "$NAMESPACE"
         type = "infra"
 ```
- 
-You can apply the configuration using:
 
-```
+Save this file.
+
+**2. Apply the Configuration**
+
+Apply the configuration by running the following command: 
+
+```bash
 helm upgrade --install telegraf-operator influxdata/telegraf-operator --values values.yaml 
 ```
-
-In the above configuration, we map the Coralogix Application name to the monitored applications Namespace and Subsystem to the name of the application.
-
-TODO: table with coralogix urls here.
-
 # Testing the Configuration
 
 To test the configuration above, you can deploy a Redis instance with Telegraf Operator annotations. For example:
