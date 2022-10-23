@@ -1,8 +1,10 @@
-UNDER CONSTRUCTION
+**UNDER CONSTRUCTION**
+
+In order for us to help you make sense of your logs, metrics and traces, and analyze it most effectively, we require that you organize your data using two metadata fields: `Application` and `Subsystem` name.
+
+These filters will ultimately give value to your data in a manner that it meaningful for you.
 
 Observability is the ability to measure the internal states of a system by examining its outputs. A system is considered “observable” if the current state can be estimated by only using information from outputs.  In this context, observability uses three types of telemetry data — metrics, logs and traces — to provide deep visibility into distributed systems and allow teams to get to root cause of a multitude of issues and improve your system’s performance.
-
-In order for us to help you make sense of your telemetery data, you are required to categorize them by Application and Subsystem name.  These are variables that you will input when sending your data to Coralogix.
 
 These filters will ultimately give value to your data in a manner that it meaningful for you.
 
