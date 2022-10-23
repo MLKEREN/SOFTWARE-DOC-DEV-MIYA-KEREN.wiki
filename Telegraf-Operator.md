@@ -84,37 +84,12 @@ Telegraf Operator allows you to configure how Telegraf sidecars send data using 
 
 In order to send your data to Coralogix, you are **required** to declare particular variables into your template:
 
-values.yaml
-```bash
-image:
- # 
-  sidecarImage: "docker.io/library/telegraf:1.24.2"
-classes:
-  secretName: "telegraf-operator-classes"
-  default: "infra"
-  data:
-    infra: |
-      [[outputs.opentelemetry]]
-        service_address = "<yourclusterURL>:443"
-        compression = "gzip"
-        [outputs.opentelemetry.coralogix]
-          private_key = "<private_key>"
-          application = "$NAMESPACE"
-          subsystem = "$HOSTNAME"
-      [global_tags]
-        env = "ci"
-        hostname = "$HOSTNAME"
-        nodename = "$NODENAME"
-        namespace = "$NAMESPACE"
-        type = "infra"
-```
 * sidecarImage: "docker.io/library/telegraf:1.24.2"
 
 * secretName: "telegraf-operator-classes"
 
 * default: "infra"
 
-infra:
 * `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  
 
 > > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
@@ -128,14 +103,20 @@ infra:
 The example below adopts a EUROPE1 endpoint.  
 
 * `compression` = "gzip"
-        [outputs.opentelemetry.coralogix]
-          private_key = "<private_key>"
-          application = "$NAMESPACE"
-          subsystem = "$HOSTNAME"
 
 * private_key:
 
 * `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
+
+* env = "ci"
+
+* hostname = "$HOSTNAME"
+
+* nodename = "$NODENAME"
+
+* namespace = "$NAMESPACE"
+
+* type = "infra"
 
 values.yaml
 ```bash
