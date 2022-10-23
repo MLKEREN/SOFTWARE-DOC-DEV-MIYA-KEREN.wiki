@@ -25,21 +25,33 @@ This guide shows you how to run Telegraf Operator in Kubernetes to export your d
 
 5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
 
-# Prerequisites
+# Installation
 
-You need to have Telegraf Operator installed. You can install Telegraf Operator using Influxdata Helm Charts. For example:
+**1. Install Telegraf Operator by Adding Influxdata Helm Chart Repository**
 
-```
+Using your text editor, open a new terminal and install Telegraf Operator using Influxdata Helm charts. Run the following command:
+
+```bash
 helm repo add influxdata https://helm.influxdata.com/
+```
+
+**2. Update Helm Chart**
+
+Update the Helm charts from the added repository: 
+
+```bash
 helm upgrade --install telegraf-operator influxdata/telegraf-operator
 ```
 
 # Configuration
 
+Once installed, Telegraf Operator watches for pods deployed with a specific set of [pod annotations](https://github.com/influxdata/telegraf-operator#pod-level-annotations), as mentioned above. The advantage to using Telegraf Operator is that you only have to define the input plugin configuration for Telegraf when creating the pod annotations. Telegraf Operator then sets the configuration for the entire cluster so your users don’t need to worry about configuring a metrics destination when deploying applications.
+# Configuration
+
 Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file. The following example configures the infra class to send data to Coralogix.
 
 values.yaml
-```
+```bash
 image:
  # 
   sidecarImage: "docker.io/library/telegraf:1.24.2"
