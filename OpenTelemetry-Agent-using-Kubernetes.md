@@ -4,8 +4,9 @@
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
-4. [Troubleshooting](#Troubleshooting)
-5. [Additional References](#Additional-References)
+4. [Configuration](#Configuration)
+5. [Troubleshooting](#Troubleshooting)
+6. [Additional References](#Additional-References)
 
 <!-- toc -->
 
@@ -82,8 +83,9 @@ Add the OTel Helm Repository:
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
+# Configuration
 
-**5. Create YAML-Formatted Override File**
+**1. Create YAML-Formatted Override File**
 
 Create a new YAML-formatted file that defines certain [values for opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) to be used as an override file when installing the associated OTel collector chart.  
 
@@ -163,7 +165,7 @@ config:
 ```
 Save this file.
 
-**6. Install the Associated OpenTelemetry Chart**
+**2. Install the Associated OpenTelemetry Chart**
 
 Install the associated Otel chart with the release name of your choice:
 
