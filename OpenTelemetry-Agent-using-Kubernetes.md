@@ -222,7 +222,7 @@ kubectl delete secret integrations-privatekey
 4. Repeat Step 3 in the [Installation](link) section above.
 
 
-### **3. Run a demo to validate your installation.**
+## **3. How do I run a demo to validate my installation?**
 
 Once you have installed and deployed OTel agent, run a demo.  In order to do this, you will need to create an account on [dockerhub](https://hub.docker.com/) as a prerequisite.
 
@@ -355,11 +355,11 @@ http://localhost:8080
 
 1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  
 
-Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required OpenTelemetry libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
+Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required Otel libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
 
 2. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
 
-3. Check the IP address of my Opentelemetry collector pod to update `tracing.js`:
+3. Check the IP address of my Otel collector pod to update `tracing.js`:
 
 ```bash
 kubectl get pods -o wide |grep otel
@@ -389,7 +389,7 @@ const sdk = new opentelemetry.NodeSDK({
 
 <img width="1474" alt="Screen Shot 2022-10-20 at 23 52 15" src="https://user-images.githubusercontent.com/101467531/197055983-09e90f11-7751-49c5-aa65-7d7e91d5df13.png">
 
-Then fun the following command:
+6. Run the following command:
 
 ```bash
 docker build . -t <docker file path>
@@ -418,15 +418,16 @@ kubectl port-forward otel-test-app-pod 8081:8080
 
 ## **Now that I have completed the installation process and my data is being sent to Coralogix, where should I the see the data in my account?** 
 
-Access your Coralogix dashboard after logging in to your account.  Click on the **Explore** tab, then logs or tracing in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
+Access your Coralogix dashboard after logging in to your account.  Click on the **Explore** tab, then logs, tracing and/or **metrics** in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
 
-[Please add photo here]
+[Please add visual here]
 
 ## **I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
-You may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
+If you saw your telemetry data on your Coralogix dashboard recently, but now it no longer appears, you may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
 # Additional References
+
 [Coralogix blog and/or video](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
 
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
