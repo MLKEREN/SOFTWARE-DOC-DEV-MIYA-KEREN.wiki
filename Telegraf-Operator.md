@@ -4,13 +4,14 @@
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
+4. [Configuration](#Configuration)
 4. [Troubleshooting](#Troubleshooting)
 5. [Additional References](#Additional-References)
 
 <!-- toc -->
 
 # Overview
-Telegraf Operator is an application designed to create and manage individual [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/?utm_source=vendor&utm_medium=referral&utm_campaign=2021-09-23_blog_telegraf-operator_tns&utm_content=tns) instances in Kubernetes clusters. Use it to collect, process, aggregate and write metrics from applications with exposed endpoints in your Kubernetes cluster and send them to Coralogix.
+Telegraf Operator is an application designed to create and manage individual [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/?utm_source=vendor&utm_medium=referral&utm_campaign=2021-09-23_blog_telegraf-operator_tns&utm_content=tns) instances in Kubernetes clusters. Use it to collect, process and aggregate metrics from applications in your Kubernetes cluster and send them to Coralogix.
 
 See our [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry) for more information on how Telegraf Operator can work for you.
 
@@ -45,11 +46,55 @@ helm upgrade --install telegraf-operator influxdata/telegraf-operator
 
 # Configuration
 
-Once installed, Telegraf Operator watches for pods deployed with a specific set of [pod annotations](https://github.com/influxdata/telegraf-operator#pod-level-annotations), as mentioned above. The advantage to using Telegraf Operator is that you only have to define the input plugin configuration for Telegraf when creating the pod annotations. Telegraf Operator then sets the configuration for the entire cluster so your users don’t need to worry about configuring a metrics destination when deploying applications.
-# Configuration
+**1. Create a Secret Private Key**
+
+Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**.
+
+The secret key should read as follows:
+
+```bash
+kubectl create secret generic integrations-privatekey -n <the-namespace-of-the-release> --from-literal=PRIVATE_KEY=<private-key>
+```
+
+If you are working in a default name space, insert the term "default" in the above command.  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  Ensure that all angle brackets **<>** have been deleted.  
+
+> **Troubleshooting:**: What happens if I receive the following error when I create my `secret`?  
+> <img width="1024" alt="Screen Shot 2022-10-23 at 9 05 37" src="https://user-images.githubusercontent.com/101467531/197376874-ff2c0a38-d322-456c-ba44-cce7abe6d3de.png">
+
+
+> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run:
+> ```bash
+> kubectl get secret integrations-privatekey -o yaml -n <namespace>
+> ```
+> The created secret should look like this:
+> ```yaml
+> apiVersion: v1
+> data:
+>   PRIVATE_KEY: <encrypted-private-key>
+> kind: Secret
+> metadata:
+>   name: integrations-privatekey
+>   namespace: <the-release-namespace>
+> type: Opaque 
+> ```
+
+**2. Create YAML-Formatted Override File**
 
 Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file. The following example configures the infra class to send data to Coralogix.
 
+In order to send your data to Coralogix, you are **required** to declare particular variables into your template:`service_address`, `...` and `...`.
+
+* `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.  
+
+> > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
+> > |:-------------- |:---------------------------------------   | :-----------------------------------   |
+> > | USA1           | tracing-ingress.**coralogix.us**:9443     | otel-metrics.**coralogix.us**:443      |
+> > | APAC1          | tracing-ingress.**app.coralogix.in**:9443 | otel-metrics.**coralogix.in**:443      |
+> > | APAC2          | tracing-ingress.**coralogixsg.com**:9443  | otel-metrics.**coralogixsg.com**:443   | 
+> > | EUROPE1        | tracing-ingress.**coralogix.com**:9443    | otel-metrics.**coralogix.com**:443     |
+> > | EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
+
+The example below adopts a EUROPE1 endpoint.  In addition, choose the Application and Subsystem names that suit you.  Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
 values.yaml
 ```bash
 image:
