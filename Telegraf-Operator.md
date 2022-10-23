@@ -10,9 +10,9 @@
 <!-- toc -->
 
 # Overview
-Telegraf Operator helps monitor applications on Kubernetes using Telegraf. 
+Telegraf Operator is an application designed to create and manage individual [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/?utm_source=vendor&utm_medium=referral&utm_campaign=2021-09-23_blog_telegraf-operator_tns&utm_content=tns) instances in Kubernetes clusters. Use it to collect, process, aggregate and write metrics from applications with exposed endpoints in your Kubernetes cluster and send them to Coralogix.
 
-Telegraf is detailed as "The plugin-driven server agent for collecting & reporting metrics". It is an agent for collecting, processing, aggregating, and writing metrics. Design goals are to have a minimal memory footprint with a plugin system so that developers in the community can easily add support for collecting metrics. See our [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry) for more information on how Telegraf Operator can work for you.
+See our [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry) for more information on how Telegraf Operator can work for you.
 
 This guide shows you how to run Telegraf Operator in Kubernetes to export your data to Coralogix.  It assumes that you have already...
 
