@@ -4,16 +4,18 @@
 # Table of Contents
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
-3. [Installation](#Installation)
-4. [Configuration](#Configuration)
-5. [Demo](#Demo)
-6. [Troubleshooting](#Troubleshooting)
-7. [Additional References](#Additional-References)
+3. [Set Up](#Set-Up)
+    1. [Installation](#Installation)
+    2. [Configuration](#Configuration)
+4. [Demo](#Demo)
+5. [Troubleshooting](#Troubleshooting)
+6. [Additional References](#Additional-References)
+7. [Support](Support)
 
 <!-- toc -->
 
 # Overview
-[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral, open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OTel's collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix. See our [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry) for more information on how OTel works and its many advantages.
+[OpenTelemetry](https://opentelemetry.io/docs/) is a vendor-neutral, open-source observability framework for instrumenting, generating, collecting and exporting telemetry data such as traces, metrics and logs. Use OTel's collection of APIs, SDKs and tools to collect and export observability data from your environment to Coralogix. 
 
 This guide shows you how to run the OTel Collector in Kubernetes to export your data to Coralogix.  It assumes that you have already [instrumented your application](https://opentelemetry.io/docs/concepts/instrumenting/) with OTel SDKs and set up a [receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver) for your data. 
 
@@ -26,7 +28,9 @@ This guide shows you how to run the OTel Collector in Kubernetes to export your 
 
 5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
 
-# Installation
+# Set Up
+
+## Installation
 
 Coralogix has an [exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/coralogixexporter) available for the OpenTelemetry Collector which allows you to forward trace and metric data from OpenTelemetry SDKs to Coralogix.  The following section shows you how to easily install the exporter by adding it your to your [OpenTelemetry Collector configuration](https://opentelemetry.io/docs/collector/configuration/).
 
@@ -90,7 +94,7 @@ helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm
 helm repo update
 ```
 
-# Configuration
+## Configuration
 
 **1. Create YAML-Formatted Override File**
 
@@ -448,4 +452,8 @@ I have then extended the logs video and done a fourth video, that shows how to c
 
 [Open Telemetry Chart](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) 
 
+# Support
 
+**Need help?** Contact Coralogix support.
+
+If you have any questions, feel free to reach out to us 24/7 via our in-app chat!
