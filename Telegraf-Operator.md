@@ -3,6 +3,9 @@
 # Table of Contents
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
+3. [Set Up](#Set-Up)
+    1. [Installation](#Installation)
+    2. [Configuration](#Configuration)
 3. [Installation](#Installation)
 4. [Configuration](#Configuration)
 4. [Troubleshooting](#Troubleshooting)
@@ -26,7 +29,9 @@ This guide shows you how to run Telegraf Operator in Kubernetes to export your d
 
 5. Install and configure [Helm](https://helm.sh/). We suggest you use this [guide](https://helm.sh/docs/intro/using_helm/) to familiarize yourself with the basics of using Helm to manage packages on your Kubernetes cluster. 
 
-# Installation
+# Set Up
+
+## Installation
 
 **1. Install Telegraf Operator by Adding Influxdata Helm Chart Repository**
 
