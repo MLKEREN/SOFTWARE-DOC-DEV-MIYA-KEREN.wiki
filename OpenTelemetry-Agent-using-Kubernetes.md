@@ -1,12 +1,14 @@
 # OpenTelemetry Agent using Kubernetes
+### Supported OS: linux | windows | macos integration v2.1.0
 
 # Table of Contents
 1. [Overview](#Overview)
 2. [Prerequisites](#Prerequisites)
 3. [Installation](#Installation)
 4. [Configuration](#Configuration)
-5. [Troubleshooting](#Troubleshooting)
-6. [Additional References](#Additional-References)
+5. [Demo](#Demo)
+6. [Troubleshooting](#Troubleshooting)
+7. [Additional References](#Additional-References)
 
 <!-- toc -->
 
@@ -182,6 +184,73 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 > **Hint**: The `upgrade` command will both install the Otel Chart, then upgrade it to the latest version.
 
+# Demo
+
+## **Now that I have set up my collector and tested it with a demo, how can I ensure that I am properly generating traces or other data from my application?**
+
+1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  
+
+Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required Otel libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
+
+2. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
+
+3. Check the IP address of my Otel collector pod to update `tracing.js`:
+
+```bash
+kubectl get pods -o wide |grep otel
+```
+Here is an example:
+ 
+`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
+
+The string of numbers separated by periods - **172.17.0.3** in the example - is known as the IP address.
+
+4. Update and save the `tracing.js` file with the IP address:
+
+```bash
+tracing.js
+const sdk = new opentelemetry.NodeSDK({
+  traceExporter: new OTLPTraceExporter({
+    // optional - url default value is http://localhost:4318/v1/traces
+    url: "http://172.17.0.3:4318/v1/traces",
+    // optional - collection of custom headers to be sent with each request, empty by default
+    headers: {},
+  }),
+  instrumentations: [getNodeAutoInstrumentations()],
+});
+```
+
+5. Create a [Docker](https://hub.docker.com/) file to create a docker image for your application and build the image.  Here is an example:
+
+<img width="1474" alt="Screen Shot 2022-10-20 at 23 52 15" src="https://user-images.githubusercontent.com/101467531/197055983-09e90f11-7751-49c5-aa65-7d7e91d5df13.png">
+
+6. Run the following command:
+
+```bash
+docker build . -t <docker file path>
+```
+> **Hint**: The docker file path in the example above is mayakeren/otel-test-app.
+
+6. Push the image to your repository to make the file accessible from Kubernetes:
+
+```bash
+docker push <Docker image address>
+```
+
+7. Deploy your application by running the following command:
+
+```bash
+kubectl run otel-test-app-pod --image <Docker image address> --port 8080
+```
+
+8. Set the port forwarding:
+
+```bash
+kubectl port-forward otel-test-app-pod 8081:8080
+```
+
+9. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
+
 # Troubleshooting
 
 ## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What is the problem?**
@@ -354,74 +423,8 @@ kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 ```bash
 http://localhost:8080
 ```
-**SITE DOESNT LOAD FOR ME!**
 
 6. As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
-
-## **Now that I have set up my collector and tested it with a demo, how can I ensure that I am properly generating traces or other data from my application?**
-
-1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  
-
-Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required Otel libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
-
-2. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
-
-3. Check the IP address of my Otel collector pod to update `tracing.js`:
-
-```bash
-kubectl get pods -o wide |grep otel
-```
-Here is an example:
- 
-`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
-
-The string of numbers separated by periods - **172.17.0.3** in the example - is known as the IP address.
-
-4. Update and save the `tracing.js` file with the IP address:
-
-```bash
-tracing.js
-const sdk = new opentelemetry.NodeSDK({
-  traceExporter: new OTLPTraceExporter({
-    // optional - url default value is http://localhost:4318/v1/traces
-    url: "http://172.17.0.3:4318/v1/traces",
-    // optional - collection of custom headers to be sent with each request, empty by default
-    headers: {},
-  }),
-  instrumentations: [getNodeAutoInstrumentations()],
-});
-```
-
-5. Create a [Docker](https://hub.docker.com/) file to create a docker image for your application and build the image.  Here is an example:
-
-<img width="1474" alt="Screen Shot 2022-10-20 at 23 52 15" src="https://user-images.githubusercontent.com/101467531/197055983-09e90f11-7751-49c5-aa65-7d7e91d5df13.png">
-
-6. Run the following command:
-
-```bash
-docker build . -t <docker file path>
-```
-> **Hint**: The docker file path in the example above is mayakeren/otel-test-app.
-
-6. Push the image to your repository to make the file accessible from Kubernetes:
-
-```bash
-docker push <Docker image address>
-```
-
-7. Deploy your application by running the following command:
-
-```bash
-kubectl run otel-test-app-pod --image <Docker image address> --port 8080
-```
-
-8. Set the port forwarding:
-
-```bash
-kubectl port-forward otel-test-app-pod 8081:8080
-```
-
-9. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
 
 ## **Now that I have completed the installation process and my data is being sent to Coralogix, where should I the see the data in my account?** 
 
