@@ -36,6 +36,9 @@ Using your text editor, open a new terminal and install Telegraf Operator using 
 helm repo add influxdata https://helm.influxdata.com/
 ```
 
+```bash
+helm repo update
+```
 **2. Update Helm Chart**
 
 Update the Helm charts from the added repository: 
@@ -84,29 +87,21 @@ Telegraf Operator allows you to configure how Telegraf sidecars send data using 
 
 In order to send your data to Coralogix, you are **required** to declare particular variables into your template:
 
-* `sidecarImage`: "docker.io/library/telegraf:1.24.2"
-
-* `secretName`: "telegraf-operator-classes"
-
-* `default`: "infra"
+* `sidecarImage`: "docker.io/library/telegraf:1.24.2".  This is a default configuration. Newer version of telegraph which includes Coralogix plug-in.
 
 * `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account. The example below adopts a EUROPE1 endpoint.  
 
-> > | **Region**     | **Traces Endpoint **                      | **Metrics Endpoint **                  |
-> > |:-------------- |:---------------------------------------   | :-----------------------------------   |
-> > | USA1           | tracing-ingress.**coralogix.us**:9443     | otel-metrics.**coralogix.us**:443      |
-> > | APAC1          | tracing-ingress.**app.coralogix.in**:9443 | otel-metrics.**coralogix.in**:443      |
-> > | APAC2          | tracing-ingress.**coralogixsg.com**:9443  | otel-metrics.**coralogixsg.com**:443   | 
-> > | EUROPE1        | tracing-ingress.**coralogix.com**:9443    | otel-metrics.**coralogix.com**:443     |
-> > | EUROPE2        | tracing-ingress.**eu2.coralogix.com**:9443| otel-metrics.eu2.**coralogix.com**:443 |
-
-* `compression` = "gzip"
+> > | **Region**     |                      | **Metrics Endpoint **                
+> > |:-------------- |:---------------------------------------   | 
+> > | USA1           |     | otel-metrics.**coralogix.us**:443      |
+> > | APAC1          |  | otel-metrics.**coralogix.in**:443      |
+> > | APAC2          |   | otel-metrics.**coralogixsg.com**:443   | 
+> > | EUROPE1        |     | otel-metrics.**coralogix.com**:443     |
+> > | EUROPE2        | | otel-metrics.eu2.**coralogix.com**:443 |
 
 * `private_key`:
 
 * `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
-
-* `env` = "ci"
 
 * `hostname` = "$HOSTNAME"
 
