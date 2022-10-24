@@ -51,14 +51,15 @@ Create a `secret` called `integrations-privatekey` with your Coralogix [private 
 The secret key should read as follows:
 
 ```bash
-kubectl create secret generic integrations-privatekey -n <the-namespace-of-the-release> --from-literal=PRIVATE_KEY=<private-key>
+Copy private key from ...
+export PRIVATE_KEY=<private-key>
+2. Select namespace:
+export NAMESPACE=<namespace>
+3. Create a secret with private key:
+kubectl create secret generic integrations-privatekey -n $NAMESPACE --from-literal=PRIVATE_KEY=$PRIVATE_KEY
 ```
 
 If you are working in a default name space, insert the term "default" in the above command.  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  Ensure that all angle brackets **<>** have been deleted.  
-
-> **Troubleshooting:**: What happens if I receive the following error when I create my `secret`?  
-> <img width="1024" alt="Screen Shot 2022-10-23 at 9 05 37" src="https://user-images.githubusercontent.com/101467531/197376874-ff2c0a38-d322-456c-ba44-cce7abe6d3de.png">
-
 
 > **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run:
 > ```bash
@@ -83,6 +84,10 @@ Add the OTel Helm Repository:
 ```bash
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
+```bash
+helm repo update
+```
+
 # Configuration
 
 **1. Create YAML-Formatted Override File**
@@ -170,7 +175,7 @@ Save this file.
 Install the associated Otel chart with the release name of your choice:
 
 ```bash
-helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --install --namespace=default --create-namespace -f <insert full path of values yaml file here>
+helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --install --namespace=$NAMESPACE --create-namespace -f <insert full path of values yaml file here>
 ```
 
 > **Hint**: Installing a new package requires two arguments: a release name that you pick and the name of the chart you want to install.  You may choose any name that suits you; the example above adopts the release name `otel-coralogix-agent`.
@@ -430,7 +435,11 @@ If you saw your telemetry data on your Coralogix dashboard recently, but now it 
 
 # Additional References
 
-[Coralogix blog and/or video](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry)
+I come with gifts. I have done three overview videos, explaining how to integrate logs, metrics and traces into Coralogix using Open Telemetry, Kubernetes & Helm.
+Metrics: https://www.youtube.com/watch?v=_YK-9z8cMgI&ab_channel=Coralogix
+Traces: https://www.youtube.com/watch?v=nJcYQQF4qH0&ab_channel=Coralogix
+Logs: https://www.youtube.com/watch?v=8w1KCiOGKWY&ab_channel=Coralogix
+I have then extended the logs video and done a fourth video, that shows how to capture some Kubernetes logs, transform with Logs2Metrics and render with DataMap: https://www.youtube.com/watch?v=GWggKh4ny30&ab_channel=Coralogix
 
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
 
