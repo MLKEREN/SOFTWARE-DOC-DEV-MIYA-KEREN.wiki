@@ -420,9 +420,13 @@ Access your Coralogix dashboard after logging in to your account.  Click on the 
 
 [Please add visual here]
 
+[Internal note: This can be integrated into the "Getting Started" Section of the Coralogix website]
+
 ## **I saw my data on my Coralogix dashboard yesterday, but I no longer see it today.  Why?** 
 
 If you saw your telemetry data on your Coralogix dashboard recently, but now it no longer appears, you may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
+
+[Internal note: This can be integrated into the "Getting Started" Section of the Coralogix website]
 
 # Additional Resources
 
