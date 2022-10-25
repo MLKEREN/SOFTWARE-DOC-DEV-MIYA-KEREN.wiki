@@ -22,7 +22,7 @@ This guide shows you how to run the OTel Collector in Kubernetes to export your 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account and access your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
-3. Install an open-source text editor such as [Visual Studio Code](https://code.visualstudio.com/download), [Atom](https://atom.io/), [Notepad++](https://notepad-plus-plus.org/downloads/) or [Sublime Text](https://www.sublimetext.com/download).  
+3. Install any open-source text editor.  
 
 4. Install [Kubernetes](https://kubernetes.io/).  This should include installation of the command-line tool [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl), designed to operate on your Kubernetes cluster. 
 
@@ -39,7 +39,7 @@ Coralogix has an [exporter](https://github.com/open-telemetry/opentelemetry-coll
 Using your text editor, open a new terminal and install the Coralogix Helm chart repository:
 
 ```bash
-helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
+helm repo add coralogix-charts-virtual https://open-telemetry.github.io/opentelemetry-helm-charts
 ```
 
 ```bash
@@ -59,12 +59,12 @@ export NAMESPACE=<namespace>
 ```
 
 ```bash
-kubectl create secret generic integrations-privatekey -n $NAMESPACE --from-literal=PRIVATE_KEY=$PRIVATE_KEY
+kubectl create secret generic coralogix-keys -n $NAMESPACE --from-literal=PRIVATE_KEY=$PRIVATE_KEY
 ```
 
-> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run:
+> **Hint**: If you are interested in seeing the details of your `secret` called `coralogix-keys`, run:
 > ```bash
-> kubectl get secret integrations-privatekey -o yaml -n <namespace>
+> kubectl get secret coralogix-keys -o yaml -n <namespace>
 > ```
 > The created secret should look like this:
 > ```yaml
@@ -73,7 +73,7 @@ kubectl create secret generic integrations-privatekey -n $NAMESPACE --from-liter
 >   PRIVATE_KEY: <encrypted-private-key>
 > kind: Secret
 > metadata:
->   name: integrations-privatekey
+>   name: coralogix-keys
 >   namespace: <the-release-namespace>
 > type: Opaque 
 > ```
@@ -108,7 +108,7 @@ extraEnvs:
   - name: CORALOGIX_PRIVATE_KEY
     valueFrom:
       secretKeyRef:
-        name: integrations-privatekey
+        name: coralogix-keys
         key: PRIVATE_KEY
   - name: APP_NAME
     value: production # Can be any other static value
@@ -192,7 +192,7 @@ opentelemetry-collector:
   - name: CORALOGIX_PRIVATE_KEY
     valueFrom:
       secretKeyRef:
-        name: integrations-privatekey
+        name: coralogix-keys
         key: PRIVATE_KEY
 
   - name: APP_NAME
@@ -344,7 +344,7 @@ kubectl get secrets
 3. Delete your private key by running the following command:
 
 ```bash
-kubectl delete secret integrations-privatekey
+kubectl delete secret coralogix-keys
 ```
 
 4. Repeat Step 2 in the **Installation** section above.
