@@ -439,6 +439,8 @@ If you saw your telemetry data on your Coralogix dashboard recently, but now it 
 
 [Video: How to capture Kubernetes logs, transform with Logs2Metrics and render with DataMap](https://www.youtube.com/watch?v=GWggKh4ny30&ab_channel=Coralogix)
 
+[OpenTelemetry Collector on Github](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml)
+
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
 
 # Support
