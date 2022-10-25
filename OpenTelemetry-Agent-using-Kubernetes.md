@@ -42,26 +42,25 @@ Using your text editor, open a new terminal and install the Coralogix Helm chart
 helm repo add coralogix-charts-virtual https://cgx.jfrog.io/artifactory/coralogix-charts-virtual
 ```
 
-**2. Update Helm Charts**
-
-Update the Helm charts from the added repository: 
-
 ```bash
 helm repo update
 ```
 
-**3. Create a Secret Private Key**
+**2. Create a Secret Private Key**
 
 Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**.
 
 The secret key should read as follows:
 
 ```bash
-Copy private key from ...
 export PRIVATE_KEY=<private-key>
-2. Select namespace:
+```
+
+```bash
 export NAMESPACE=<namespace>
-3. Create a secret with private key:
+```
+
+```bash
 kubectl create secret generic integrations-privatekey -n $NAMESPACE --from-literal=PRIVATE_KEY=$PRIVATE_KEY
 ```
 
@@ -82,17 +81,6 @@ If you are working in a default name space, insert the term "default" in the abo
 >   namespace: <the-release-namespace>
 > type: Opaque 
 > ```
-
-**4. Add OpenTelemetry Helm Repository**
-
-Add the OTel Helm Repository:
-
-```bash
-helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
-```
-```bash
-helm repo update
-```
 
 ## Configuration
 
