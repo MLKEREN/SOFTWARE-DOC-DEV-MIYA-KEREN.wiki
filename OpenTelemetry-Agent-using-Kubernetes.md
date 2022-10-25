@@ -1,5 +1,5 @@
 # OpenTelemetry Agent using Kubernetes
-### Supported OS: linux | windows | macos integration v2.1.0
+### Supported OS: linux | windows | macos
 
 # Table of Contents
 1. [Overview](#Overview)
