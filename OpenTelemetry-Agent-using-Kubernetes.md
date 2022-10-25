@@ -48,7 +48,7 @@ helm repo update
 
 **2. Create a Secret Private Key**
 
-Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**.
+Create a `secret` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**.
 
 The secret key should read as follows:
 
