@@ -48,7 +48,7 @@ helm repo update
 
 **2. Create a Secret Private Key**
 
-Create a `secret` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**, using the following commands:
+Create a `secret` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**, fun the following commands:
 
 ```bash
 export PRIVATE_KEY=<private-key>
@@ -174,123 +174,11 @@ helm upgrade otel-coralogix-agent open-telemetry/opentelemetry-collector --insta
 
 # Demo
 
-## **Now that I have set up my collector and tested it with a demo, how can I ensure that I am properly generating traces or other data from my application?**
-
-1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  
-
-Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required Otel libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
-
-2. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
-
-3. Check the IP address of my Otel collector pod to update `tracing.js`:
-
-```bash
-kubectl get pods -o wide |grep otel
-```
-Here is an example:
- 
-`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
-
-The string of numbers separated by periods - **172.17.0.3** in the example - is known as the IP address.
-
-4. Update and save the `tracing.js` file with the IP address:
-
-```bash
-tracing.js
-const sdk = new opentelemetry.NodeSDK({
-  traceExporter: new OTLPTraceExporter({
-    // optional - url default value is http://localhost:4318/v1/traces
-    url: "http://172.17.0.3:4318/v1/traces",
-    // optional - collection of custom headers to be sent with each request, empty by default
-    headers: {},
-  }),
-  instrumentations: [getNodeAutoInstrumentations()],
-});
-```
-
-5. Create a [Docker](https://hub.docker.com/) file to create a docker image for your application and build the image.  Here is an example:
-
-<img width="1474" alt="Screen Shot 2022-10-20 at 23 52 15" src="https://user-images.githubusercontent.com/101467531/197055983-09e90f11-7751-49c5-aa65-7d7e91d5df13.png">
-
-6. Run the following command:
-
-```bash
-docker build . -t <docker file path>
-```
-> **Hint**: The docker file path in the example above is mayakeren/otel-test-app.
-
-6. Push the image to your repository to make the file accessible from Kubernetes:
-
-```bash
-docker push <Docker image address>
-```
-
-7. Deploy your application by running the following command:
-
-```bash
-kubectl run otel-test-app-pod --image <Docker image address> --port 8080
-```
-
-8. Set the port forwarding:
-
-```bash
-kubectl port-forward otel-test-app-pod 8081:8080
-```
-
-9. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
-
-# Troubleshooting
-
-## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What is the problem?**
-
-Once the installation process is complete, you may not see your telemetry data appear in your Coralogix account.  This may indicate either that the installation has failed due to some error or that your installation is successful, but your application has not been configured to send traces to Coralogix via this container.  In order to find the source of the problem, we recommend you take a number of steps, including **troubleshooting your Otel logs** and **running a demo**.  If the demo works successfully, the problem lies in the configuration of your application.  If the demo fails to work, the problem lies in the configuration of the collector.  You will find tools to solve both of these issues below.
-
-## **How can I troubleshoot my OTel logs?**
- 
-1. Following installation, expect Kubernetes to run a pod with your chosen installation name. Ensure this is the case by running the following command: 
-
-```bash
-kubectl get pods
-```
-
-2. Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade. 
-
-> **Hint**: If the status of OTel collector agent appears as "CreateContainerConfigError", as seen in the example below, this may be an indication that you have configured your private key improperly.  
-> <img width="1137" alt="Screen Shot 2022-10-20 at 14 59 16" src="https://user-images.githubusercontent.com/101467531/196945391-893fd078-8d24-476d-9f10-cdae39fbfb4d.png">
-
-3. Once you have located this specific pod, use the default logging tool command `kubectl logs` for retrieving its logs. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  
-
-```bash
-kubectl logs --follow <paste full name of opentelemtry collector agent pod here>
-```
-
-3. Rerun this set of commands at any later stage as necessary.
-
-## **How can I ensure that I have configured my Coralogix private key properly?**
-
-1. In order to ensure that you have configured your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) properly, run the following command: 
-
-```bash
-kubectl get secrets
-```
-2. If you receive the following error, your key has not been recorded.
-
-<img width="1137" alt="Screen Shot 2022-10-20 at 14 56 29" src="https://user-images.githubusercontent.com/101467531/196942255-bae9abb0-3f8b-42ad-b4b6-ffb4732f9319.png">
-
-3. Delete your private key by running the following command:
-
-```bash
-kubectl delete secret integrations-privatekey
-```
-
-4. Repeat Step 3 in the [Installation](link) section above.
-
-
-## **How do I run a demo to validate my installation?**
+**Run a demo to validate your installation.**
 
 Once you have installed and deployed OTel agent, run a demo.  In order to do this, you will need to create an account on [dockerhub](https://hub.docker.com/) as a prerequisite.
 
-1. In your terminal, create a new YAML override file as follows:
+1. Create a new YAML override file as follows:
 
 ```bash
 opentelemetry-collector:
@@ -387,7 +275,7 @@ opentelemetry-collector:
 
 Save this file.
 
-2. **In the same namespace in which the override file is saved**, install the associated demo chart with the release name of your choice:
+2. In the same namespace in which the override file is saved, install the associated demo chart with the release name of your choice:
 
 ```bash
 helm install my-otel-demo open-telemetry/opentelemetry-demo -f <insert full path of values yaml file here>
@@ -414,6 +302,118 @@ http://localhost:8080
 
 6. As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
 
+# Troubleshooting
+
+## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What is the problem?**
+
+Once the installation process is complete, you may not see your telemetry data appear in your Coralogix account.  This may indicate either that the installation has failed due to some error or that your installation is successful, but your application has not been configured to send traces to Coralogix via this container.  In order to find the source of the problem, we recommend you take a number of steps, including **troubleshooting your Otel logs** and **running a demo**.  If the demo works successfully, the problem lies in the configuration of your application.  If the demo fails to work, the problem lies in the configuration of the collector.  You will find tools to solve both of these issues below.
+
+## **How can I troubleshoot my OTel logs?**
+ 
+1. Following installation, expect Kubernetes to run a pod with your chosen installation name. Ensure this is the case by running the following command: 
+
+```bash
+kubectl get pods
+```
+
+2. Locate and copy the full name of the OTel collector agent in your list of pods.  The pod should appear exactly once with the STATUS "Running."  If the STATUS is "Pending", rerun the command.  The AGE appearing should be the time that has elapsed since your last helm upgrade. 
+
+> **Hint**: If the status of OTel collector agent appears as "CreateContainerConfigError", as seen in the example below, this may be an indication that you have configured your private key improperly.  
+> <img width="1137" alt="Screen Shot 2022-10-20 at 14 59 16" src="https://user-images.githubusercontent.com/101467531/196945391-893fd078-8d24-476d-9f10-cdae39fbfb4d.png">
+
+3. Once you have located this specific pod, use the default logging tool command `kubectl logs` for retrieving its logs. Running this command with the `--follow` flag streams logs from the specified resource, allowing you to live tail its logs from your terminal.  
+
+```bash
+kubectl logs --follow <paste full name of opentelemtry collector agent pod here>
+```
+
+3. Rerun this set of commands at any later stage as necessary.
+
+## **How can I ensure that I have configured my Coralogix private key properly?**
+
+1. In order to ensure that you have configured your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) properly, run the following command: 
+
+```bash
+kubectl get secrets
+```
+2. If you receive the following error, your key has not been recorded.
+
+<img width="1137" alt="Screen Shot 2022-10-20 at 14 56 29" src="https://user-images.githubusercontent.com/101467531/196942255-bae9abb0-3f8b-42ad-b4b6-ffb4732f9319.png">
+
+3. Delete your private key by running the following command:
+
+```bash
+kubectl delete secret integrations-privatekey
+```
+
+4. Repeat Step 2 in the **Installation** section above.
+
+## **Now that I have set up my collector and tested it with a demo, how can I ensure that I am properly generating traces or other data from my application?**
+
+1. Run a demo which generates traces from your application to ensure that you've properly set up your receiver.  
+
+Below you will find a simple example in javascript using node.js to get you started with OpenTelemetry.  This includes installing the required Otel libraries and initializing a global [tracer](https://opentelemetry.io/docs/reference/specification/trace/api/#tracer).
+
+2. Follow the [instructions](https://opentelemetry.io/docs/instrumentation/js/getting-started/nodejs/) to create the application file `app.js` and the traces generator `tracing.js`.
+
+3. Check the IP address of my Otel collector pod to update `tracing.js`:
+
+```bash
+kubectl get pods -o wide |grep otel
+```
+Here is an example:
+ 
+`otel-coralogix-agent-opentelemetry-collector-654d45fb7d-kfgj4   1/1     Running   0               42s    172.17.0.3   minikube   <none>           <none>`
+
+The string of numbers separated by periods - **172.17.0.3** in the example - is known as the IP address.
+
+4. Update and save the `tracing.js` file with the IP address:
+
+```bash
+tracing.js
+const sdk = new opentelemetry.NodeSDK({
+  traceExporter: new OTLPTraceExporter({
+    // optional - url default value is http://localhost:4318/v1/traces
+    url: "http://172.17.0.3:4318/v1/traces",
+    // optional - collection of custom headers to be sent with each request, empty by default
+    headers: {},
+  }),
+  instrumentations: [getNodeAutoInstrumentations()],
+});
+```
+
+5. Create a [Docker](https://hub.docker.com/) file to create a docker image for your application and build the image.  Here is an example:
+
+<img width="1474" alt="Screen Shot 2022-10-20 at 23 52 15" src="https://user-images.githubusercontent.com/101467531/197055983-09e90f11-7751-49c5-aa65-7d7e91d5df13.png">
+
+6. Run the following command:
+
+```bash
+docker build . -t <docker file path>
+```
+
+> **Hint**: The docker file path in the example above is mayakeren/otel-test-app.
+
+6. Push the image to your repository to make the file accessible from Kubernetes:
+
+```bash
+docker push <Docker image address>
+```
+
+7. Deploy your application by running the following command:
+
+```bash
+kubectl run otel-test-app-pod --image <Docker image address> --port 8080
+```
+
+8. Set the port forwarding:
+
+```bash
+kubectl port-forward otel-test-app-pod 8081:8080
+```
+
+9. Open http://localhost:8081/ on your browser.  "Hello World" text should appear.
+
 ## **Now that I have completed the installation process and my data is being sent to Coralogix, where should I the see the data in my account?** 
 
 Access your Coralogix dashboard after logging in to your account.  Click on the **Explore** tab, then logs, tracing and/or **metrics** in the dropdown tab.  In either dropdown tab, you have the option of refreshing.  Your telemetry data should appear.
@@ -426,15 +426,15 @@ If you saw your telemetry data on your Coralogix dashboard recently, but now it 
 
 # Additional References
 
-I come with gifts. I have done three overview videos, explaining how to integrate logs, metrics and traces into Coralogix using Open Telemetry, Kubernetes & Helm.
-Metrics: https://www.youtube.com/watch?v=_YK-9z8cMgI&ab_channel=Coralogix
-Traces: https://www.youtube.com/watch?v=nJcYQQF4qH0&ab_channel=Coralogix
-Logs: https://www.youtube.com/watch?v=8w1KCiOGKWY&ab_channel=Coralogix
-I have then extended the logs video and done a fourth video, that shows how to capture some Kubernetes logs, transform with Logs2Metrics and render with DataMap: https://www.youtube.com/watch?v=GWggKh4ny30&ab_channel=Coralogix
+[Video: How to integrate metrics into Coralogix using OpenTelemetry, Kubernetes & Helm](https://www.youtube.com/watch?v=_YK-9z8cMgI&ab_channel=Coralogix)
+
+[Video: How to integrate traces into Coralogix using OpenTelemetry, Kubernetes & Helm](https://www.youtube.com/watch?v=nJcYQQF4qH0&ab_channel=Coralogix)
+
+[Video: How to integrate logs into Coralogix using OpenTelemetry, Kubernetes & Helm](https://www.youtube.com/watch?v=8w1KCiOGKWY&ab_channel=Coralogix)
+
+[Video: How to capture Kubernetes logs, transform with Logs2Metrics and render with DataMap](https://www.youtube.com/watch?v=GWggKh4ny30&ab_channel=Coralogix)
 
 [Coralogix Github documentation](https://github.com/coralogix/eng-integrations/blob/master/opel-agent/README.md)
-
-[Open Telemetry Chart](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/values.yaml) 
 
 # Support
 
