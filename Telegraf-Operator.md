@@ -16,9 +16,7 @@
 # Overview
 [Telegraf Operator](https://www.influxdata.com/blog/expand-kubernetes-monitoring-telegraf-operator/) is an application designed to create and manage individual [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/?utm_source=vendor&utm_medium=referral&utm_campaign=2021-09-23_blog_telegraf-operator_tns&utm_content=tns) instances in Kubernetes clusters. Use it to collect, process and aggregate metrics from applications in your Kubernetes cluster and send them to Coralogix.
 
-See our [Coralogix blog](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Blog:-OpenTelemetry) for more information on how Telegraf Operator can work for you.
-
-This guide shows you how to run Telegraf Operator in Kubernetes to export your data to Coralogix.  It assumes that you have already...
+This guide shows you how to run Telegraf Operator in Kubernetes to export your data to Coralogix.  
 
 # Prerequisites
 1. [Sign up](https://signup.coralogix.com/#/) for a Coralogix account and access your [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
@@ -54,9 +52,23 @@ helm upgrade --install telegraf-operator influxdata/telegraf-operator
 
 # Configuration
 
-**1. Create a Secret Private Key**
+**1. Create YAML-Formatted Override File**
 
-Create a `secret` called `integrations-privatekey` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**.
+Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file. The following example configures the `infra` class to send data to Coralogix.
+
+In order to send your data to Coralogix, you are **required** to declare particular variables into your template:
+
+* `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account. The example below adopts a EUROPE1 endpoint.  
+
+> > | **Region**     |                      | **Metrics Endpoint **                
+> > |:-------------- |:---------------------------------------   | 
+> > | USA1           |     | otel-metrics.**coralogix.us**:443      |
+> > | APAC1          |  | otel-metrics.**coralogix.in**:443      |
+> > | APAC2          |   | otel-metrics.**coralogixsg.com**:443   | 
+> > | EUROPE1        |     | otel-metrics.**coralogix.com**:443     |
+> > | EUROPE2        | | otel-metrics.eu2.**coralogix.com**:443 |
+
+* `private_key`: Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
 The secret key should read as follows:
 
@@ -86,25 +98,6 @@ If you are working in a default name space, insert the term "default" in the abo
 > type: Opaque 
 > ```
 
-**2. Create YAML-Formatted Override File**
-
-Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file. The following example configures the `infra` class to send data to Coralogix.
-
-In order to send your data to Coralogix, you are **required** to declare particular variables into your template:
-
-* `sidecarImage`: "docker.io/library/telegraf:1.24.2".  This is a default configuration. Newer version of telegraph which includes Coralogix plug-in.
-
-* `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account. The example below adopts a EUROPE1 endpoint.  
-
-> > | **Region**     |                      | **Metrics Endpoint **                
-> > |:-------------- |:---------------------------------------   | 
-> > | USA1           |     | otel-metrics.**coralogix.us**:443      |
-> > | APAC1          |  | otel-metrics.**coralogix.in**:443      |
-> > | APAC2          |   | otel-metrics.**coralogixsg.com**:443   | 
-> > | EUROPE1        |     | otel-metrics.**coralogix.com**:443     |
-> > | EUROPE2        | | otel-metrics.eu2.**coralogix.com**:443 |
-
-* `private_key`:
 
 * `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
 
