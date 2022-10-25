@@ -48,9 +48,7 @@ helm repo update
 
 **2. Create a Secret Private Key**
 
-Create a `secret` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**.
-
-The secret key should read as follows:
+Create a `secret` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**, using the following commands:
 
 ```bash
 export PRIVATE_KEY=<private-key>
@@ -63,8 +61,6 @@ export NAMESPACE=<namespace>
 ```bash
 kubectl create secret generic integrations-privatekey -n $NAMESPACE --from-literal=PRIVATE_KEY=$PRIVATE_KEY
 ```
-
-If you are working in a default name space, insert the term "default" in the above command.  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  Ensure that all angle brackets **<>** have been deleted.  
 
 > **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run:
 > ```bash
