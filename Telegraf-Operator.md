@@ -60,54 +60,17 @@ In order to send your data to Coralogix, you are **required** to declare particu
 
 * `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account. The example below adopts a EUROPE1 endpoint.  
 
-> > | **Region**     |                      | **Metrics Endpoint **                
-> > |:-------------- |:---------------------------------------   | 
-> > | USA1           |     | otel-metrics.**coralogix.us**:443      |
-> > | APAC1          |  | otel-metrics.**coralogix.in**:443      |
-> > | APAC2          |   | otel-metrics.**coralogixsg.com**:443   | 
-> > | EUROPE1        |     | otel-metrics.**coralogix.com**:443     |
-> > | EUROPE2        | | otel-metrics.eu2.**coralogix.com**:443 |
+> > | **Region**     | **Metrics Endpoint **                 | 
+> > |:-------------- |:---------------------------------------  
+> > | USA1           | otel-metrics.**coralogix.us**:443     | 
+> > | APAC1          | otel-metrics.**coralogix.in**:443     | 
+> > | APAC2          | otel-metrics.**coralogixsg.com**:443  | 
+> > | EUROPE1        | otel-metrics.**coralogix.com**:443    | 
+> > | EUROPE2        | otel-metrics.eu2.**coralogix.com**:443| 
 
 * `private_key`: Access your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key).
 
-The secret key should read as follows:
-
-```bash
-kubectl create secret generic integrations-privatekey -n <the-namespace-of-the-release> --from-literal=PRIVATE_KEY=<private-key>
-```
-
-If you are working in a default name space, insert the term "default" in the above command.  To do so, copy/paste the above command in a new file, insert "default".  Recopy the entire command and paste into the default name space.  Ensure that all angle brackets **<>** have been deleted.  
-
-> **Troubleshooting:**: What happens if I receive the following error when I create my `secret`?  
-> <img width="1024" alt="Screen Shot 2022-10-23 at 9 05 37" src="https://user-images.githubusercontent.com/101467531/197376874-ff2c0a38-d322-456c-ba44-cce7abe6d3de.png">
-
-
-> **Hint**: If you are interested in seeing the details of your `secret` called `integrations-privatekey`, run:
-> ```bash
-> kubectl get secret integrations-privatekey -o yaml -n <namespace>
-> ```
-> The created secret should look like this:
-> ```yaml
-> apiVersion: v1
-> data:
->   PRIVATE_KEY: <encrypted-private-key>
-> kind: Secret
-> metadata:
->   name: integrations-privatekey
->   namespace: <the-release-namespace>
-> type: Opaque 
-> ```
-
-
 * `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
-
-* `hostname` = "$HOSTNAME"
-
-* `nodename` = "$NODENAME"
-
-* `namespace` = "$NAMESPACE". The example below maps the Coralogix Application name to the monitored applications Namespace and Subsystem to the name of the application???
-
-* `type` = "infra"
 
 values.yaml
 ```bash
