@@ -48,7 +48,7 @@ helm repo update
 
 **2. Create a Secret Private Key**
 
-Create a `secret` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**, fun the following commands:
+Create a `secret` with your Coralogix [private key](https://github.com/MLKEREN/SOFTWARE-DOC-DEV-MIYA-KEREN/wiki/Coralogix-Private-Key) under a secret key called `PRIVATE_KEY`, **inside the same namespace in which the helm chart is installed**:
 
 ```bash
 export PRIVATE_KEY=<private-key>
@@ -300,13 +300,13 @@ kubectl port-forward svc/my-otel-demo-frontend 8080:8080
 http://localhost:8080
 ```
 
-6. As you shop on the website, traces, logs and/or **metrics** will be sent to Coralogix, depending on which data you have chosen to send to us.
+6. As you shop on the website, traces, logs and/or metrics will be sent to Coralogix, depending on which data you have chosen to send to us.
 
 # Troubleshooting
 
 ## **I've deployed the integration, but I still don't see my data on my Coralogix dashboard.  What is the problem?**
 
-Once the installation process is complete, you may not see your telemetry data appear in your Coralogix account.  This may indicate either that the installation has failed due to some error or that your installation is successful, but your application has not been configured to send traces to Coralogix via this container.  In order to find the source of the problem, we recommend you take a number of steps, including **troubleshooting your Otel logs** and **running a demo**.  If the demo works successfully, the problem lies in the configuration of your application.  If the demo fails to work, the problem lies in the configuration of the collector.  You will find tools to solve both of these issues below.
+Once the installation process is complete, you may not see your telemetry data appear in your Coralogix account.  This may indicate either that the installation has failed due to some error or that your installation is successful, but your application has not been configured to send data to Coralogix via this container.  In order to find the source of the problem, we recommend you take a number of steps, including **troubleshooting your Otel logs** and **running a demo**.  If the demo works successfully, the problem lies in the configuration of your application.  If the demo fails to work, the problem lies in the configuration of the collector.  You will find tools to solve both of these issues below.
 
 ## **How can I troubleshoot my OTel logs?**
  
