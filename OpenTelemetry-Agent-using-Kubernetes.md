@@ -9,7 +9,7 @@
     2. [Configuration](#Configuration)
 4. [Demo](#Demo)
 5. [Troubleshooting](#Troubleshooting)
-6. [Additional References](#Additional-References)
+6. [Additional Resources](#Additional-Resources)
 7. [Support](Support)
 
 <!-- toc -->
@@ -424,7 +424,7 @@ Access your Coralogix dashboard after logging in to your account.  Click on the 
 
 If you saw your telemetry data on your Coralogix dashboard recently, but now it no longer appears, you may have data retention settings that store data for only 24 hours. In order to determine how long the data sent will be retained, click on the tab **Data Flow** > TCO Quota Optimizer.
 
-# Additional References
+# Additional Resources
 
 [Video: How to integrate metrics into Coralogix using OpenTelemetry, Kubernetes & Helm](https://www.youtube.com/watch?v=_YK-9z8cMgI&ab_channel=Coralogix)
 
