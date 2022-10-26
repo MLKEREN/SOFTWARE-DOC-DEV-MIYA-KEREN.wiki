@@ -138,24 +138,27 @@ spec:
         image: redis:alpine3.16
 ```
 
-2. Query the monitored targets using PromQL in your Coralogix - Grafana dashboard.  In order to do so, you must first [download and import](https://coralogix.com/blog/getting-started-with-grafana-dashboards-using-coralogix/) the Coralogix Grafana dashboard.
+2. Query the monitored targets using PromQL sing PromQL in your Coralogix - Grafana dashboard.  A prerequisite for doing so is executing the [Grafana Dashboard setup](https://coralogix.com/blog/getting-started-with-grafana-dashboards-using-coralogix/).
 
-```
+3. Query the monitored targets using PromQL in your Coralogix - Grafana dashboard:
+
+```bash
 target_info
 ```
 
-The query above should return metrics similar to the following:
+4. The query above should return metrics similar to the following:
 
-```
+```bash
 target_info{__meta_applicationname="<redis-namespace>", __meta_subsystem="redis-0", cx_tenant_id="32680"}
 ```
 
-To discover all Redis metrics, you can use the following PromQL:
-```
+5. To discover all Redis metrics, use the following PromQL:
+
+```bash
 {__meta_applicationname="<redis-namespace>", __meta_subsystem="redis-0"}
 ```
 
-Which results in:
+This should result in:
 
 ```
 ...
