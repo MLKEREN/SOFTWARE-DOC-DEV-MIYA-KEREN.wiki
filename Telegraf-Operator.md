@@ -158,7 +158,7 @@ target_info{__meta_applicationname="<redis-namespace>", __meta_subsystem="redis-
 {__meta_applicationname="<redis-namespace>", __meta_subsystem="redis-0"}
 ```
 
-This should result in:
+6. This should result in:
 
 ```
 ...
@@ -169,16 +169,3 @@ redis_total_connections_received{__meta_applicationname="<redis-namespace>, __me
 
 [Github: Official Telegraf-Operator Documentation](https://github.com/influxdata/telegraf-operator)
 
-
-Custom Application name
-
-In Coralogix Application Name typically represents the environment name. You can map the Application Name differently if you have many Kubernetes clusters or some custom setup. The following example shows mapping application name to `production-$NAMESPACE` for Telegraf Operator deployed in the production Kubernetes cluster.
-
-```
-    infra: |
-      [[outputs.opentelemetry]]
-        [outputs.opentelemetry.coralogix]
-          private_key = "<private-key>"
-          application = "production-$NAMESPACE"
-          subsystem = "$HOSTNAME"=
-```
