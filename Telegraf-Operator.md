@@ -16,6 +16,8 @@
 # Overview
 [Telegraf Operator](https://www.influxdata.com/blog/expand-kubernetes-monitoring-telegraf-operator/) is an application designed to create and manage individual [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/?utm_source=vendor&utm_medium=referral&utm_campaign=2021-09-23_blog_telegraf-operator_tns&utm_content=tns) instances in Kubernetes clusters. Use it to collect, process and aggregate metrics from applications in your Kubernetes cluster and send them to Coralogix.
 
+Once installed, Telegraf Operator watches for pods deployed with a specific set of [pod annotations](https://github.com/influxdata/telegraf-operator#pod-level-annotations). The advantage of using Telegraf Operator is that you only have to define the input plugin configuration for Telegraf when creating the pod annotations. Telegraf Operator then sets the configuration for the entire cluster, avoiding the need to configure a metrics destination when deploying applications.
+
 This guide shows you how to run Telegraf Operator in Kubernetes to export your data to Coralogix.  
 
 # Prerequisites
@@ -31,9 +33,9 @@ This guide shows you how to run Telegraf Operator in Kubernetes to export your d
 
 ## Installation
 
-**1. Install Telegraf Operator by Adding Influxdata Helm Chart Repository**
+**1. Add the Influxdata Helm Chart Repository**
 
-Using your text editor, open a new terminal and install Telegraf Operator using Influxdata Helm charts. Run the following command:
+Using your text editor, open a new terminal and install the Influxdata Helm chart repository: 
 
 ```bash
 helm repo add influxdata https://helm.influxdata.com/
@@ -42,9 +44,9 @@ helm repo add influxdata https://helm.influxdata.com/
 ```bash
 helm repo update
 ```
-**2. Update Helm Chart**
+**2. Install Telegraf Operator**
 
-Update the Helm charts from the added repository: 
+Update the Helm chart from the added repository: 
 
 ```bash
 helm upgrade --install telegraf-operator influxdata/telegraf-operator
@@ -54,11 +56,11 @@ helm upgrade --install telegraf-operator influxdata/telegraf-operator
 
 **1. Create YAML-Formatted Override File**
 
-Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file. The following example configures the `infra` class to send data to Coralogix.
+Telegraf Operator allows you to configure how Telegraf sidecars send data using classes. You can create or modify existing classes using Helm values file, as shown in the example below.
 
 In order to send your data to Coralogix, you are **required** to declare particular variables into your template:
 
-* `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account. The example below adopts a EUROPE1 endpoint.  
+* `service_address`: In order to send metrics to Coralogix, you will need to include your Coralogix endpoint, as displayed in the table below, which derives from the cluster URL associated with your Coralogix account.   
 
 > > | **Region**     | **Metrics Endpoint **                 | 
 > > |:-------------- |:---------------------------------------  
@@ -72,7 +74,6 @@ In order to send your data to Coralogix, you are **required** to declare particu
 
 * `application` and `subsystem`: Choose the Application and Subsystem names that suit you or keep the default values provided in the example. Find out [more](link) about the importance of organizing your data with Coralogix using Application and Subsystem names.
 
-values.yaml
 ```bash
 image:
  # 
@@ -106,9 +107,10 @@ Apply the configuration by running the following command:
 ```bash
 helm upgrade --install telegraf-operator influxdata/telegraf-operator --values values.yaml 
 ```
-# Testing the Configuration
 
-To test the configuration above, you can deploy a Redis instance with Telegraf Operator annotations. For example:
+# Validation
+
+1. To test your configuration,  [deploy a Redis instance with Telegraf Operator annotations](https://github.com/influxdata/telegraf-operator#pod-level-annotations):
 
 ```
 apiVersion: apps/v1
@@ -136,7 +138,7 @@ spec:
         image: redis:alpine3.16
 ```
 
-Then in Coralogix Grafana, you can query the monitored targets using PromQL:
+2. Query the monitored targets using PromQL in your Coralogix - Grafana dashboard.  In order to do so, you must first [download and import](https://coralogix.com/blog/getting-started-with-grafana-dashboards-using-coralogix/) the Coralogix Grafana dashboard.
 
 ```
 target_info
@@ -160,7 +162,12 @@ Which results in:
 redis_total_connections_received{__meta_applicationname="<redis-namespace>, __meta_subsystem="redis-0", cx_tenant_id="32680", env="ci", host="redis-0", hostname="redis-0", namespace="<redis-namespace>", nodename="rock64-1", port="6379", replication_role="master", server="localhost", type="infra"}
 ```
 
-## Custom Application name
+## Additional References
+
+[Github: Official Telegraf-Operator Documentation](https://github.com/influxdata/telegraf-operator)
+
+
+Custom Application name
 
 In Coralogix Application Name typically represents the environment name. You can map the Application Name differently if you have many Kubernetes clusters or some custom setup. The following example shows mapping application name to `production-$NAMESPACE` for Telegraf Operator deployed in the production Kubernetes cluster.
 
