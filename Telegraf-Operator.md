@@ -49,7 +49,7 @@ helm repo update
 Update the Helm chart from the added repository: 
 
 ```bash
-helm upgrade --install telegraf-operator influxdata/telegraf-operator
+helm upgrade --install telegraf-operator influxdata/telegraf-operator -n <namespace>
 ```
 
 # Configuration
