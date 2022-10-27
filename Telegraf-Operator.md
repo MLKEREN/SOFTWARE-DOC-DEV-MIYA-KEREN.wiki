@@ -377,7 +377,12 @@ Here is a display of the expected result:
 
 ![image](https://user-images.githubusercontent.com/101467531/198362320-91bf9f68-c92e-4c13-96c3-41c6d2a64cea.png)
 
-## Additional References
+# Additional References
 
 [Github: Official Telegraf-Operator Documentation](https://github.com/influxdata/telegraf-operator)
 
+# Support
+
+**Need help?** Contact Coralogix support.
+
+If you have any questions, feel free to reach out to us 24/7 via our in-app chat!
