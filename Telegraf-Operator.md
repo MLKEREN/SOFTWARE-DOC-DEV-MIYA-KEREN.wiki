@@ -105,7 +105,7 @@ Save this file.
 Apply the configuration by running the following command: 
 
 ```bash
-helm upgrade --install telegraf-operator influxdata/telegraf-operator --values values.yaml 
+helm upgrade --install telegraf-operator influxdata/telegraf-operator --values values.yaml -n <namespace>
 ```
 
 # Validation
