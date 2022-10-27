@@ -110,9 +110,11 @@ helm upgrade --install telegraf-operator influxdata/telegraf-operator --values v
 
 # Validation
 
-1. To test your configuration,  [deploy a Redis instance with Telegraf Operator annotations](https://github.com/influxdata/telegraf-operator#pod-level-annotations):
+To test your configuration,  [deploy a Redis instance with Telegraf Operator annotations](https://github.com/influxdata/telegraf-operator#pod-level-annotations).
 
-```
+1. Create a pod configuration file redis.yml with the following data:
+
+```bash
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -137,8 +139,215 @@ spec:
       - name: redis
         image: redis:alpine3.16
 ```
+2.  Run the pod by executing:
 
-2. Query the monitored targets using PromQL sing PromQL in your Coralogix - Grafana dashboard.  A prerequisite for doing so is executing the [Grafana Dashboard setup](https://coralogix.com/blog/getting-started-with-grafana-dashboards-using-coralogix/).
+```bash
+kubectl apply -f redis.yml -n <namespace>
+```
+
+3. The pod should contain 2 containers: redis and telegraf.  Verify this by executing:
+
+```bash
+% kubectl describe pod -n coralogix redis-0
+```
+Here is an output example:
+
+```bash
+Name:             redis-0
+Namespace:        coralogix
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Thu, 27 Oct 2022 08:48:10 +0200
+Labels:           app=redis
+                  controller-revision-hash=redis-75fd658465
+                  statefulset.kubernetes.io/pod-name=redis-0
+Annotations:      telegraf.influxdata.com/class: infra
+                  telegraf.influxdata.com/env-fieldref-NAMESPACE: metadata.namespace
+                  telegraf.influxdata.com/inputs:
+                    [[inputs.redis]]
+                      servers = ["tcp://localhost:6379"]
+Status:           Pending
+IP:               
+IPs:              <none>
+Controlled By:    StatefulSet/redis
+Containers:
+  redis:
+    Container ID:   
+    Image:          redis:alpine3.16
+    Image ID:       
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       ContainerCreating
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-z5kkv (ro)
+  telegraf:
+    Container ID:  
+    Image:         docker.io/library/telegraf:1.24.2
+    Image ID:      
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      telegraf
+      --config
+      /etc/telegraf/telegraf.conf
+    State:          Waiting
+      Reason:       ContainerCreating
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  200Mi
+    Requests:
+      cpu:     10m
+      memory:  10Mi
+    Environment:
+      NODENAME:    (v1:spec.nodeName)
+      NAMESPACE:  coralogix (v1:metadata.namespace)
+    Mounts:
+      /etc/telegraf from telegraf-config (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-z5kkv (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             False 
+  ContainersReady   False 
+  PodScheduled      True 
+Volumes:
+  kube-api-access-z5kkv:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+  telegraf-config:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  telegraf-config-redis-0
+    Optional:    false
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  4s    default-scheduler  Successfully assigned coralogix/redis-0 to minikube
+  Normal  Pulling    4s    kubelet            Pulling image "redis:alpine3.16"
+  Normal  Pulled     2s    kubelet            Successfully pulled image "redis:alpine3.16" in 2.263405407s
+  Normal  Created    2s    kubelet            Created container redis
+  Normal  Started    2s    kubelet            Started container redis
+  Normal  Pulling    2s    kubelet            Pulling image "docker.io/library/telegraf:1.24.2"
+```
+
+4. Verify that the pod is running:
+
+```bash
+% kubectl describe pod -n coralogix redis-0
+```
+Example of expected output:
+
+```bash
+Name:             redis-0
+Namespace:        coralogix
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Thu, 27 Oct 2022 08:48:10 +0200
+Labels:           app=redis
+                  controller-revision-hash=redis-75fd658465
+                  statefulset.kubernetes.io/pod-name=redis-0
+Annotations:      telegraf.influxdata.com/class: infra
+                  telegraf.influxdata.com/env-fieldref-NAMESPACE: metadata.namespace
+                  telegraf.influxdata.com/inputs:
+                    [[inputs.redis]]
+                      servers = ["tcp://localhost:6379"]
+Status:           Running
+IP:               172.17.0.9
+IPs:
+  IP:           172.17.0.9
+Controlled By:  StatefulSet/redis
+Containers:
+  redis:
+    Container ID:   docker://3f2318a0fde95f12f71b37744ed8d7dd83e1415026d57f72cbd9f046f06c857b
+    Image:          redis:alpine3.16
+    Image ID:       docker-pullable://redis@sha256:40b02b7a48829317e973114d07968d28eaaf75ec6b80ddef20f3999238aad7c8
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Thu, 27 Oct 2022 08:48:13 +0200
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-z5kkv (ro)
+  telegraf:
+    Container ID:  docker://e23923a3bfa8a63898e05310a454265b83efbcc9d53552315aa10a86342fab6e
+    Image:         docker.io/library/telegraf:1.24.2
+    Image ID:      docker-pullable://telegraf@sha256:eb1a6c7cfb61e6deb727830ccedbba4844fdc3d2f6544f08a66bafc70423ff70
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      telegraf
+      --config
+      /etc/telegraf/telegraf.conf
+    State:          Running
+      Started:      Thu, 27 Oct 2022 08:48:53 +0200
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  200Mi
+    Requests:
+      cpu:     10m
+      memory:  10Mi
+    Environment:
+      NODENAME:    (v1:spec.nodeName)
+      NAMESPACE:  coralogix (v1:metadata.namespace)
+    Mounts:
+      /etc/telegraf from telegraf-config (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-z5kkv (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             True 
+  ContainersReady   True 
+  PodScheduled      True 
+Volumes:
+  kube-api-access-z5kkv:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+  telegraf-config:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  telegraf-config-redis-0
+    Optional:    false
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  5m44s  default-scheduler  Successfully assigned coralogix/redis-0 to minikube
+  Normal  Pulling    5m44s  kubelet            Pulling image "redis:alpine3.16"
+  Normal  Pulled     5m42s  kubelet            Successfully pulled image "redis:alpine3.16" in 2.263405407s
+  Normal  Created    5m42s  kubelet            Created container redis
+  Normal  Started    5m42s  kubelet            Started container redis
+  Normal  Pulling    5m42s  kubelet            Pulling image "docker.io/library/telegraf:1.24.2"
+  Normal  Pulled     5m3s   kubelet            Successfully pulled image "docker.io/library/telegraf:1.24.2" in 39.115955049s
+  Normal  Created    5m3s   kubelet            Created container telegraf
+  Normal  Started    5m2s   kubelet            Started container telegraf
+```
+
+4. Access your Coralogix - Grafana dashboard to query the monitored targets using PromQL.  Explore > Metric Browser > Target Info > Run Query.  
+
+[Explore > Metric Browser > Target Info > Run Query. Need visual here]
 
 3. Query the monitored targets using PromQL in your Coralogix - Grafana dashboard:
 
@@ -164,6 +373,9 @@ target_info{__meta_applicationname="<redis-namespace>", __meta_subsystem="redis-
 ...
 redis_total_connections_received{__meta_applicationname="<redis-namespace>, __meta_subsystem="redis-0", cx_tenant_id="32680", env="ci", host="redis-0", hostname="redis-0", namespace="<redis-namespace>", nodename="rock64-1", port="6379", replication_role="master", server="localhost", type="infra"}
 ```
+Here is a display of the expected result:
+
+![image](https://user-images.githubusercontent.com/101467531/198362320-91bf9f68-c92e-4c13-96c3-41c6d2a64cea.png)
 
 ## Additional References
 
