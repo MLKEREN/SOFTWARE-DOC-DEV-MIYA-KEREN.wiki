@@ -380,6 +380,7 @@ Here is a display of the expected result:
 # Additional References
 
 [Github: Official Telegraf-Operator Documentation](https://github.com/influxdata/telegraf-operator)
+# Support
 
 # Support
 
